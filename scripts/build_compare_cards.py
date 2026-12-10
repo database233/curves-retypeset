@@ -109,7 +109,7 @@ def main():
     for s in range(1, 101):
         tex_path = os.path.join(SECTIONS_DIR, f"sec_{s:03d}.tex")
         tex = open(tex_path, encoding="utf-8").read()
-        has_fig = ("\\begin{tikzpicture}" in tex) or ("\\includegraphics" in tex)
+        has_fig = ("figures/" in tex) or ("\\begin{tikzpicture}" in tex) or ("\\includegraphics" in tex)
         figs = []
         for m in re.finditer(r"图\\?\s*(\d+\.\d+)", tex):
             if m.group(1) not in figs:

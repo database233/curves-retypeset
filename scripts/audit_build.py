@@ -7,6 +7,7 @@ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_PATH = os.path.join(PROJECT_DIR, "main.log")
 PDF_PATH = os.path.join(PROJECT_DIR, "main.pdf")
 PREVIEW_DIR = os.path.join(PROJECT_DIR, "_audit_renders")
+OVERFULL_PT = 0.5  # 2026-12 起统一按 0.5pt 验收（原为 1.5pt）
 
 
 def audit_log(log_path: str):
@@ -31,7 +32,7 @@ def audit_log(log_path: str):
         elif "Overfull \\hbox" in s:
             m = re.search(r"\(([0-9.]+)pt too wide\)", s)
             pt = float(m.group(1)) if m else 0.0
-            if pt >= 1.5:
+            if pt >= OVERFULL_PT:
                 overfull_hbox.append((idx, pt, s))
         elif "Reference" in s and "undefined" in s:
             undefined_refs.append((idx, s))
@@ -45,7 +46,7 @@ def audit_log(log_path: str):
     for ln, msg in missing_chars[:20]:
         print(f"  [L{ln}] {msg}")
 
-    print(f"Overfull \\hbox (>= 1.5pt): {len(overfull_hbox)}")
+    print(f"Overfull \\hbox (>= {OVERFULL_PT}pt): {len(overfull_hbox)}")
     for ln, pt, msg in sorted(overfull_hbox, key=lambda x: -x[1])[:25]:
         print(f"  [L{ln}] ({pt:.2f}pt) {msg}")
 
@@ -53,7 +54,9 @@ def audit_log(log_path: str):
     for ln, msg in undefined_refs[:20]:
         print(f"  [L{ln}] {msg}")
 
-    return len(errors) == 0 and len(missing_chars) == 0
+    ok = not (errors or missing_chars or overfull_hbox or undefined_refs)
+    print("=== OVERALL: [PASS] ===" if ok else "=== OVERALL: [FAIL] ===")
+    return ok
 
 
 def render_pages(pdf_path: str, page_spec: str | None = None, dpi: int = 160):

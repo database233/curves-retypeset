@@ -3,22 +3,15 @@
 
 已知直线 $c$ 和线外一点 $O$，过 $O$ 任意作直线交 $c$ 于 $K$，在所作直线上向 $K$ 点两侧取 $KM = KM_1 = l$，这里 $l$ 为定长，则 $M$ 和 $M_1$ 的轨迹叫做尼哥米德蚌线。图 57.1 所示为三种不同类型的尼哥米德蚌线：设点 $O$ 到直线 $c$ 的距离为 $a$，
 
-\noindent
-\begin{minipage}[c]{0.47\textwidth}
-  \centering
-  \input{figures/fig057_1.tex}
-  \captionof*{figure}{图\ 57.1}
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.50\textwidth}
+\SideFig{l}{figures/fig057_1}{图\ 57.1}{%
 当 $a > l$ 时（上图），曲线形如两片合拢在一起的蚌壳；当 $a = l$ 时（中图），曲线有一个尖点；当 $a < l$ 时（下图），曲线有一个绕扣。
 
 \hspace*{2em}选取极坐标系，使 $O$ 为极点，并使极轴 $Ox$ 平行于直线 $c$（图 57.1），设 $\angle xOM = \theta$，则 $OK = \frac{a}{\sin\theta}$。设 $M$ 的极坐标是 $(\rho,\theta)$，则
 \begin{align*}
   \rho &= OM = OK + KM \\
        &= \frac{a}{\sin\theta} + l.
-\end{align*}
-\end{minipage}
+\end{align*}}
+
 
 把 $M_1$ 的极角看成 $\theta_1 = \theta + \pi$，则其极半径为
 \begin{align*}
@@ -34,16 +27,8 @@
 
 尼哥米德大约是公元前 200 年的人，他研究这种形如蚌壳的曲线，是要解决三等分任意角问题。
 
-\noindent
-\begin{minipage}[c]{0.47\textwidth}
-  \centering
-  \input{figures/fig057_2.tex}
-  \captionof*{figure}{图\ 57.2}
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.50\textwidth}
-\hspace*{2em}如图 57.2，设 $\alpha$ 是任一已知角，要把它分成相等的三部分。为此，取角的一边 $Ox$ 为极轴，顶点 $O$ 为极点，在角的另一边上取一点 $C$，记 $OC = l$。过 $C$ 作直线 $c \parallel Ox$。以 $O$ 为定点、$c$ 为定直线、$l$ 为定长，作尼哥米德蚌线。以 $C$ 为圆心，$l$ 为半径画圆弧，与尼哥米德蚌线夹在角 $\alpha$ 内的部分交于点 $M$，则 $\angle xOM = \frac{\alpha}{3}$。
-\end{minipage}
+\WrapFig{l}{figures/fig057_2}{图\ 57.2}{}
+如图 57.2，设 $\alpha$ 是任一已知角，要把它分成相等的三部分。为此，取角的一边 $Ox$ 为极轴，顶点 $O$ 为极点，在角的另一边上取一点 $C$，记 $OC = l$。过 $C$ 作直线 $c \parallel Ox$。以 $O$ 为定点、$c$ 为定直线、$l$ 为定长，作尼哥米德蚌线。以 $C$ 为圆心，$l$ 为半径画圆弧，与尼哥米德蚌线夹在角 $\alpha$ 内的部分交于点 $M$，则 $\angle xOM = \frac{\alpha}{3}$。
 
 要证明 $\angle xOM = \frac{\alpha}{3}$，只须延长 $OM$，交直线 $c$ 于点 $N$，则 $MN = l$（根据尼哥米德蚌线的定义），因而 $MN = CM = OC$，由此推出
 \[
@@ -53,12 +38,5 @@
 
 在数学史上，尼哥米德蚌线还有一件值得纪念的事，就是解析几何的创始人笛卡儿在其名著《几何学》中，曾经用尼哥米德蚌线作为例子，来说明作曲线的切线和法线的一般方法。
 
-\noindent
-\begin{minipage}[c]{0.60\textwidth}
-  \hspace*{2em}在建筑上，某些古代教堂的柱子采用尼哥米德蚌线做轮廓曲线，柱子从下向上逐渐变细（如图 57.3，$QP$ 为定长），使人产生错觉，似乎柱子显得格外高大，因而肃然起敬。
-\end{minipage}\hfill
-\begin{minipage}[c]{0.36\textwidth}
-  \centering
-  \input{figures/fig057_3.tex}
-  \captionof*{figure}{图\ 57.3}
-\end{minipage}
+\WrapFig{r}{figures/fig057_3}{图\ 57.3}{}
+在建筑上，某些古代教堂的柱子采用尼哥米德蚌线做轮廓曲线，柱子从下向上逐渐变细（如图 57.3，$QP$ 为定长），使人产生错觉，似乎柱子显得格外高大，因而肃然起敬。

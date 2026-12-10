@@ -3,19 +3,13 @@
 
 玫瑰线是变幅内摆线和变幅外摆线的特殊情形。要证明这个事实并不困难。先看变幅内摆线，在第 35 节的推导过程中，我们取 $h=R-mR=R-r$ 的特殊情形。如图 41.1，设定圆半径为 $R$，动圆半径为 $r$，$\frac{r}{R}=m$，$O_1M=OO_1=R-r=h$，$\angle MO_1N=t$，$\angle xON=mt$，若设 $O$ 点为极点，$Ox$ 轴为极轴，$M$ 点的极坐标为 $(\rho,\theta)$，则
 
-\noindent
-\begin{minipage}[c]{0.54\textwidth}
+\SideFig{r}{figures/fig041_1}{图\ 41.1}{%
 \begin{align*}
   \rho = OM &= 2OO_1\cos\angle O_1OM \\
-            &= 2(R-r)\cos\frac{t}{2} = 2h\cos\frac{t}{2}.
-\end{align*}
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.43\textwidth}
-  \centering
-  \input{figures/fig041_1}
-  \captionof*{figure}{图\ 41.1}
-\end{minipage}
+            &= 2(R-r)\cos\frac{t}{2} \\
+            &= 2h\cos\frac{t}{2}.
+\end{align*}}
+
 
 因为 $\theta=\angle xOM=mt-\frac{t}{2}$，所以 $\frac{t}{2}=\frac{\theta}{2m-1}$。记 $b=\frac{1}{2m-1}$，得 $\rho=2h\cos b\theta$。再旋转极轴，使新坐标系中的极角 $\theta_1$ 由下式决定：
 \[
@@ -27,16 +21,8 @@
 \]
 可见曲线是玫瑰线。由于这时 $0<m<1$，所以从 $b=\frac{1}{2m-1}$ 得到对应的 $|b|>1$。
 
-\noindent
-\begin{minipage}[c]{0.45\textwidth}
-  \centering
-  \input{figures/fig041_2}
-  \captionof*{figure}{图\ 41.2}
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.52\textwidth}
+\WrapFig{l}{figures/fig041_2}{图\ 41.2}{}
 再看变幅外摆线，在第 34 节的推导过程中，我们取 $h=R+mR=R+r$ 的特殊情形。如图 41.2，$O_1M=OO_1=R+r=h$，$\angle MO_1O=t$，$\frac{r}{R}=m$，$\angle xOO_1=mt$，若设 $O$ 为极点，$Ox$ 为极轴，$M$ 点的极坐标为 $(\rho,\theta)$，则
-\end{minipage}
 \[
   \rho = OM = 2OO_1\sin\frac{t}{2} = 2h\sin\frac{t}{2}.
 \]

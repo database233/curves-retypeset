@@ -1,0 +1,219 @@
+% ==============================================================================
+% 版式：尽量接近原书（总编 2026-12-10 定稿，采用 2026-12-09 版式试排第 4 版）
+% 在 preamble.tex 之后载入，覆盖其中的版心、字体、标题、页码、目录与图文混排设置。
+% 需要另装的免费字体：霞鹜新致宋 LXGW Neo ZhiSong、霞鹜新晰黑 LXGW Neo XiHei、
+%   朱雀仿宋 Zhuque Fangsong (technical preview)；Fandol 与 TeX Gyre 字体随 TeX Live 提供。
+% ==============================================================================
+% ---- 版心：五号字，每行 26 字 ----
+\geometry{
+  hmargin={16.85mm,16.85mm},  % 版心宽 96.3mm = 273pt = 26 × 10.5pt
+  top=17mm, bottom=16mm,
+  headheight=14pt, headsep=5mm, footskip=8mm
+}
+
+% ---- 字体：正文霞鹜新致宋，标题霞鹜新晰黑 ----
+\setCJKmainfont{LXGW Neo ZhiSong}[AutoFakeBold=1.5]
+\setCJKsansfont{LXGW Neo XiHei}[AutoFakeBold=2]
+\setsansfont{TeX Gyre Heros}
+% 同原书：节标题与“前言”标题用粗宋，前言正文与目录条目用仿宋（原书即如此）
+\newCJKfontfamily\HeadSong{FandolSong-Bold}
+\newCJKfontfamily\FangSongF{Zhuque Fangsong (technical preview)}
+
+% ---- 行距与段落 ----
+\linespread{1.0}
+\setlength{\parskip}{0pt plus 1pt}
+% 版心窄，行内公式又不能断开时，允许多拉开一点字距，免得整行冲出版心
+\setlength{\emergencystretch}{2em}
+\newcommand{\BodyFont}{\fontsize{10.5pt}{17.5pt}\selectfont}
+
+% ---- 节标题：同原书，居中、粗宋体，标号后空一字 ----
+\titleformat{\section}
+  {\centering\fontsize{15pt}{21pt}\selectfont\bfseries\HeadSong}
+  {\thesection.}{0.6em}{}
+\titlespacing{\section}{0pt}{1.6\baselineskip plus 4pt minus 2pt}{0.9\baselineskip plus 2pt}
+
+% ---- 页眉页脚：同原书，不设页眉，页码在页脚居中，写成“• 7 •” ----
+\newcommand{\PageMark}{{\small\raisebox{0.15ex}{\scalebox{0.7}{\textbullet}}\enspace\textit{\textbf{\thepage}}\enspace\raisebox{0.15ex}{\scalebox{0.7}{\textbullet}}}}
+\fancyhf{}
+\fancyfoot[C]{\PageMark}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\PageMark}\renewcommand{\headrulewidth}{0pt}}
+
+% ---- 目录 ----
+\ctexset{chapter/pagestyle = plain,
+  chapter/format = \centering\fontsize{18pt}{24pt}\bfseries\HeadSong,
+  chapter/beforeskip = 0pt, chapter/afterskip = 1.2\baselineskip}
+\titlecontents{section}[0em]{\fontsize{10pt}{17pt}\selectfont\FangSongF}
+  {\makebox[2.4em][r]{\thecontentslabel.\hspace{0.5em}}}{}
+  {\titlerule*[0.32em]{.}\contentspage}
+
+% ---- 目录页标题：复刻原书（扫描 p.4）徽标＋黑底反白“目录”＋ZHONG XUE SHENG WENKU＋粗线
+%      尺寸按 300 DPI 扫描实测：徽标宽 19.3mm 高 14.3mm，黑底块 18.0×8.6mm，徽标与黑底块中线对齐、
+%      间隔 1mm；拉丁字从黑底块右 2mm 起，字宽约 49mm；粗线 0.65mm，底边与黑底块底边齐，
+%      右端到版心宽 0.905 处（原书 71mm／78.6mm）。黑底块上的网点是印刷网纹，不复刻。
+\newcommand{\ZXSTocHead}{%
+  \noindent\begin{tikzpicture}[x=1mm, y=1mm, baseline=(base)]
+    \coordinate (base) at (0,0);
+    \begin{scope}[shift={(9.0,9.6)}, xscale=2.045, yscale=1.744]
+      \drawZXSEmblem{black}
+    \end{scope}
+    \fill (0,0) rectangle (18,8.6);
+    \node[white, inner sep=0pt, font=\CJKfontspec{FandolHei-Bold}\fontsize{19pt}{19pt}\selectfont]
+      at (9,4.3) {目\hspace{0.6em}录};
+    \fill (18,0.15) rectangle ({0.905\linewidth}, 0.80);
+    \node[anchor=base west, inner sep=0pt, font=\rmfamily\fontsize{10pt}{10pt}\selectfont]
+      at (20.0,1.75) {ZHONG XUE SHENG\hspace{1.1em}WENKU};
+  \end{tikzpicture}\par}
+
+% ---- 浮动体：允许多放图、少留整页图 ----
+\renewcommand{\topfraction}{0.8}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\floatsep}{10pt plus 4pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 4pt minus 2pt}
+\setlength{\intextsep}{8pt plus 3pt minus 2pt}
+\captionsetup{font={small}, skip=3pt}
+
+% ---- 环绕图：\WrapFig{r|l}{figures/xxx}{图 x.y}{行数(可空)}
+%      按图的实际宽度开环绕区；放不下时图自动挪到下页顶部，文字照常往下排 ----
+\setlength{\columnsep}{1.2em}
+\newsavebox{\WFbox}
+% 本页剩余高度够放下整幅图（含图注再留一行）才环绕；不够就改成浮动图放到下页顶，
+% 本页剩下的地方让文字通栏排满。这样环绕不会跨页“漏”到下一页，页底也不留空。
+% 图的先后顺序与原书一致（原书每幅图都在本节之内、跟在引用它的文字后面）：
+%   1) flafter：浮动图不排到引用它的文字之前；
+%   2) 节首若上一节还有图没排出：本页已放不下新标题的，标题自然排到下页、在图之后；
+%      放得下、且剩不到 0.4 版心高的，换页让图先排出；剩得更多时换页会空出大段，
+%      就让图跟在新节标题后，日志记 FLOATCROSS；
+%   3) 节一开头就是图的（环绕图如 7.1，独占一行的如 76.1）：标题前用 \SecNeed 量“标题 + 图”，
+%      本页放得下就紧跟标题排（不浮动）；放不下而换页只空出不到 1/4 版心高的，整体换页；
+%      空得多就照排标题，图改作浮动图排到下页顶；
+%   4) 前面还有没排出的浮动图时，本图也改成浮动图，跟在后面排，不抢位。
+% 注意：TeX 要等后面的内容进来才真正断页，所以量“本页还剩多少”时，若已是负数，
+%       说明这页已经满了、标题会自己排到下页，此时不再换页（否则会多空一页）。
+\usepackage{flafter}
+\usepackage{etoolbox}
+\newlength{\WFneed}\newlength{\WFleft}
+\newif\ifWFpending
+\newif\ifSecFit
+\newif\ifSecNeedUsed
+\makeatletter
+\newcommand{\WFcheckpending}{%
+  \WFpendingfalse
+  \ifx\@deferlist\@empty\else\WFpendingtrue\fi
+  \ifx\@currlist\@empty\else\WFpendingtrue\fi
+  \ifx\@botlist\@empty\else\WFpendingtrue\fi}
+\newcommand{\WFmeasureleft}{%
+  \setlength{\WFleft}{\pagegoal}\addtolength{\WFleft}{-\pagetotal}%
+  \ifdim\pagegoal=\maxdimen \setlength{\WFleft}{\textheight}\fi}
+\newif\ifSecPending
+\newcommand{\SecFlush}{%
+  \SecPendingfalse
+  \ifx\@deferlist\@empty\else\SecPendingtrue\fi
+  % 已排定在本页页底、还没印出的图（如图 59.2），也要在新节标题之前
+  \ifx\@botlist\@empty\else\SecPendingtrue\fi
+  \ifSecPending
+    \par\WFmeasureleft
+    \ifdim\WFleft<0pt \typeout{SECOK}%
+    \else\ifdim\WFleft<0.4\textheight \typeout{SECFLUSH}\newpage
+    \else \typeout{FLOATCROSS}\fi\fi
+  \fi}
+\makeatother
+\pretocmd{\section}{\SecFlush}{}{\typeout{PRETOCMD-FAILED}}
+\newcommand{\SecNeed}[1]{%
+  \par
+  \sbox{\WFbox}{\input{#1}}%
+  \setlength{\WFneed}{\ht\WFbox}\addtolength{\WFneed}{\dp\WFbox}%
+  \addtolength{\WFneed}{6\baselineskip}%
+  \WFmeasureleft
+  \SecNeedUsedtrue\SecFittrue
+  % 记下标题之后本页还剩多少（扣掉标题约 5 行），给紧跟的 \SideFig 用
+  \setlength{\SecLeftLen}{\WFleft}%
+  \ifdim\WFleft<0pt \typeout{SECNEED-overfull}% 标题会自己排到下页
+    \setlength{\SecLeftLen}{\textheight}%
+  \else\ifdim\WFleft<\WFneed
+    \ifdim\WFleft<0.25\textheight \typeout{SECNEED-newpage}\newpage\setlength{\SecLeftLen}{\textheight}%
+    \else \typeout{SECNEED-float}\SecFitfalse\fi
+  \fi\fi
+  \addtolength{\SecLeftLen}{-5\baselineskip}}
+\newlength{\SecLeftLen}
+% 节首独占一行的图
+\newcommand{\SecFig}[2]{%
+  \WFcheckpending
+  \ifWFpending\SecFitfalse\fi
+  \ifSecNeedUsed\else\SecFitfalse\fi
+  \SecNeedUsedfalse
+  \ifSecFit
+    \par{\centering\usebox{\WFbox}\par\vspace{2pt}{\small #2}\par}\vspace{0.5\baselineskip}%
+  \else
+    \begin{figure}[tbp]\centering\input{#1}\par\vspace{2pt}{\small #2}\end{figure}%
+  \fi}
+\newcommand{\WrapFig}[4]{%
+  \par
+  \sbox{\WFbox}{\input{#2}}%
+  \setlength{\WFneed}{\ht\WFbox}\addtolength{\WFneed}{\dp\WFbox}%
+  \addtolength{\WFneed}{3\baselineskip}%
+  \setlength{\WFleft}{\pagegoal}\addtolength{\WFleft}{-\pagetotal}%
+  \ifdim\pagegoal=\maxdimen \setlength{\WFleft}{\textheight}\fi
+  % 节首环绕图：以标题前 \SecNeed 量的结果为准（标题后 TeX 还没断页，这里量的不准）
+  \ifSecNeedUsed \SecNeedUsedfalse
+    \ifSecFit \setlength{\WFleft}{\textheight}\else \setlength{\WFleft}{0pt}\fi
+  \fi
+  \WFcheckpending
+  \ifWFpending \setlength{\WFleft}{0pt}\fi
+  \ifdim\WFleft<\WFneed
+    \begin{figure}[htbp]\centering\usebox{\WFbox}\par\vspace{2pt}{\small #3}\end{figure}%
+  \else
+    \begin{wrapfigure}[#4]{#1}{\wd\WFbox}%
+      \vspace{-0.6\baselineskip}%
+      \centering\usebox{\WFbox}\par\vspace{2pt}{\small #3}\vspace{-0.4\baselineskip}%
+    \end{wrapfigure}%
+  \fi}
+
+% ---- 两幅并排的图组：作为浮动图放在页顶或页底 ----
+\newcommand{\FigRow}[1]{\begin{figure}[tbp]\centering #1\end{figure}}
+\newcommand{\SubFig}[2]{\begin{tabular}[b]{@{}c@{}}\input{#1}\\[2pt]{\small #2}\end{tabular}}
+
+% ---- 图文并排（原书那种：图在一侧，旁边一栏文字连同公式）：\SideFig{l|r}{figures/xxx}{图 x.y}{文字} ----
+% 本页放得下整块就并排；本页已满（下一行就换页）也并排，整块排到下页顶；
+% 放不下又不在页尾时，图改作浮动图、文字通栏，免得整块挪页留下大段空白。
+\newsavebox{\SFbox}
+\newlength{\SFw}\newlength{\SFgap}\setlength{\SFgap}{1.2em}
+\newcommand{\SFfigpart}[1]{\begin{minipage}[t]{\wd\WFbox}\vspace{0pt}\centering\usebox{\WFbox}\par\vspace{2pt}{\small #1}\end{minipage}}
+\newcommand{\SFtextpart}[1]{\begin{minipage}[t]{\SFw}\vspace{0pt}\setlength{\parindent}{2em}\setlength{\parskip}{0pt}#1\par\end{minipage}}
+\newcommand{\SFpair}[3]{\if l#1\SFfigpart{#2}\hspace{\SFgap}\SFtextpart{#3}\else\SFtextpart{#3}\hspace{\SFgap}\SFfigpart{#2}\fi}
+\newcommand{\SideFig}[4]{%
+  \par
+  \sbox{\WFbox}{\input{#2}}%
+  \setlength{\SFw}{\linewidth}\addtolength{\SFw}{-\wd\WFbox}\addtolength{\SFw}{-\SFgap}%
+  % 先不出警告地试排并排块、量高度；真排成并排时再正式排一遍。
+  % 这样日志里的溢出警告只对应印出来的版面（改作浮动图时，试排块并不印出）。
+  % 图太宽、旁边一栏不足 8 字时一定改作浮动图，不必试排。
+  \ifdim\SFw<8em
+    \setlength{\WFneed}{\textheight}%
+  \else
+    \begingroup\hfuzz=\maxdimen\hbadness=10000\vfuzz=\maxdimen\vbadness=10000
+      \global\setbox\SFbox\hbox{\SFpair{#1}{#3}{#4}}%
+    \endgroup
+    \setlength{\WFneed}{\ht\SFbox}\addtolength{\WFneed}{\dp\SFbox}\addtolength{\WFneed}{\baselineskip}%
+  \fi
+  \WFmeasureleft
+  \ifdim\WFleft<0pt \setlength{\WFleft}{\textheight}\fi
+  \ifSecNeedUsed \SecNeedUsedfalse \setlength{\WFleft}{\SecLeftLen}\fi
+  \WFcheckpending
+  \ifWFpending \setlength{\WFleft}{0pt}\fi
+  \ifdim\SFw<8em \setlength{\WFleft}{0pt}\fi
+  \ifdim\WFneed>\textheight \setlength{\WFleft}{0pt}\fi
+  \ifdim\WFleft<\WFneed
+    \typeout{SIDEFIG-float #2}%
+    \begin{figure}[htbp]\centering\usebox{\WFbox}\par\vspace{2pt}{\small #3}\end{figure}%
+    #4\par
+  \else
+    \typeout{SIDEFIG-side #2}%
+    \sbox{\SFbox}{\SFpair{#1}{#3}{#4}}%
+    \vspace{0.3\baselineskip}\noindent\usebox{\SFbox}\par\vspace{0.4\baselineskip}%
+  \fi}

@@ -43,18 +43,8 @@
 \]
 上面引进的六个函数 $\sh u$、$\ch u$、$\thyp u$、$\cth u$、$\operatorname{sech} u$ 和 $\operatorname{csch} u$ 都与双曲线联系在一起，所以统称为双曲线函数。它们分别对应于六个三角函数 $\sin\theta$、$\cos\theta$、$\tg\theta$、$\ctg\theta$、$\sec\theta$ 和 $\csc\theta$。
 
-\noindent
-\begin{minipage}[t]{0.53\textwidth}
-  \vspace{0pt}
-  \hspace*{2em}我们记得，三角函数可以利用单位圆作出简单的几何解释。如图 80.1，设 $M(x,y)$ 是单位圆上的任意点，$A$ 是单位圆与 $x$ 轴正半轴的交点，$AT$ 是圆的切线，交直线 $OM$ 于 $T$，$MN\perp OA$，$\angle AOM=\theta$，则有
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.44\textwidth}
-  \vspace{2pt}
-  \centering
-  \input{figures/fig080_1.tex}
-  \captionof*{figure}{图\ 80.1}
-\end{minipage}
+\WrapFig{r}{figures/fig080_1}{图\ 80.1}{}
+我们记得，三角函数可以利用单位圆作出简单的几何解释。如图 80.1，设 $M(x,y)$ 是单位圆上的任意点，$A$ 是单位圆与 $x$ 轴正半轴的交点，$AT$ 是圆的切线，交直线 $OM$ 于 $T$，$MN\perp OA$，$\angle AOM=\theta$，则有
 \begin{gather*}
   ON = x = \cos\theta,\quad NM = y = \sin\theta, \\*
   AT = \frac{OA}{ON}\cdot NM = \frac{y}{x} = \tg\theta,
@@ -65,23 +55,14 @@
   \therefore\quad \theta = 2S.
 \end{gather*}
 
-\noindent
-\begin{minipage}[t]{0.42\textwidth}
-  \vspace{2pt}
-  \centering
-  \input{figures/fig080_2.tex}
-  \captionof*{figure}{图\ 80.2}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.55\textwidth}
-  \vspace{0pt}
-  \hspace*{2em}现在把单位圆换成“单位”双曲线 $x^2-y^2=1$。如图 80.2，对于双曲线右支上的点 $M$，采用与上面对应的记号，可得
+\SideFig{l}{figures/fig080_2}{图\ 80.2}{%
+现在把单位圆换成“单位”双曲线 $x^2-y^2=1$。如图 80.2，对于双曲线右支上的点 $M$，采用与上面对应的记号，可得
   \begin{gather*}
     ON = x = \ch u,\quad NM = y = \sh u, \\
     AT = \frac{OA}{ON}\cdot NM = \frac{\sh u}{\ch u} = \thyp u.
   \end{gather*}
-  \hspace*{2em}由此可见，双曲线函数 $\sh u$、$\ch u$ 和 $\thyp u$ 都可以简单地表示成与双曲线有关的一些线段。
-\end{minipage}
+  \hspace*{2em}由此可见，双曲线函数 $\sh u$、$\ch u$ 和 $\thyp u$ 都可以简单地表示成与双曲线有关的一些线段。}
+
 
 为了说明 $u$ 的几何意义，我们考虑图 80.2 中由双曲线弧 $\arc{AM}$ 和线段 $OA$、$OM$ 围成的双曲线扇形 $OAM$ 的面积 $S$。又用 $S_1$ 表示直角三角形 $ONM$ 的面积，$S_2$ 表示曲边梯形 $AMN$ 的面积，则有
 \[

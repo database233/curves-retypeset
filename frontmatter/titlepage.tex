@@ -1,37 +1,36 @@
 % ==============================================================================
-% 扉页（忠实还原“中学生文库”扉页排版）
+% 扉页：按原书（扫描 p.2）实测位置复刻（坐标为距页面左上角的毫米数）
+%   徽标黑框 x 16–36, y 37.3–57.7；“中学生文库”x 55.8–100.3, y 36.9–40.2；
+%   粗线 x 36–116, y 约 46.9；书名 x 47.5–109.4, y 57.6–65.2；作者 x 71.5–85.7, y 70.7–74.1；
+%   出版社 x 59.5–101.4, y 约 147.3–151.5。原书页面 128.7×187.1mm，本书 130×184mm，按原数沿用。
 % ==============================================================================
 \clearpage
 \thispagestyle{empty}
-\vspace*{14mm}
-
-\noindent
-\begin{minipage}[c]{20mm}
-  % 高保真纯矢量重绘“中学生文库”经典 ZXS 郁金香书本徽标
-  \begin{tikzpicture}[scale=0.85]
-    \fill[black] (0, 0) rectangle (2.1, 2.1);
-    \begin{scope}[shift={(1.05, 0.30)}, scale=0.182]
-      \drawZXSEmblem{white}
-    \end{scope}
-  \end{tikzpicture}
-\end{minipage}
-\hspace{2mm}
-\begin{minipage}[c]{76mm}
-  \begin{center}
-    {\sffamily\bfseries\fontsize{11.5}{14}\selectfont 中\hspace{0.5em}学\hspace{0.5em}生\hspace{0.5em}文\hspace{0.5em}库}\\[2mm]
-    \rule{\linewidth}{0.6pt}
-  \end{center}
-  \vspace{6mm}
-  \begin{center}
-    {\bfseries\fontsize{19}{24}\selectfont 形\,形\,色\,色\,的\,曲\,线}\\[5mm]
-    {\large 蒋\quad 声}
-  \end{center}
-\end{minipage}
-
-\vfill
-
-\begin{center}
-  {\sffamily\normalsize 上\,海\,教\,育\,出\,版\,社}
-\end{center}
-\vspace*{14mm}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=-1mm,
+    shift={(current page.north west)}]
+  % 徽标黑框与白色徽标
+  \fill[black] (16,37.3) rectangle (36,57.7);
+  \begin{scope}[shift={(26,55.6)}, x=1.8mm, y=1.8mm]  % 原书徽标约 x 18–35, y 40.5–55.5
+    \drawZXSEmblem{white}
+  \end{scope}
+  % 中学生文库（原书为扁黑体，字距很宽）
+  \node[anchor=north, inner sep=0pt, yscale=0.78,
+        font=\CJKfontspec{FandolHei-Bold}\fontsize{12.5pt}{12.5pt}\selectfont]
+    at (78.05,36.9) {中\hspace{1.3em}学\hspace{1.3em}生\hspace{1.3em}文\hspace{1.3em}库};
+  % 粗线
+  \fill (36,46.6) rectangle (116,47.2);
+  % 书名
+  \node[anchor=north, inner sep=0pt,
+        font=\CJKfontspec{FandolSong-Bold}\fontsize{21.5pt}{21.5pt}\selectfont]
+    at (78.45,57.6) {形\hspace{0.19em}形\hspace{0.19em}色\hspace{0.19em}色\hspace{0.19em}的\hspace{0.19em}曲\hspace{0.19em}线};
+  % 作者
+  \node[anchor=north, inner sep=0pt,
+        font=\CJKfontspec{FandolSong-Bold}\fontsize{10.5pt}{10.5pt}\selectfont]
+    at (78.6,70.7) {蒋\hspace{2em}声};
+  % 出版社
+  \node[anchor=north, inner sep=0pt,
+        font=\CJKfontspec{FandolSong-Bold}\fontsize{11.5pt}{11.5pt}\selectfont]
+    at (80.45,147.3) {上\hspace{0.55em}海\hspace{0.55em}教\hspace{0.55em}育\hspace{0.55em}出\hspace{0.55em}版\hspace{0.55em}社};
+\end{tikzpicture}
+\null
 \clearpage

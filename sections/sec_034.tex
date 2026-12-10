@@ -7,18 +7,8 @@
 
 例如，当动圆与定圆相等时，根据第 33 节可知长幅外摆线成为带绕扣的帕斯卡蜗线，短幅外摆线是无绕扣又无尖点的蜗线，而外摆线则是带尖点的蜗线，即心脏线。
 
-\noindent
-\begin{minipage}[t]{0.44\textwidth}
-  \vspace{0pt}
-  \centering
-  \input{figures/fig034_1}
-  \captionof*{figure}{图\ 34.1}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.53\textwidth}
-  \vspace{0pt}
-  \hspace{2em}如图 34.1，设定圆 $O$ 的半径为 $R$，动圆 $O_1$ 的半径为 $r$，点 $M$ 到 $O_1$ 的距离为 $h$。取 $O$ 为坐标原点，并且选取 $x$ 轴，使当 $O_1$ 转动到 $x$ 轴正半轴上时，射线 $O_1M$ 与 $O_1O$ 同向。又设当圆 $O_1$ 滚动到图 34.1 中的任意位置时，点 $M$ 的坐标为 $(x, y)$，$\angle OO_1M = t$。仿照 27 节外摆线的求法，知 $\overrightarrow{O_1M}$ 的幅角 $\alpha = \frac{r}{R}t - \pi + t$。因为 $\overrightarrow{OM} = \overrightarrow{OO_1} + \overrightarrow{O_1M}$，所以向量 $\overrightarrow{OM}$ 的坐标表示式为
-\end{minipage}
+\WrapFig{l}{figures/fig034_1}{图\ 34.1}{}
+如图 34.1，设定圆 $O$ 的半径为 $R$，动圆 $O_1$ 的半径为 $r$，点 $M$ 到 $O_1$ 的距离为 $h$。取 $O$ 为坐标原点，并且选取 $x$ 轴，使当 $O_1$ 转动到 $x$ 轴正半轴上时，射线 $O_1M$ 与 $O_1O$ 同向。又设当圆 $O_1$ 滚动到图 34.1 中的任意位置时，点 $M$ 的坐标为 $(x, y)$，$\angle OO_1M = t$。仿照 27 节外摆线的求法，知 $\overrightarrow{O_1M}$ 的幅角 $\alpha = \frac{r}{R}t - \pi + t$。因为 $\overrightarrow{OM} = \overrightarrow{OO_1} + \overrightarrow{O_1M}$，所以向量 $\overrightarrow{OM}$ 的坐标表示式为
 
 \begin{align*}
   (x, y) &= \Bigl((R+r)\cos\frac{r}{R}t,\, (R+r)\sin\frac{r}{R}t\Bigr) + (h\cos\alpha,\, h\sin\alpha) \\
@@ -60,22 +50,14 @@
 
 由于变幅外摆线和外摆线的方程可以写成上面的统一形式，所以有时也把它们统称为外摆线族曲线。
 
-\noindent
-\begin{minipage}[t]{0.53\textwidth}
-  \vspace{0pt}
-  \hspace{2em}外摆线族曲线的方程还可写成其它形式。例如，设 $W$ 是与 $M$ 关于 $O_1$ 对称的点，那么 $W$ 的轨迹与 $M$ 的轨迹形状相同，仅仅是位置不同。如图 34.5，有
+\SideFig{r}{figures/fig034_5}{图\ 34.5}{%
+外摆线族曲线的方程还可写成其它形式。例如，设 $W$ 是与 $M$ 关于 $O_1$ 对称的点，那么 $W$ 的轨迹与 $M$ 的轨迹形状相同，仅仅是位置不同。如图 34.5，有
   \begin{gather*}
     \angle OO_1M = t,\quad O_1W = h, \\
-    \text{向量 }\overrightarrow{O_1W}\text{ 的幅角 }\beta = t + \frac{r}{R}t = t + mt,
-  \end{gather*}
-\end{minipage}
-\hfill
-\begin{minipage}[t]{0.44\textwidth}
-  \vspace{0pt}
-  \centering
-  \input{figures/fig034_5}
-  \captionof*{figure}{图\ 34.5}
-\end{minipage}
+    \text{向量 }\overrightarrow{O_1W}\text{ 的幅角} \\
+    \beta = t + \frac{r}{R}t = t + mt,
+  \end{gather*}}
+
 
 \noindent
 所以由 $\overrightarrow{OW}=\overrightarrow{OO_1}+\overrightarrow{O_1W}$ 可以得到点 $W$ 的坐标是

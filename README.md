@@ -1,161 +1,161 @@
-# 《形形色色的曲线》LaTeX 忠实重排版项目
+# 《形形色色的曲线》LaTeX 忠实重排版
 
-本项目为蒋声先生所著《形形色色的曲线》（上海教育出版社 1985 年第 1 版，“中学生文库”系列）的全书 LaTeX 重排版源码与成品工程。全书按原书 **小 32 开（`130mm × 184mm`）** 物理开本忠实重排，覆盖 **1985 版封面复刻、扉页、前言、目录、正文全部 100 节、附录曲线名称对照表、重排版校订注记与版权页**，成书共 **193 页**。
+蒋声著《形形色色的曲线》（上海教育出版社 1985 年第 1 版，“中学生文库”丛书）的全书 LaTeX 重排版源码与成品。开本照原书小 32 开（`130mm × 184mm`），包括封面、扉页、前言、目录、正文 100 节、附录曲线名称对照表、校记和版权页，共 216 页。
 
-> - **最新版成品 PDF 下载**：请前往 [GitHub Releases（Latest）](https://github.com/database233/curves-retypeset/releases/latest) 直接获取最新编译验收的 `main.pdf`；
-> - **AI 协作复刻提示词**：想了解本项目全流程提示词、多智能体逐图校准与封面复刻方法，请参阅 [PROMPTS.md](PROMPTS.md)。
+- **成品 PDF**：仓库根目录的 [`main.pdf`](main.pdf)，每次更新都重新编译；各版本也可在 [Releases](https://github.com/database233/curves-retypeset/releases) 下载。
+- **当前版本**：v2.0.0（2026-12-10），更新内容见第六节“更新日志”。
+- **做法与提示词**：见 [PROMPTS.md](PROMPTS.md)。
 
----
+## 一、复刻原则
 
-## 一、目录结构
+1. **内容忠实**：文字、公式、插图不增不减，不加原书没有的注释、明暗、颜色、辅助线，也不按现代体例改原书的标点、记号和用字。
+2. **原书疑点只记不改**：正文照原书排。经核实确属原书误植的，在书末《校记》按原书页序列出（原书页码、原文、改法、依据），正文不加脚注。目前《校记》共 4 条。
+3. **插图精确复刻**：
+   - 数学插图：按正文给出的方程和条件精确作图，构图、标注位置照原图；每幅都与原图扫描叠图核对，偏离一般不超过 0.5 mm。
+   - 写实插图（实物、建筑、人物，共 9 幅）：以原图为底重绘，转成纯黑矢量。
+   - 全书内文只用纯黑，没有位图，也没有灰阶。
+4. **版式接近原书，但不逐页还原**：分页、行宽、字号以清晰易读为准；版面风格尽量接近原书（见第四节）。
+
+## 二、目录结构
 
 ```text
 curves-retypeset/
-├── main.tex                          # 全书主控文件（导言引入、前置/正文/后置编排）
-├── preamble.tex                      # 版心尺寸、字体、TikZ/PGFPlots、古典数学记号与 ZXS 徽标宏
-├── main.pdf                          # 已编译验证的全书成品 PDF（193 页）
-├── sections_index.json               # 原书 100 节与原扫描 PDF 页码映射索引
-├── .gitignore                        # 忽略 LaTeX 中间文件与核对渲染缓存
-├── README.md                         # 项目使用、校验与迁移说明文档
-├── PROMPTS.md                        # AI 协作复刻全流程提示词与工作流指南
+├── main.tex              # 主控文件：前置部分、正文 100 节、后置部分
+├── preamble.tex          # 导言：宏包、开本、1985 年记号（\tg、\arc 等）、“中学生文库”徽标宏
+├── layout_style.tex      # 版式：字体、节标题、页码、目录、图文混排（在 preamble 之后载入）
+├── zxfig.tex             # 插图公共样式（线宽档位、记点等）
+├── main.pdf              # 成品
+├── sections_index.json   # 各节与原书扫描页的对应
 │
-├── frontmatter/                      # 前置部分
-│   ├── cover.tex                     # 1985 原版封面纯矢量 TikZ 复刻（鹦鹉螺螺线 + 第 79 节伪球面与测地线）
-│   ├── titlepage.tex                 # “中学生文库”扉页及纯矢量 ZXS 徽标
-│   └── preface.tex                   # 前言
-│
-├── sections/                         # 正文 100 节独立源码（共 88 节含插图，169 幅 TikZ 矢量图）
-│   ├── sec_001.tex
-│   ├── ...
-│   └── sec_100.tex
-│
-├── backmatter/                       # 后置部分
-│   ├── appendix_terms.tex            # 附：曲线名称汉英对照表（longtable）
-│   ├── errata_notes.tex              # 附：重排版校订注记（汇总原书误植与插图数理订正）
-│   └── colophon.tex                  # 版权页与内容提要（含弧形“中学生文库”纯矢量 ZXS 徽标）
-│
-├── assets/
-│   └── generated/                    # 5 幅科普插图（由 sec_006、007、021、042 引用）
-│       ├── fig_006_1.png             # 图 6.1 杰尼西亚的耳朵（狄奥尼修斯山洞声波反射）
-│       ├── fig_007_3.png             # 图 7.3 北京网球馆（椭圆抛物面扁壳屋顶）
-│       ├── fig_007_4.png             # 图 7.4 北京火车站（六处椭圆抛物面扁壳屋顶）
-│       ├── fig_021_1.png             # 图 21.1 熊猫走钢丝（1:2 卡丹圆偶玩具）
-│       └── fig_042_1.png             # 图 42.1 繁花规（左手按大齿轮、右手执笔）
-│
-└── scripts/                          # 编译校验与对照工具（均使用相对路径，可跨机直接运行）
-    ├── audit_build.py                # 扫描 main.log 红线指标，支持按需导出页面 PNG
-    ├── verify_sec017_and_redlines.py # 全书空白页、页脚碰撞及第 17 节单页收敛检查
-    ├── clean_generated_art.py        # 线稿白底去灰与自动裁边辅助工具
-    ├── prepare_pages.py              # 从原书扫描 PDF 提取 300 DPI 参考页（供对照使用）
-    └── build_compare_cards.py        # 生成“左重排 / 右原书”双栏对照卡（供人工或 AI 审校）
+├── frontmatter/          # 封面 cover.tex、扉页 titlepage.tex、前言 preface.tex
+├── sections/             # 正文，每节一个文件：sec_001.tex ～ sec_100.tex
+├── figures/              # 插图，每幅一个文件：fig001_1.tex 即图 1.1
+│   ├── _book.tex         # 全书统一的插图参数
+│   └── trace/            # 9 幅写实插图的纯黑矢量稿（PDF，附 SVG 源）
+├── backmatter/           # 曲线名称对照表、校记 errata_notes.tex、版权页
+└── scripts/              # 检查工具（见第三节）
 ```
 
----
+## 三、编译与检查
 
-## 二、运行环境与依赖
+### 1. 环境
 
-### 1. LaTeX 发行版与字体
-- **编译器**：`XeLaTeX`（已在 TeX Live 2026 测试通过）
-- **中文字体**：`ctexbook` 使用 `fontset=fandol`（TeX Live 默认内置 Fandol 宋体/黑体/仿宋/楷体，跨平台兼容性好）
-- **西文与数学字体**：`TeX Gyre Termes` + `newtxmath` + `yhmath`（提供圆弧符号 `\wideparen`）
-- **主要宏包**：`geometry`、`amsmath`、`amssymb`、`tikz`、`pgfplots`（`compat=1.18`）、`graphicx`、`wrapfig`、`caption`、`longtable`、`booktabs`、`array`、`xcolor`、`fancyhdr`、`titlesec`、`titletoc`、`hyperref`
+- TeX Live（XeLaTeX），已在 TeX Live 2025/2026 上测试。
+- 字体：
+  - TeX Live 自带的 Fandol 宋体、黑体，以及 TeX Gyre Termes、TeX Gyre Heros；数学字体 `newtxmath`，圆弧记号 `yhmath`。
+  - 另需安装三款免费字体：
+    - 霞鹜新致宋 LXGW Neo ZhiSong：正文
+    - 霞鹜新晰黑 LXGW Neo XiHei：无衬线中文
+    - 朱雀仿宋 Zhuque Fangsong (technical preview)：前言正文、目录条目
+- Python 3.10+，装 `pymupdf`、`pillow`：只有检查脚本要用。
 
-### 2. Python 脚本依赖（仅核对与辅助脚本需要）
-- Python 3.10+
-- `pymupdf`（`import pymupdf`）
-- `pillow`（仅 `build_compare_cards.py` 需要）
-- `opencv-python`、`numpy`（仅 `clean_generated_art.py` 需要）
+### 2. 编译
 
----
-
-## 三、编译与质量校验流程
-
-在仓库根目录（`curves-retypeset/`）下执行以下流程：
-
-### 1. 两遍编译全书 PDF
-必须运行 **两遍 `xelatex`**（确保目录、`hyperref` 书签及封面的 `remember picture, overlay` 坐标完全收敛）：
+在仓库根目录运行，至少两遍（封面坐标、目录、图的位置都要第二遍才稳定；日志提示 Rerun 时再跑一遍）：
 
 ```bash
 xelatex -interaction=nonstopmode main.tex
 xelatex -interaction=nonstopmode main.tex
 ```
 
-### 2. 日志红线与版式校验
+### 3. 检查
+
 ```bash
-# 1) 检查 main.log 编译红线（Errors=0, Missing chars=0, Overfull hbox >= 1.5pt = 0, Undefined refs=0）
-python scripts/audit_build.py
-
-# 如需将特定页或全书导出为 PNG 查看，可追加 --render 参数（输出至 _audit_renders/）：
-# python scripts/audit_build.py --render 1,33
-# python scripts/audit_build.py --render all
-
-# 2) 检查空白页、页脚数字碰撞及第 17 节单页收敛
-python scripts/verify_sec017_and_redlines.py
+python scripts/audit_build.py        # 日志红线：错误、缺字、Overfull ≥ 0.5pt、未定义引用都须为 0
+python scripts/verify_layout.py      # 版面：空白页、页码碰撞、图序（不跨节、不乱序）、节首缩进
 ```
 
-### 3. 重建“重排 vs 原书”双栏对照卡（可选）
-若需修改插图后与原书扫描 PDF（`形形色色的曲线__蒋声-中学生文库.pdf`）逐节对照：
+`audit_build.py --render 1,33` 可把指定页导出为 PNG（存到 `_audit_renders/`）。
+
+### 4. 与原书逐节对照（可选）
+
+原书扫描件有版权，不在仓库里，需自备。把 `31_形形色色的曲线_蒋声_上海教育出版社_1985.pdf` 放在仓库根目录或上一级目录，然后运行：
 
 ```bash
-python scripts/prepare_pages.py "原书PDF路径（若位于上一级目录可省略）"
+python scripts/prepare_pages.py          # 渲染原书参考页到 _ref_pages/
 python scripts/audit_build.py --render all
-python scripts/build_compare_cards.py
+python scripts/build_compare_cards.py    # 生成“左重排、右原书”对照卡到 _compare_cards/
 ```
 
-生成的对照卡位于 `_compare_cards/`（构建完可随时清理，不影响源码）。
+`_audit_renders/`、`_ref_pages/`、`_compare_cards/` 和 LaTeX 中间文件都可以随时删除。
 
----
+## 四、版式说明
 
-## 四、排版约定与数学记号规范（后续修改必读）
+版式按原书风格：
 
-1. **忠实保留原书 1985 年记号习惯**：
-   - 三角/双曲函数使用 [preamble.tex](preamble.tex) 定义的传统记号：`\tg`（正切）、`\ctg`（余切）、`\arctg`、`\arcctg`、`\sh`、`\ch`、`\thyp`、`\cth`。
-   - 圆弧记号使用 `\arc{AB}`（基于 `yhmath` 的 `\wideparen`）。
-   - 微分算子使用 `\dd`（如 `\int f(x)\dd x`）。
-2. **窄版心防溢出与防踩脚控制**：
-   - 开本为 `130mm × 184mm`，左右页边距各 `14mm`，正文 `9.5pt`、行距 `1.28`。
-   - 图文混排优先使用 `wrapfig` 或居中 `tikzpicture`；**切勿在 `\end{minipage}` 后漏掉空行**，以免下一段行距异常压缩（第 17、50 节曾重点排查此类问题）。
-   - 多行长公式注意断行或使用 `aligned`，保证 `Overfull \hbox (>= 1.5pt)` 始终为 `0`。
-3. **原书错漏订正机制（校订分离原则）**：
-   - 若发现原书存在**文字误植**或**插图数学原理错误**（如第 24 节图 24.2 内摆线绕扣误绘、第 38 节玫瑰线倒置、第 45 节刀尖轨迹方位差 $180^\circ$ 等），重排版中应**绘制数学上正确的图像或订正文字**，并在对应节加随文 `\footnote{...}` 简明说明，同时在 [backmatter/errata_notes.tex](backmatter/errata_notes.tex) 补充汇总条目。
-4. **封面结构说明（`frontmatter/cover.tex`）**：
-   - 采用全页 `tikzpicture[remember picture, overlay]` 矢量绘制，编译需至少 2 遍。
-   - 左上主骨架为单条顺时针外延对数螺线（`2.85pt`）及 C 形气室隔壁；中下部白色旋转曲面对应第 79 节《曳物线与伪球面》，曲面上的 10 条绿色曲线还原了原封面伪球面上的罗氏几何测地线。
+- 正文五号，每行 26 字。
+- 无页眉，页码在页脚居中，写作“• 7 •”。
+- 节标题居中、粗宋；每节首行缩进两字。
+- 扉页按原书实测位置排；目录页头复刻原书的徽标、黑底“目录”和 ZHONG XUE SHENG WENKU 字样。
+- 前言正文、目录条目用仿宋，同原书。
 
----
+图文混排的规则写在 `layout_style.tex` 里，节文件只调用宏：
 
-## 五、迁移给其他 AI 协作的提示要点
+| 宏 | 用途 |
+|---|---|
+| `\WrapFig{r\|l}{figures/…}{图 x.y}{}` | 原书文字绕排的图：本页放得下就绕排，放不下改为下页顶的浮动图 |
+| `\SideFig{r\|l}{figures/…}{图 x.y}{文字}` | 原书“图在一侧、旁边一栏文字带公式”的图文并排 |
+| `\SecNeed{figures/…}` ＋ `\SecFig` | 节一开头就是图时，量好“标题 ＋ 图”的高度再决定换不换页 |
+| `\FigRow{…}` ＋ `\SubFig` | 几幅图一行并排（如图 65.1–65.4 一行四幅） |
 
-若将本项目迁移给新的 AI 工具或新会话继续维护，可直接告知以下信息：
-1. 主入口为 `main.tex`，样式集中在 `preamble.tex`，正文按节拆分为 `sections/sec_001.tex` ～ `sec_100.tex`，互不耦合，可按节精准局部修改。
-2. 每次修改任意 `.tex` 文件后，必须运行 **两遍 `xelatex`** 并执行 `python scripts/audit_build.py` 与 `python scripts/verify_sec017_and_redlines.py`，确保满足：
-   - `Errors: 0`、`Missing chars: 0`、`Overfull \hbox (>= 1.5pt): 0`、`Undefined refs: 0`
-   - `Blank Pages: 0`、`Footer Collisions: 0`
-3. 新生成的对比渲染或缓存目录（`_audit_renders/`、`_compare_cards/`、`_ref_pages/`）及 `.aux/.log/.out/.toc` 在交付前均可安全清理。
+排图的规矩同原书：
+- 每幅图都排在本节之内、引用它的文字之后，不提前，也不跨到下一节；
+- 图序与原书一致。
 
----
+改动版面后，用 `verify_layout.py` 复查。
 
-## 六、更新日志（Changelog）
+窄版心要注意：`\end{minipage}` 后不能漏空行，否则下一段行距会被压缩。
 
-### v1.1（全书逐图深度复核与精修版）
-- **5 幅科普位图插图全面重修**：
-  - 图 6.1（杰尼西亚的耳朵）：精准翻转底部 2 条反向声波入射箭头，恢复正确声波反射路径。
-  - 图 7.3（北京网球馆）与图 7.4（北京火车站）：忠实还原 1985 原书低矮扁壳网球馆及北京站 1 大 + 5 小共 6 处椭圆抛物面扁壳屋顶鸟瞰构图。
-  - 图 21.1（熊猫走钢丝）：严格按 1:2 卡丹圆偶重绘底盘小圆板，细杆底端精准锚定在小圆板后缘最外边缘。
-  - 图 42.1(1)（繁花规）：修正左右手镜像反转，还原左手按大齿轮、右手执笔插入小齿轮孔的操作姿态，并将子图 (2)～(5) 重排为原书 2×2 大幅清晰花纹。
-- **38 幅 TikZ 矢量插图数理纠偏与视觉增强**：
-  - 修复图 41.1（消除 $m=1/2$ 奇异态）、图 41.2（点 $M$ 修正至第一象限）、图 44.1（修正第 5 帧切削时序并补虚线内接正六边形）、图 48.2（消除页尾溢出裁切图注并补旋转箭头与导套剖面）、图 49.1（消除渐开线齿轮根切交叉干涉）、图 57.2（延伸下支蚌线严格穿过交点 $M$）、图 75.1（删除凭空多画的射线 $AOK$）、图 79.1（修正伪球面背面实线经线并增强立体明暗）、图 91.3（两条虚线对数螺线补加 $+90^\circ$ 严格串过花瓣尖端）、图 93.1（改用单条 600 点连续闭路径粗黑螺带彻底恢复旋转缩放视错觉）、图 93.3（修正遮光圆盘螺线旋向，转动时狭槽阴影严格外射）。
-  - 全面消除图 7.2、9.2、20.1、30.1、33.2、34.1、43.1、50.1、54.1、71.2、77.2、85.1、93.2 等处压字遮挡，并增强图 2.1、4.1、7.2（画家算法隐藏面消隐）、9.1、35.1、37.1、46.2、47.1、48.1、59.2、67.1、78.1、86.1（Fresnel 积分 3 圈盘旋）、91.2、95.2 的原图还原度与立体细节。
-- **“中学生文库”徽标高保真纯矢量重绘**：
-  - 在 `preamble.tex` 新增纯矢量宏 `\drawZXSEmblem`，忠实还原经典郁金香花苞 + 艺术化 `ZXS` 打开书本徽标，并同步替换扉页（`frontmatter/titlepage.tex`）与版权页（`backmatter/colophon.tex`）中的旧版徽标。
-- **校订注记与交叉页码完善**：
-  - 修正 `backmatter/errata_notes.tex` 中“图 42.1 套藤圈”笔误与图 38.1(4) 说明，收拢为紧凑 2 整页；第 85 节跨页公式引用改用 `\pageref` 动态追踪；同步修正 `sections_index.json` 第 62 节书签错字。
-- **成品验证**：重新两遍编译生成 `main.pdf`（193 页），全项红线校验通过（`0 Errors`、`0 Missing chars`、`0 Overfull \hbox`、`0 Undefined refs`、`0 空白页`、`0 页脚碰撞`）。
+## 五、记号与封面
 
----
+- 保留原书 1985 年的记号，都在 `preamble.tex` 中定义：
+  - 三角、双曲函数：`\tg`、`\ctg`、`\arctg`、`\arcctg`、`\sh`、`\ch`、`\thyp`、`\cth`；
+  - 圆弧：`\arc{AB}`；
+  - 微分：`\dd`。
+- 封面 `frontmatter/cover.tex` 是全页 TikZ 矢量图，按原书封面扫描实测复刻：
+  - 鹦鹉螺：主螺线分内、中、外三段，各拟合一条对数螺线后平滑连接；34 条隔壁线都是光滑的三次贝塞尔曲线，两端顺切向接在螺线上；线宽照原书。
+  - 书名：粗黑体，逐字按原书位置、大小排；细线、出版社也按原书位置。
+  - 中下部的白色曲面：第 79 节的伪球面，上面 10 条绿线是曲面上的测地线。
+
+## 六、更新日志
+
+### v2.0.0（2026-12-10）
+
+全书按忠实复刻原则重新复核、重画、重排，成书 **216 页**（v1.1.0 为 193 页，页数变化来自新版式）。
+
+- **插图全部重画（166 幅）**：
+  - 每幅图一个文件（`figures/`），按正文给出的方程和条件精确作图，构图、标注位置照原图，并与原图扫描叠图核对；
+  - 9 幅写实插图（实物、建筑、人物）改为以原图为底重绘的纯黑矢量，原来的 5 幅 AI 生成位图已删除；
+  - 全书内文只用纯黑，没有位图，也没有灰阶。
+- **撤回 v1.1.0 中原书没有的改动**：
+  - 插图里补加的明暗、立体感、辅助线、剖面等“视觉增强”一律撤回，照原书；
+  - 正文中的“重排校订”脚注全部删除。经核实的原书误植改列在书末《校记》，共 4 条，每条写明原书页码、原文、改法和依据。
+- **封面按原书重做**（细节见第五节）：
+  - 鹦鹉螺的螺线分三段拟合对数螺线，34 条隔壁线改为光滑曲线，删去一条多余的线；
+  - 书名改为粗黑体，逐字按原书位置排；细线、出版社的位置照原书。
+- **版式改为接近原书的风格**（细节见第四节）：
+  - 正文五号、每行 26 字，无页眉，页码写作“• n •”，节标题居中粗宋，节首缩进两字；
+  - 扉页、目录页头按原书复刻；前言和目录用仿宋；
+  - 图序、图位按原书：原书文字绕排的图照样绕排，图文并排的照样并排，每幅图都排在本节之内、引用它的文字之后；
+  - 全书正文、标题、目录纯黑，只有封面、封底是彩色。
+- **检查工具更新**：
+  - Overfull 阈值改为 0.5pt；
+  - 新增 `verify_layout.py`（空白页、页码碰撞、图序与跨节、节首缩进），取代只针对旧版第 17 节的检查脚本；
+  - 删去 AI 位图的后处理脚本；
+  - `prepare_pages.py` 默认在仓库根目录找扫描件，并且不再改写已人工核对的 `sections_index.json`；
+  - `build_compare_cards.py` 支持 `figures/` 中的插图。
+- **文档**：README、PROMPTS 按现行做法重写；`.gitignore` 忽略原书扫描件（有版权，不入库）。
+
+### v1.1.0（2026-11-25）
+
+全书逐图复核精修，5 幅科普插图用位图重绘，新增矢量“中学生文库”徽标宏 `\drawZXSEmblem`，汇总校订注记。其中的视觉增强与正文脚注已在 v2.0.0 撤回。
+
+### v1.0.0（2026-11-15）
+
+全书 100 节 LaTeX 重排版首发，193 页。
 
 ## 七、版权与声明
 
 - 原著《形形色色的曲线》的文字与内容版权归作者**蒋声先生**及**上海教育出版社**所有。
-- 本仓库所含 LaTeX 源码、TikZ 绘图代码、校验脚本及重排版成品 PDF **仅用于个人学习、数学科普阅读与 LaTeX/TikZ 排版技术交流**，严禁用于任何商业分发或盈利用途。
-- 如涉及任何版权问题，请通过 GitHub Issue 或联系仓库维护者，核实后将第一时间妥善处理。
+- 本仓库的 LaTeX 源码、TikZ 绘图代码、检查脚本及重排版成品 PDF **仅用于个人学习、数学科普阅读与 LaTeX/TikZ 排版技术交流**，严禁用于任何商业分发或盈利用途。
+- 如涉及版权问题，请通过 GitHub Issue 联系仓库维护者，核实后将第一时间妥善处理。

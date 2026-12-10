@@ -15,7 +15,8 @@
 
 {\small
 \renewcommand{\arraystretch}{1.18}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{45mm}@{\hspace{5mm}}>{\raggedright\arraybackslash}p{52mm}@{}}
+% 两栏宽按 45 : 5 : 52 的比例占满版心（版心改窄后原来的 45mm + 5mm + 52mm 会溢出）
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.441\linewidth}@{\hspace{0.049\linewidth}}>{\raggedright\arraybackslash}p{0.51\linewidth}@{}}
   \toprule
   \textbf{中文名称} & \textbf{外文名称} \\
   \midrule

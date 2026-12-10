@@ -3,23 +3,16 @@
 
 在第 12 节曾经介绍微分三角形，这是如图 51.1 所示的一个示意图，从图中可以明显地看出下列关系：
 
-\noindent
-\begin{minipage}[c]{0.42\textwidth}
-  \centering
-  \input{figures/fig051_1}
-  \captionof*{figure}{图\ 51.1}
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.55\textwidth}
-  \vspace{-4pt}
+\SideFig{l}{figures/fig051_1}{图\ 51.1}{%
+\vspace{-4pt}
   \[
     ds^2 = dx^2 + dy^2,
   \]
   \[
     \tg\alpha = \frac{dy}{dx},
   \]
-  其中 $\alpha$ 是曲线的切线与 $x$ 轴的夹角。
-\end{minipage}
+  其中 $\alpha$ 是曲线的切线与 $x$ 轴的夹角。}
+
 
 \noindent 当一条曲线由直角坐标方程或参数方程给出时，利用上面两个公式可以计算曲线的弧长和讨论曲线的切线的性质。如果一条曲线由极坐标方程给出，就不能直接利用上面两个公式了。现在我们来推导极坐标系中的对应公式，并且设计一个帮助记忆公式的图形。
 
@@ -60,19 +53,12 @@
   s = \int_{\theta_1}^{\theta_2} \sqrt{\rho'^2 + \rho^2}\dd\theta.
 \]
 
-\noindent
-\begin{minipage}[c]{0.52\textwidth}
-\hspace*{2em}其次，设曲线在点 $M(\rho,\theta)$ 的切线 $MT$ 与极半径 $OM$ 的夹角为 $\psi$，与 $Ox$ 轴的夹角为 $\alpha$，从图 51.2 中 $\triangle OMT$ 的外角 $\alpha$ 等于两个不相邻的内角 $\theta$、$\psi$ 的和，得到
+\SideFig{r}{figures/fig051_2}{图\ 51.2}{%
+其次，设曲线在点 $M(\rho,\theta)$ 的切线 $MT$ 与极半径 $OM$ 的夹角为 $\psi$，与 $Ox$ 轴的夹角为 $\alpha$，从图 51.2 中 $\triangle OMT$ 的外角 $\alpha$ 等于两个不相邻的内角 $\theta$、$\psi$ 的和，得到
 \[
   \psi = \alpha - \theta,
-\]
-\end{minipage}%
-\hfill
-\begin{minipage}[c]{0.45\textwidth}
-  \centering
-  \input{figures/fig051_2}
-  \captionof*{figure}{图\ 51.2}
-\end{minipage}
+\]}
+
 
 \noindent 因而
 \begin{align*}
@@ -96,15 +82,8 @@
   \tg\psi = \frac{\rho}{\rho'}.
 \]
 
-\noindent
-\begin{minipage}[c]{0.39\textwidth}
-  \centering
-  \input{figures/fig051_3}
-  \captionof*{figure}{图\ 51.3}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.58\textwidth}
-  \hspace*{2em}如图 51.3，设 $M$ 和 $N$ 是曲线上邻近的两点，$O$ 为极点，$\arc{MP}$ 是以 $O$ 为圆心的圆弧，点 $M$ 的极坐标为 $(\rho,\theta)$，曲线在 $M$ 处的切线与极半径 $OM$ 的夹角为 $\psi$。记 $\angle MON$ 为 $d\theta$，则 $\arc{MP}$ 的弧长为 $\rho\dd\theta$。由于圆半径垂直于过其外端所作圆的切线，因而 $\arc{MP}$ 与 $PN$ 正交，$\arc{MP}$ 也与 $OM$ 正交。由此得到曲线弧 $\arc{MN}$ 和圆弧 $\arc{MP}$ 在 $M$ 点的切线的夹角为 $\frac{\pi}{2} - \psi$。设想图中的点 $N$ 和 $M$ 非常靠近，因而曲线弧 $\arc{MN}$ 和圆弧 $\arc{MP}$ 都可近似看成线段，这样就得到一个近似的直角三角形 $MPN$，它的斜边是 $ds$，两条直角边是 $\rho\dd\theta$ 和 $d\rho$，一个锐角等于 $\frac{\pi}{2} - \psi$，在这个直角三角形中用勾股定理和锐角三角函数定义，得到
-\end{minipage}
+\WrapFig{l}{figures/fig051_3}{图\ 51.3}{}
+如图 51.3，设 $M$ 和 $N$ 是曲线上邻近的两点，$O$ 为极点，$\arc{MP}$ 是以 $O$ 为圆心的圆弧，点 $M$ 的极坐标为 $(\rho,\theta)$，曲线在 $M$ 处的切线与极半径 $OM$ 的夹角为 $\psi$。记 $\angle MON$ 为 $d\theta$，则 $\arc{MP}$ 的弧长为 $\rho\dd\theta$。由于圆半径垂直于过其外端所作圆的切线，因而 $\arc{MP}$ 与 $PN$ 正交，$\arc{MP}$ 也与 $OM$ 正交。由此得到曲线弧 $\arc{MN}$ 和圆弧 $\arc{MP}$ 在 $M$ 点的切线的夹角为 $\frac{\pi}{2} - \psi$。设想图中的点 $N$ 和 $M$ 非常靠近，因而曲线弧 $\arc{MN}$ 和圆弧 $\arc{MP}$ 都可近似看成线段，这样就得到一个近似的直角三角形 $MPN$，它的斜边是 $ds$，两条直角边是 $\rho\dd\theta$ 和 $d\rho$，一个锐角等于 $\frac{\pi}{2} - \psi$，在这个直角三角形中用勾股定理和锐角三角函数定义，得到
 
 \noindent
 \[

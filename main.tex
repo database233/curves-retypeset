@@ -4,6 +4,7 @@
 \documentclass[UTF8, zihao=5, openany, fontset=fandol]{ctexbook}
 
 \input{preamble}
+\input{layout_style}
 
 \begin{document}
 
@@ -16,10 +17,19 @@
 
 \pagenumbering{Roman}
 \setcounter{page}{1}
+\BodyFont
 \input{frontmatter/preface}
 
 \clearpage
-\tableofcontents
+\BodyFont
+\thispagestyle{plain}
+\markboth{目录}{目录}
+\vspace*{4mm}
+\ZXSTocHead
+\vspace{5mm}
+\makeatletter
+\@starttoc{toc}
+\makeatother
 
 % ------------------------------------------------------------------------------
 % 2. 正文部分（第 1 节 至 第 100 节，自然页码从 1 开始）
@@ -30,7 +40,7 @@
 \makeatother
 \pagenumbering{arabic}
 \setcounter{page}{1}
-\fontsize{9.5pt}{12.8pt}\selectfont
+\BodyFont
 
 % --- 批次 1：第 1–10 节 ---
 \input{sections/sec_001}

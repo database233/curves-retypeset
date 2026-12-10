@@ -12,13 +12,14 @@
   PQ = dy,\quad PN = \Delta y = dy + QN.
 \]
 
-\begin{center}
+\begin{figure}[htbp]
+  \centering
   \begin{minipage}{\linewidth}
     \centering
     \input{figures/fig012_1.tex}
     \captionof*{figure}{图 12.1}
   \end{minipage}
-\end{center}
+\end{figure}
 
 当 $dx$ 非常小时，$QN$ 比 $dy$ 小得多，可以忽略，这时可以近似地认为 $N$ 点与 $Q$ 点重合。相应地，一小段曲线弧 $\arc{MN}$ 可以近似看成切线上的对应线段 $MQ$。用 $\Delta s$ 表示弧 $\arc{MN}$ 的长度，$ds$ 表示线段 $MQ$ 的长度，那么当 $dx$ 非常小时就有
 \[
@@ -33,18 +34,12 @@
   ds^2 = dx^2 + dy^2,
 \]
 
-\noindent
-\begin{minipage}[c]{0.38\textwidth}
-  \centering
-  \input{figures/fig012_2.tex}
-  \captionof*{figure}{图 12.2}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.58\textwidth}
-  \noindent 并且把线段 $MQ$ 画成与曲线弧 $\arc{MN}$ 重合在一起，使图 12.1 简化成图 12.2 的形状。图 12.2 中由微分 $dx$、$dy$ 和 $ds$ 组成的直角三角形就叫做微分三角形。微分三角形很容易记住，并且从它立刻可写出
+\SideFig{l}{figures/fig012_2}{图 12.2}{%
+\noindent 并且把线段 $MQ$ 画成与曲线弧 $\arc{MN}$ 重合在一起，使图 12.1 简化成图 12.2 的形状。图 12.2 中由微分 $dx$、$dy$ 和 $ds$ 组成的直角三角形就叫做微分三角形。微分三角形很容易记住，并且从它立刻可写出
   \[
     ds = \sqrt{dx^2 + dy^2}.
-  \]
-\end{minipage}
+  \]}
+
 
 $ds$ 只不过是一小段弧长。再将 $ds$ 积分，就能求出弧长 $s$ 了。具体说来，如果曲线是由参数方程 $x = \varphi(\theta)$，$y = f(\theta)$ 给出的，用撇号表示对参数 $\theta$ 的导数，那么
 \[
