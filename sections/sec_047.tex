@@ -7,131 +7,13 @@
   \centering
   \begin{minipage}[b]{0.46\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.06, >=Stealth, line cap=round, line join=round]
-      % 瓶盖（透视圆柱体，放大图幅与透视高度）
-      \def\rx{0.26}
-      \def\ry{0.15}
-      \def\h{0.21}
-      \def\yc{0.35}
-
-      % 透视展开的渐伸线（严格保持与底面椭圆相同的透视投影比例 rx, ry）
-      \draw[very thick, curveblue, domain=0:380, samples=160, variable=\t]
-        plot ({\rx*(cos(\t)+(\t*pi/180)*sin(\t))},
-              {\yc+\ry*(sin(\t)-(\t*pi/180)*cos(\t))});
-
-      % 瓶盖侧面与底面可见轮廓
-      \draw[thick, fill=white] (-\rx, {\yc+\h}) -- (-\rx, \yc)
-        arc (180:360:{\rx} and {\ry}) -- (\rx, {\yc+\h});
-      \draw[densely dashed] (-\rx, \yc) arc (180:0:{\rx} and {\ry});
-      \draw[thick, fill=white] (0, {\yc+\h}) ellipse ({\rx} and {\ry});
-      \draw[thin, black!60] (0, {\yc+\h}) ellipse ({0.82*\rx} and {0.78*\ry});
-
-      % 位置 1（左上方虚线斜执长铅笔，t = 228 deg，与瓶盖轮廓完全错开）
-      \pgfmathsetmacro{\ta}{228}
-      \pgfmathsetmacro{\tar}{\ta*pi/180}
-      \coordinate (Ba) at ({\rx*cos(\ta)}, {\yc+\ry*sin(\ta)});
-      \coordinate (Pa) at ({\rx*(cos(\ta)+\tar*sin(\ta))}, {\yc+\ry*(sin(\ta)-\tar*cos(\ta))});
-      \draw[densely dashed] (Ba) -- (Pa);
-      \begin{scope}[shift={(Pa)}, rotate=16]
-        \draw[densely dashed] (0, 0) -- (-0.062, 0.24) -- (-0.062, 0.80)
-          .. controls (-0.02, 0.84) and (0.02, 0.76) .. (0.062, 0.80)
-          -- (0.062, 0.24) -- cycle;
-        \draw[densely dashed, thin] (-0.062, 0.24) -- (-0.020, 0.21) -- (0.020, 0.24) -- (0.062, 0.24);
-        \draw[densely dashed, thin] (-0.020, 0.21) -- (-0.020, 0.80);
-        \draw[densely dashed, thin] (0.020, 0.24) -- (0.020, 0.80);
-      \end{scope}
-
-      % 位置 2（左下方虚线斜执长铅笔，t = 322 deg，与瓶盖轮廓完全错开）
-      \pgfmathsetmacro{\tb}{322}
-      \pgfmathsetmacro{\tbr}{\tb*pi/180}
-      \coordinate (Bb) at ({\rx*cos(\tb)}, {\yc+\ry*sin(\tb)});
-      \coordinate (Pb) at ({\rx*(cos(\tb)+\tbr*sin(\tb))}, {\yc+\ry*(sin(\tb)-\tbr*cos(\tb))});
-      \draw[densely dashed] (Bb) -- (Pb);
-      \begin{scope}[shift={(Pb)}, rotate=24]
-        \draw[densely dashed] (0, 0) -- (-0.062, 0.24) -- (-0.062, 0.78)
-          .. controls (-0.02, 0.82) and (0.02, 0.74) .. (0.062, 0.78)
-          -- (0.062, 0.24) -- cycle;
-        \draw[densely dashed, thin] (-0.062, 0.24) -- (-0.020, 0.21) -- (0.020, 0.24) -- (0.062, 0.24);
-        \draw[densely dashed, thin] (-0.020, 0.21) -- (-0.020, 0.78);
-        \draw[densely dashed, thin] (0.020, 0.24) -- (0.020, 0.78);
-      \end{scope}
-
-      % 位置 3（当前右下方实线斜执长铅笔，t = 380 deg，与切线拉紧方向协调）
-      \pgfmathsetmacro{\tc}{380}
-      \pgfmathsetmacro{\tcr}{\tc*pi/180}
-      \coordinate (Bc) at ({\rx*cos(\tc)}, {\yc+\ry*sin(\tc)});
-      \coordinate (Pc) at ({\rx*(cos(\tc)+\tcr*sin(\tc))}, {\yc+\ry*(sin(\tc)-\tcr*cos(\tc))});
-      \draw[thick] (Bc) -- (Pc);
-      \begin{scope}[shift={(Pc)}, rotate=-14]
-        \draw[thick, fill=white] (0, 0) -- (-0.068, 0.25) -- (-0.068, 0.84)
-          .. controls (-0.02, 0.88) and (0.02, 0.80) .. (0.068, 0.84)
-          -- (0.068, 0.25) -- cycle;
-        \fill[black] (0, 0) -- (-0.024, 0.088) -- (0.024, 0.088) -- cycle;
-        \draw[thin] (-0.068, 0.25) -- (-0.023, 0.22) -- (0.023, 0.25) -- (0.068, 0.25);
-        \draw[thin] (-0.023, 0.22) -- (-0.023, 0.84);
-        \draw[thin] (0.023, 0.25) -- (0.023, 0.84);
-      \end{scope}
-
-      % 方向箭头（标示逆时针放线展开方向）
-      \draw[->, thick] (0.56, 0.62) arc (20:70:0.46);
-      \draw[->, thick] (-1.32, -0.04) arc (200:242:0.86);
-    \end{tikzpicture}
+    \input{figures/fig047_1.tex}
     \caption*{图\ 47.1}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.50\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.90, >=Stealth, line cap=round, line join=round]
-      \def\a{0.76}
-      \def\phideg{56}
-      \pgfmathsetmacro{\phirad}{\phideg*pi/180}
-      \coordinate (O) at (0,0);
-      \coordinate (A) at (\a, 0);
-      \coordinate (B) at ({\a*cos(\phideg)}, {\a*sin(\phideg)});
-      \coordinate (P) at ({\a*(cos(\phideg)+\phirad*sin(\phideg))},
-                          {\a*(sin(\phideg)-\phirad*cos(\phideg))});
-
-      % 坐标轴
-      \draw[->] (-1.05, 0) -- (1.85, 0) node[below, font=\scriptsize] {$x$};
-      \draw[->] (0, -1.05) -- (0, 2.00) node[left, font=\scriptsize] {$y$};
-
-      % 基圆与渐伸线
-      \draw[thick] (O) circle (\a);
-      \draw[very thick, curveblue, domain=0:118, samples=80, variable=\t]
-        plot ({\a*(cos(\t)+(\t*pi/180)*sin(\t))},
-              {\a*(sin(\t)-(\t*pi/180)*cos(\t))});
-
-      % 矢量与切线
-      \draw[->] (O) -- (B);
-      \draw[->] (B) -- (P);
-      \draw[->] (O) -- (P);
-
-      % 直角标志 at B
-      \coordinate (Br) at ($(B)+({\phideg-180}:0.12)$);
-      \coordinate (Bt) at ($(B)+({\phideg-90}:0.12)$);
-      \coordinate (Bc) at ($(Br)+(Bt)-(B)$);
-      \draw (Br) -- (Bc) -- (Bt);
-
-      % B 处角 phi 与 phi - pi/2 (错开半径避免遮挡)
-      \draw (B) -- ++({\phideg}:0.48);
-      \draw (B) -- ++(0.68, 0);
-      \draw ($(B)+(0:0.24)$) arc (0:\phideg:0.24);
-      \node[font=\scriptsize] at ($(B)+({\phideg/2}:0.39)$) {$\phi$};
-
-      \draw ($(B)+(0:0.42)$) arc (0:{\phideg-90}:0.42);
-      \draw[thin] ($(B)+({(\phideg-90)/2}:0.42)$) -- ($(B)+(0.86, 0.34)$)
-        node[right, font=\scriptsize] {$\phi-\dfrac{\pi}{2}$};
-
-      % O 处角 phi
-      \draw (0.24, 0) arc (0:\phideg:0.24);
-      \node[font=\scriptsize] at ({\phideg/2}:0.38) {$\phi$};
-
-      % 标点与标签
-      \fill (O) circle (1.2pt) node[below left=-1pt, font=\scriptsize] {$O$};
-      \fill (A) circle (1.2pt) node[below right=-1pt, font=\scriptsize] {$A$};
-      \fill (B) circle (1.3pt) node[above left=-1pt, font=\scriptsize] {$B$};
-      \fill (P) circle (1.3pt) node[right, font=\scriptsize] {$P(x,y)$};
-    \end{tikzpicture}
+    \input{figures/fig047_2}
     \caption*{图\ 47.2}
   \end{minipage}
 \end{figure}

@@ -1,0 +1,44 @@
+%% 图 28.1　《形形色色的曲线》　扫描 PDF p.54 ／ 原书第 46 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图28.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 48.4 × 42.3 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{25.10}                             % 拟合：原点 O 横坐标（fit 25.23 与 A 实测 30.73 - r 联合取）
+  \def\Oy{19.98}                             % 拟合：原点 O 纵坐标（fit 与 A 实测纵坐标一致）
+  \def\r{5.6343}                             % 拟合：定圆与动圆半径 r（fit 残差中位 0.081 mm）
+  \def\ang{36.0}                             % 实测：动圆圆心方位角（度，圆周最大误差 0.348 mm）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                           % 拟合：定圆圆心与原点 O
+  \ZXpt{A}{({\Ox + \r}, \Oy)}                                    % 公式：心脏线尖点（极点）A(r, 0)
+  \ZXpt{N}{({\Ox + \r*cos(\ang)}, {\Oy + \r*sin(\ang)})}         % 公式：两圆外切点 N
+  \ZXpt{C}{({\Ox + 2*\r*cos(\ang)}, {\Oy + 2*\r*sin(\ang)})}     % 公式：动圆圆心 C
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头，无刻度）
+  \draw[zx main, ->, >={Stealth[length=1.8mm, width=0.80mm]}] (6.01, \Oy) -- (43.94, \Oy); % 实测：x 轴左右端点（翼宽 0.80 mm 避开 x 字标）
+  \draw[zx main, ->] (\Ox, 2.88) -- (\Ox, 39.37);        % 实测：y 轴上下端点
+
+  % 定圆 O（半径 r）与动圆 C（半径 r，与定圆外切于 N）
+  \draw[zx thin] (O) circle (\r);                        % 公式：定圆 O
+  \draw[zx thin] (C) circle (\r);                        % 公式：动圆 C
+
+  % 心脏线 x = 2r cos t - r cos 2t, y = 2r sin t - r sin 2t（t=0/360 处为尖点 A）
+  \draw[zx thick]
+    plot[domain=0:360, samples=241, variable=\t]
+      ({\Ox + 2*\r*cos(\t) - \r*cos(2*\t)},
+       {\Oy + 2*\r*sin(\t) - \r*sin(2*\t)})
+    -- cycle;                                            % 公式：心脏线参数方程（闭合保尖点）
+
+  % ---- 点记号（仅尖点 A 为空心小圆圈；O 无点）----
+  \node[zx odot, minimum size=0.72mm] at (A) {};         % 原图：尖点 A 为空心小圆圈
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (23.31, 37.31) {$y$};               % 实测：y 轴箭头左侧
+  \node[zx label] at (27.55, 21.43) {$r$};               % 实测：线段 OA 上方
+  \node[zx label] at (23.53, 18.31) {$O$};               % 实测：原点 O 左下方
+  \node[zx label] at (31.40, 17.71) {$A$};               % 实测：尖点 A 右下方
+  \node[zx label] at (42.59, 18.45) {$x$};               % 实测：x 轴箭头下方
+\end{tikzpicture}

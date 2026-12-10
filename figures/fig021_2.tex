@@ -1,0 +1,66 @@
+%% 图 21.2　《形形色色的曲线》　扫描 PDF p.41 ／ 原书第 33 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图21.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 44.2 × 42.2 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.70}                             % 实测：定圆圆心与坐标原点 O 横坐标
+  \def\Oy{18.95}                             % 实测：坐标原点 O 纵坐标
+  \def\r{7.52}                               % 实测：动圆半径 r（定圆半径 2r = 15.04 mm，实测直径 GA = 30.10 mm）
+  \def\thDeg{59.8}                           % 实测：圆心角 theta = angle(AOB)（由 B(26.08, 32.00) 实测）
+  \def\extLen{5.20}                          % 实测：CM 过 M 向右下方延长实线长度 (mm)
+  \def\radTh{2.35}                           % 实测：O 处 theta 角弧半径 (mm)
+  \def\radPhi{2.30}                          % 实测：C 处 phi 角弧半径 (mm)
+  \def\radNegTh{2.35}                        % 实测：M 处 -theta 角弧半径 (mm)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：定圆圆心与原点 O
+  \ZXpt{G}{({\Ox - 2*\r}, \Oy)}              % 公式：定圆左端点 G(-2r, 0)
+  \ZXpt{A}{({\Ox + 2*\r}, \Oy)}              % 公式：定圆右端点 A(2r, 0)
+  \ZXpt{C}{({\Ox + \r*cos(\thDeg)}, {\Oy + \r*sin(\thDeg)})}       % 公式：动圆圆心 C(r cos theta, r sin theta)
+  \ZXpt{B}{({\Ox + 2*\r*cos(\thDeg)}, {\Oy + 2*\r*sin(\thDeg)})}   % 公式：两圆切点 B(2r cos theta, 2r sin theta)
+  \ZXpt{M}{({\Ox + 2*\r*cos(\thDeg)}, \Oy)}                        % 公式：动点 M(2r cos theta, 0)
+  \ZXpt{Cinit}{({\Ox + \r}, \Oy)}                                  % 公式：初始位置动圆圆心 (r, 0)
+  \ZXpt{Mext}{({\Ox + 2*\r*cos(\thDeg) + \extLen*cos(-\thDeg)}, {\Oy + \extLen*sin(-\thDeg)})} % 实测：CM 过 M 延长线末端
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头）
+  \draw[zx main, ->] (0.00, \Oy) -- (39.79, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.19) -- (\Ox, 38.86);        % 实测：y 轴上下端点
+
+  % 定圆 O（2r）、初始位置虚线圆（r）、滚动中动圆 C（r）
+  \draw[zx thick] (O) circle ({2*\r});                   % 公式：定圆 O（半径 2r）
+  \draw[zx main, zx dash] (Cinit) circle (\r);           % 公式：初始位置虚线圆（半径 r）
+  \draw[zx main] (C) circle (\r);                        % 公式：动圆 C（半径 r）
+
+  % 半径 CB、延长线 MMext 及三条向径矢量 OC, CM, OM（箭头紧靠实心点外缘）
+  \draw[zx thin] (C) -- (B);                             % 公式：动圆半径 CB
+  \draw[zx thin] (M) -- (Mext);                          % 实测：CM 过 M 向右下延长实线
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (C);       % 原图：向量 OC（带箭头）
+  \draw[zx main, ->, shorten >=0.45mm] (C) -- (M);       % 原图：向量 CM（带箭头）
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (M);       % 原图：向量 OM（带箭头）
+
+  % 三个角弧 theta（逆时针带箭头）、phi（原图无箭头）、-theta（顺时针带箭头）
+  \draw[zx thin, ->] ({\Ox + \radTh}, \Oy) arc (0:\thDeg:\radTh); % 公式：theta 角弧（逆时针）
+  \draw[zx thin] ($(C) + (\thDeg:\radPhi)$) arc (\thDeg:{-\thDeg}:\radPhi); % 公式：phi = 2*theta 角弧（原图无箭头）
+  \draw[zx thin, ->] ({\Ox + 2*\r*cos(\thDeg) + \radNegTh}, \Oy) arc (0:{-\thDeg}:\radNegTh); % 公式：-theta 角弧（顺时针）
+
+  % ---- 实心点（G, O, M, A, C, B 共 6 个）----
+  \foreach \P in {G, O, M, A, C, B} {
+    \node[zx dot] at (\P) {};                            % 原图：6 个关键点均为实心圆点
+  }
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (17.02, 37.38) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (26.81, 34.15) {$B$};               % 实测：切点 B 右上方
+  \node[zx label] at (21.62, 27.49) {$C$};               % 实测：圆心 C 左上方
+  \node[zx label] at (25.73, 25.03) {$\phi$};            % 实测：phi 角弧右旁
+  \node[zx label] at (22.16, 20.62) {$\theta$};          % 实测：theta 角弧右旁（微调避让箭头尾不压线）
+  \node[zx label] at (2.08, 16.83) {$G$};                % 实测：G 点左下方
+  \node[zx label] at (17.22, 17.36) {$O$};               % 实测：O 点左下方
+  \node[zx label] at (25.70, 16.76) {$M$};               % 实测：M 点左下方
+  \node[zx label] at (30.10, 17.06) {$-\theta$};         % 实测：-theta 角弧右旁
+  \node[zx label] at (35.12, 17.34) {$A$};               % 实测：A 点右下方
+  \node[zx label] at (38.55, 17.36) {$x$};               % 实测：x 轴箭头下方
+\end{tikzpicture}

@@ -1,0 +1,49 @@
+%% 图 33.1　《形形色色的曲线》　扫描 PDF p.60 ／ 原书第 52 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图33.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 49.4 × 48.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.00}                             % 实测：坐标轴交点（定圆圆心）O 横坐标
+  \def\Oy{23.38}                             % 实测：坐标轴交点（定圆圆心）O 纵坐标
+  \def\l{12.22}                              % 拟合：两等圆圆心距 l = OC（圆半径 l/2 = 6.11 mm，校正比例至 1.00）
+  \def\r{7.93}                               % 拟合：动点距离 r = CP（由 fit 拟合及比例 1.00 校定）
+  \def\th{31.0}                              % 实测：动圆心极角 ∠xOC（度）
+  \def\axL{4.45}                             % 实测：x 轴左端点 x
+  \def\axR{45.35}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{2.80}                             % 实测：y 轴下端点 y
+  \def\ayT{45.04}                            % 实测：y 轴上端箭头尖端 y
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                    % 实测：定圆圆心 O
+  \ZXpt{Xref}{({\Ox+10}, \Oy)}                                            % 公式：x 轴正向参考点
+  \ZXpt{C}{({\Ox+\l*cos(\th)}, {\Oy+\l*sin(\th)})}                        % 公式：动圆圆心 C
+  \ZXpt{P}{({\Ox+\l*cos(\th)+\r*cos(2*\th)}, {\Oy+\l*sin(\th)+\r*sin(2*\th)})} % 公式：轨迹动点 P
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                          % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                          % 实测：y 轴
+  % 2. 定圆 O 与动圆 C（等半径 l/2）
+  \draw[zx main] (O) circle ({0.5*\l});                                   % 公式：定圆 O
+  \draw[zx main] (C) circle ({0.5*\l});                                   % 公式：动圆 C
+  % 3. 连线 OC 与 CP
+  \draw[zx main] (O) -- (C) -- (P);                                       % 公式：圆心连线与矢径
+  % 4. 帕斯卡蜗线外摆线轨迹 (x,y) = (l cos t + r cos 2t, l sin t + r sin 2t)
+  \draw[zx thick]
+    plot[domain=0:360, samples=241, variable=\t]
+      ({\Ox+\l*cos(\t)+\r*cos(2*\t)}, {\Oy+\l*sin(\t)+\r*sin(2*\t)});     % 公式：外摆线方程
+
+  % ---- 关键点记号（O, C, P 均为实心黑点）----
+  \node[zx dot] at (O) {};                                                % 原图：点 O 为实心点
+  \node[zx dot] at (C) {};                                                % 原图：点 C 为实心点
+  \node[zx dot] at (P) {};                                                % 原图：点 P 为实心点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (16.61, 44.25) {$y$};                                % 实测：y 轴上端左侧
+  \node[zx label] at (42.75, 22.35) {$x$};                                % 实测：x 轴右端下方（目视与原图 x 完全重合且与 x 轴留白 1.03 mm）
+  \node[zx label] at (17.53, 21.72) {$O$};                                % 实测：原点 O 左下方
+  \node[zx label] at (30.45, 29.10) {$C$};                                % 实测：点 C 右下方（避开实心点留白）
+  \node[zx label] at (34.12, 38.59) {$P$};                                % 实测：点 P 上方偏右
+\end{tikzpicture}

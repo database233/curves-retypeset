@@ -1,0 +1,58 @@
+%% 图 31.1　《形形色色的曲线》　扫描 PDF p.57 ／ 原书第 49 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图31.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 38.9 × 30.6 mm（已裁剪底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{5.689}                             % 拟合：fit --polar 给出极点 O 横坐标
+  \def\Oy{14.349}                            % 拟合：fit --polar 给出极点 O 纵坐标
+  \def\r{7.190}                              % 拟合：fit 基础上按 1.02 倍匹配原图实测外框半径 r（OA = 2r）
+  \def\l{7.875}                              % 拟合：fit 基础上按 1.02 倍匹配辅助圆 A 半径 l
+  \def\th{21.2}                              % 实测：由原图 M、M1 空心圈实测极角 ∠AOM（度）
+  \def\axEnd{34.37}                          % 实测：极轴箭头右端 x 坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                                % 拟合：极点 O
+  \ZXpt{C}{({\Ox+\r}, \Oy)}                                                           % 公式：OA 中点（以 OA 为直径的圆心）
+  \ZXpt{A}{({\Ox+2*\r}, \Oy)}                                                         % 公式：辅助圆圆心 A(2r, 0)
+  \ZXpt{N}{({\Ox+2*\r*cos(\th)*cos(\th)}, {\Oy+2*\r*cos(\th)*sin(\th)})}              % 公式：垂足 N(2r cos th, th)
+  \ZXpt{M}{({\Ox+(2*\r*cos(\th)+\l)*cos(\th)}, {\Oy+(2*\r*cos(\th)+\l)*sin(\th)})}    % 公式：蜗线点 M
+  \ZXpt{M1}{({\Ox+(2*\r*cos(\th)-\l)*cos(\th)}, {\Oy+(2*\r*cos(\th)-\l)*sin(\th)})}   % 公式：绕扣上的点 M1
+  \ZXpt{D}{({\Ox+2*\r+\l*cos(\th)}, {\Oy+\l*sin(\th)})}                               % 公式：切点 D = A + l(cos th, sin th)
+  \ZXpt{D1}{({\Ox+2*\r-\l*cos(\th)}, {\Oy-\l*sin(\th)})}                              % 公式：切点 D1 = A - l(cos th, sin th)
+
+  % ---- 线条 ----
+  % 1. 极轴射线（自 O 向右过 A 至末端箭头）
+  \draw[zx main, ->] (O) -- (\axEnd, \Oy);                                            % 实测：极轴终点 x
+  % 2. 辅助圆 A（圆心 A，半径 l）与以 OA 为直径的圆（圆心 C，半径 r）
+  \draw[zx main] (A) circle (\l);                                                     % 公式：辅助圆 A
+  \draw[zx main] (C) circle (\r);                                                     % 公式：以 OA 为直径的辅助圆
+  % 3. 辅助连线：OM、AN、D1D、MD、M1D1
+  \draw[zx main] (O) -- (M);                                                          % 公式：过 O、M1、N、M 直线段
+  \draw[zx main] (A) -- (N);                                                          % 公式：垂线段 AN
+  \draw[zx main] (D1) -- (D);                                                         % 公式：圆 A 直径 D1AD
+  \draw[zx main] (M) -- (D);                                                          % 公式：切线段 MD
+  \draw[zx main] (M1) -- (D1);                                                        % 公式：切线段 M1D1
+  % 4. 帕斯卡蜗线 rho = 2r cos t + l（带绕扣，分段加密确保极点交叉处光滑）
+  \draw[zx thick]
+    plot[domain=0:120, samples=121, variable=\t]
+      ({\Ox+(2*\r*cos(\t)+\l)*cos(\t)}, {\Oy+(2*\r*cos(\t)+\l)*sin(\t)})
+    -- plot[domain=120:240, samples=121, variable=\t]
+      ({\Ox+(2*\r*cos(\t)+\l)*cos(\t)}, {\Oy+(2*\r*cos(\t)+\l)*sin(\t)})
+    -- plot[domain=240:360, samples=121, variable=\t]
+      ({\Ox+(2*\r*cos(\t)+\l)*cos(\t)}, {\Oy+(2*\r*cos(\t)+\l)*sin(\t)});
+
+  % ---- 关键点记号（仅 M、M1 为空心小圆圈；其余点无点）----
+  \node[zx odot, minimum size=0.58mm] at (M) {};                                      % 实测：原图 M 为空心小圆圈
+  \node[zx odot, minimum size=0.58mm] at (M1) {};                                     % 实测：原图 M1 为空心小圆圈
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (4.06, 14.01) {$O$};                                             % 实测：O 标在极点左侧
+  \node[zx label] at (10.03, 18.18) {$M_1$};                                          % 实测：M1 标在点 M1 正上方偏左
+  \node[zx label] at (10.79, 10.16) {$D_1$};                                          % 实测：D1 标在点 D1 左下方
+  \node[zx label] at (18.42, 21.03) {$N$};                                            % 实测：N 标在点 N 正上方
+  \node[zx label] at (20.90, 12.56) {$A$};                                            % 实测：A 标在点 A 右下方
+  \node[zx label] at (27.08, 15.60) {$D$};                                            % 实测：D 标在点 D 左下方、OD 线下方留白处
+  \node[zx label] at (28.11, 23.44) {$M$};                                            % 实测：M 标在点 M 右上方
+\end{tikzpicture}

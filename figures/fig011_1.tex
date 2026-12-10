@@ -1,0 +1,79 @@
+%% 图 11.1　《形形色色的曲线》　扫描 PDF p.22 ／ 原书第 14 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图11.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 77.6 × 25.4 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数（由 orig.png 拟合与实测）----
+  \def\xO{14.344}                                      % 拟合：坐标原点 O 横坐标
+  \def\yO{4.415}                                       % 拟合：坐标原点 O 纵坐标
+  \def\r{6.887}                                        % 拟合：动圆半径 r
+  \def\th{2.0163}                                      % 拟合：动圆滚转角 theta (rad)
+  \def\tL{-2.260}                                      % 实测：左侧前拱截断参数
+  \def\tR{2.520}                                       % 实测：右侧后拱截断参数（相对 2*pi）
+
+  % ---- 关键点 ----
+  \pgfmathsetmacro{\cx}{\xO + \r*\th}                  % 公式：圆心 C 横坐标 r*theta
+  \pgfmathsetmacro{\cy}{\yO + \r}                      % 公式：圆心 C 纵坐标 r
+  \pgfmathsetmacro{\mx}{\xO + \r*(\th - sin(\th r))}   % 公式：动点 M 横坐标 r*(theta - sin(theta))
+  \pgfmathsetmacro{\my}{\yO + \r*(1 - cos(\th r))}     % 公式：动点 M 纵坐标 r*(1 - cos(theta))
+  \pgfmathsetmacro{\angM}{270 - deg(\th)}              % 公式：向量 CM 方位角 alpha = 3pi/2 - theta (deg)
+  \pgfmathsetmacro{\xPeak}{\xO + pi*\r}                % 公式：拱顶横坐标 pi*r
+  \pgfmathsetmacro{\yPeak}{\yO + 2*\r}                 % 公式：拱顶纵坐标 2*r
+  \pgfmathsetmacro{\xK}{\xO + 2*pi*\r}                 % 公式：一拱右尖点横坐标 2*pi*r
+
+  \ZXpt{O}{(\xO, \yO)}                                 % 拟合：坐标原点 O
+  \ZXpt{C}{(\cx, \cy)}                                 % 公式：动圆圆心 C
+  \ZXpt{P}{(\cx, \yO)}                                 % 公式：动圆与 x 轴切点 P
+  \ZXpt{M}{(\mx, \my)}                                 % 公式：摆线上动点 M
+  \ZXpt{R}{({\cx + \r}, \cy)}                          % 公式：动圆水平向右半径右端点
+  \ZXpt{Peak}{(\xPeak, \yPeak)}                        % 公式：摆线拱顶
+  \ZXpt{PeakB}{(\xPeak, \yO)}                          % 公式：拱顶在 x 轴上的投影
+  \ZXpt{K}{(\xK, \yO)}                                 % 公式：摆线主拱右尖点
+  \ZXpt{Xtip}{(73.07, \yO)}                            % 实测：x 轴右箭头端点
+  \ZXpt{Ytip}{(\xO, 21.93)}                            % 实测：y 轴上箭头端点
+
+  % ---- 坐标轴与 y 轴高度 r 短刻线 ----
+  \draw[zx main, ->] (9.06, \yO) -- (Xtip);            % 实测：x 轴左起 9.06 mm
+  \draw[zx main, ->] (\xO, 1.02) -- (Ytip);            % 实测：y 轴下起 1.02 mm
+  \draw[zx thin] (\xO, \cy) -- ({\xO + 0.90}, \cy);    % 实测：y 轴高度 r 处向右短刻线
+
+  % ---- 摆线（分三段绘制以保持尖点 O、K 锐利）----
+  \draw[zx thick] plot[domain=\tL:0, samples=70, variable=\t]
+    ({\xO + \r*(\t - sin(\t r))}, {\yO + \r*(1 - cos(\t r))});
+  \draw[zx thick] plot[domain=0:6.283185, samples=160, variable=\t] % 公式：主拱 0..2*pi
+    ({\xO + \r*(\t - sin(\t r))}, {\yO + \r*(1 - cos(\t r))});
+  \draw[zx thick] plot[domain=6.283185:{6.283185 + \tR}, samples=75, variable=\t] % 公式：后拱 2*pi..2*pi+tR
+    ({\xO + \r*(\t - sin(\t r))}, {\yO + \r*(1 - cos(\t r))});
+
+  % ---- 动圆 C 及半径、向量 ----
+  \draw[zx main] (C) circle (\r);
+  \draw[zx main] (C) -- (P);
+  \draw[zx main] (C) -- (R);
+  \draw[zx main, ->] (O) -- (C);
+  \draw[zx main, ->, shorten >=0.55mm] (O) -- (M);     % 版式：箭头止于空心点 M 外缘
+  \draw[zx main, ->, shorten >=0.55mm] (C) -- (M);     % 版式：箭头止于空心点 M 外缘
+
+  % ---- 角度弧 alpha（带原图小箭头）与 theta（2026-12-06 按总编审校钉点去掉箭头）----
+  \draw[zx thin, ->, >={Stealth[length=1.10mm, width=0.65mm]}] % 实测：角弧小箭头尺寸
+    ({\cx + 1.35}, \cy) arc (0:\angM:1.35);            % 实测：alpha 角弧半径 1.35 mm
+  \draw[zx thin]                                       % 版式：theta 角弧无箭头（按总编审校意见）
+    (\cx, {\cy - 1.70}) arc (270:\angM:1.70);          % 实测：theta 角弧半径 1.70 mm
+
+  % ---- 拱高 2r 竖直双向箭头 ----
+  \draw[zx thin, <->] (PeakB) -- (Peak);
+
+  % ---- 点 M（空心小圆圈，绘于线条之上）----
+  \node[zx odot] at (M) {};
+
+  % ---- 标注（位置照原图实测）----
+  \node[zx label] at (13.32, 20.91) {$y$};             % 实测：y 轴标
+  \node[zx label] at (13.07, 3.15) {$O$};              % 实测：原点 O
+  \node[zx label] at (20.82, 15.80) {$M$};             % 实测：动点 M
+  \node[zx label] at (25.26, 10.98) {$\theta$};        % 实测：滚转角 theta
+  \node[zx label] at (29.09, 13.46) {$\alpha$};        % 实测：方向角 alpha
+  \node[zx label] at (29.33, 9.85) {$C$};              % 实测：圆心 C
+  \node[zx label] at (27.91, 3.03) {$P$};              % 实测：切点 P
+  \node[zx label, rotate=90, fill=white, inner sep=0.25pt] at ({\xPeak + 0.35}, 11.30) {$2r$}; % 实测：拱高 2r 竖排居中（右移 0.35mm 并收窄白底避让动圆）
+  \node[zx label] at (72.15, 2.28) {$x$};              % 实测：x 轴标
+\end{tikzpicture}

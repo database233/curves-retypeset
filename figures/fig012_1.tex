@@ -1,0 +1,79 @@
+%% 图 12.1　《形形色色的曲线》　扫描 PDF p.23 ／ 原书第 15 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图12.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 40.0 × 30.2 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数（由 orig.png 拟合与实测）----
+  \def\xO{8.213}                                       % 实测：坐标原点 O 横坐标
+  \def\yO{5.165}                                       % 实测：坐标原点 O 纵坐标
+  \def\xM{10.811}                                      % 拟合：切点 M 横坐标
+  \def\yM{10.873}                                      % 拟合：切点 M 纵坐标
+  \def\xP{26.527}                                      % 拟合：垂线 NP 横坐标
+  \def\yQ{21.042}                                      % 拟合：切线交点 Q 纵坐标
+  \def\yN{25.851}                                      % 拟合：曲线上点 N 纵坐标
+  \def\cthree{0.0010248}                               % 拟合：曲线 Gamma 三次项系数 c3
+
+  % ---- 衍生几何参数（严格保证 M 处相切于 MQ 且曲线严格过 N）----
+  \pgfmathsetmacro{\dxMP}{\xP - \xM}                   % 公式：水平增量 dx = xP - xM
+  \pgfmathsetmacro{\kTan}{(\yQ - \yM)/\dxMP}           % 公式：M 处切线斜率 k = (yQ - yM)/dx
+  \pgfmathsetmacro{\ctwo}{(\yN - \yM - \kTan*\dxMP - \cthree*\dxMP*\dxMP*\dxMP)/(\dxMP*\dxMP)} % 公式：曲线二次项系数 c2
+  \pgfmathsetmacro{\angAlpha}{atan(\kTan)}             % 公式：切线倾角 alpha (deg)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\xO, \yO)}                                 % 实测：坐标原点 O
+  \ZXpt{C}{(\xM, \yO)}                                 % 公式：M 在 x 轴的垂足 C
+  \ZXpt{D}{(\xP, \yO)}                                 % 公式：P 在 x 轴的垂足 D
+  \ZXpt{M}{(\xM, \yM)}                                 % 拟合：切点 M
+  \ZXpt{P}{(\xP, \yM)}                                 % 公式：直角顶点 P (MP 平行 x 轴, NP 平行 y 轴)
+  \ZXpt{Q}{(\xP, \yQ)}                                 % 拟合：切线 MQ 与垂线 NP 的交点 Q
+  \ZXpt{N}{(\xP, \yN)}                                 % 拟合：曲线 Gamma 上点 N
+  \ZXpt{Xtip}{(34.29, \yO)}                            % 实测：x 轴右箭头端点
+  \ZXpt{Ytip}{(\xO, 29.72)}                            % 实测：y 轴上箭头端点
+
+  % ---- 坐标轴 ----
+  \draw[zx main, ->] (4.32, \yO) -- (Xtip);            % 实测：x 轴左起 4.32 mm
+  \draw[zx main, ->] (\xO, 1.02) -- (Ytip);            % 实测：y 轴下起 1.02 mm
+
+  % ---- 曲线 Gamma（严格过 M、N 且在 M 处与 MQ 相切）----
+  \draw[zx thick] plot[domain=-5.21:17.66, samples=100, variable=\u] % 实测：曲线域 u = x - xM
+    ({\xM + \u}, {\yM + \kTan*\u + \ctwo*\u*\u + \cthree*\u*\u*\u});
+
+  % ---- 构造线段与辅助虚线（切线止于 Q，P 处无直角记号）----
+  \draw[zx main, zx dash] (M) -- (C);
+  \draw[zx main, zx dash] (P) -- (D);
+  \draw[zx main] (M) -- (P);
+  \draw[zx main] (P) -- (N);
+  \draw[zx main] (M) -- (Q);
+
+  % ---- 夹角 alpha 角弧（无箭头）----
+  \draw[zx thin] ({\xM + 3.15}, \yM) arc (0:\angAlpha:3.15); % 实测：alpha 角弧半径 3.15 mm
+
+  % ---- 右侧大括号 Delta y ----
+  \draw[zx thin, decorate, decoration={brace, amplitude=1.30mm}] % 实测：大括号振幅 1.30 mm
+    (29.30, \yN) -- (29.30, \yM);                      % 实测：大括号横坐标 29.30 mm
+
+  % ---- 实心点 M、P、Q、N ----
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (P) {};
+  \node[zx dot] at (Q) {};
+  \node[zx dot] at (N) {};
+
+  % ---- 标注（位置照原图实测）----
+  \node[zx label] at (6.56, 28.49) {$y$};              % 实测：y 轴标
+  \node[zx label] at (6.39, 10.53) {$\Gamma$};         % 实测：曲线名 Gamma
+  \node[zx label] at (6.74, 3.42) {$O$};               % 实测：原点 O
+  \node[zx label] at (10.77, 3.45) {$C$};              % 实测：垂足 C
+  \node[zx label] at (26.24, 3.42) {$D$};              % 实测：垂足 D
+  \node[zx label] at (33.01, 3.64) {$x$};              % 实测：x 轴标
+  \node[zx label] at (10.57, 12.98) {$M$};             % 实测：点 M
+  \node[zx label] at (14.53, 11.96) {$\alpha$};        % 实测：夹角 alpha
+  \node[zx label] at (19.56, 8.94) {$dx$};             % 实测：水平边 dx
+  \node[zx label] at (19.45, 14.73) {$ds$};            % 实测：切线段 ds
+  \node[zx label] at (19.85, 21.45) {$\Delta s$};      % 实测：弧长 Delta s
+  \node[zx label] at (24.53, 14.08) {$dy$};            % 实测：竖直边 dy
+  \node[zx label] at (28.12, 10.15) {$P$};             % 实测：点 P
+  \node[zx label] at (28.23, 21.03) {$Q$};             % 实测：点 Q
+  \node[zx label] at (25.44, 27.37) {$N$};             % 实测：点 N
+  \node[zx label] at (33.05, 17.82) {$\Delta y$};      % 实测：总增量 Delta y
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+%% 图 45.3　《形形色色的曲线》　扫描 PDF p.85 ／ 原书第 77 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图45.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 18.3 × 19.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Cx{8.285}                             % 拟合：曲线中心横坐标（fit 中位残差 0.081 mm）
+  \def\Cy{8.493}                             % 拟合：曲线中心纵坐标（fit 中位残差 0.081 mm）
+  \def\lval{4.455}                           % 拟合：圆心距 l（fit，正文 0 < h < l）
+  \def\hval{3.345}                           % 拟合：刀尖半径 h（fit，正文 m = 1/6）
+
+  % ---- 导出量（正文：m = 1/6，周期 12π）----
+  \pgfmathsetmacro{\rmax}{\lval+\hval}       % 公式：最大极径 l + h
+  \pgfmathsetmacro{\rmin}{\lval-\hval}       % 公式：最小极径 l - h（正六边形核内切圆半径）
+  \pgfmathsetmacro{\rhex}{\rmin/cos(30)}     % 公式：正六边形核外接圆半径 (l - h)/cos(30°)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Cx, \Cy)}                       % 拟合：曲线中心 O
+  \ZXpt{Pmax}{({\Cx+\rmax}, \Cy)}            % 公式：右侧瓣尖（θ = 0，距 O 为 l + h）
+  \ZXpt{Pmin}{({\Cx+\rmin*cos(30)}, {\Cy+\rmin*sin(30)})} % 公式：核边中点（θ = π，距 O 为 l - h）
+
+  % ---- 中心正六边形“核”微斜细排线（纯黑细线，不用 pattern）----
+  \begin{scope}
+    \clip
+      ({\Cx+\rhex*cos(0)}, {\Cy+\rhex*sin(0)}) --
+      ({\Cx+\rhex*cos(60)}, {\Cy+\rhex*sin(60)}) --
+      ({\Cx+\rhex*cos(120)}, {\Cy+\rhex*sin(120)}) --
+      ({\Cx+\rhex*cos(180)}, {\Cy+\rhex*sin(180)}) --
+      ({\Cx+\rhex*cos(240)}, {\Cy+\rhex*sin(240)}) --
+      ({\Cx+\rhex*cos(300)}, {\Cy+\rhex*sin(300)}) -- cycle;
+    \foreach \dy in {-1.08, -0.72, -0.36, 0.00, 0.36, 0.72, 1.08} { % 实测：核内向右下约 -18° 细排线（间距 0.36 mm）
+      \draw[zx thin] ({\Cx-1.6}, {\Cy+\dy+0.50}) -- ({\Cx+1.6}, {\Cy+\dy-0.50});
+    }
+  \end{scope}
+
+  % ---- 刀尖轨迹曲线（m = 1/6，θ ∈ [0, 2160°]）----
+  \draw[zx thick, smooth, domain=0:2160, samples=420, variable=\t]
+    plot ({\Cx + \lval*cos(\t/6) + \hval*cos(5*\t/6)},
+          {\Cy + \lval*sin(\t/6) - \hval*sin(5*\t/6)}); % 公式：第 45 节参数方程（m = 1/6）
+\end{tikzpicture}

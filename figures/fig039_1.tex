@@ -1,0 +1,47 @@
+%% 图 39.1　《形形色色的曲线》　扫描 PDF p.74 ／ 原书第 66 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图39.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 40.1 × 26.4 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{7.79}                              % 实测：原点 O 横坐标（y 轴实测）
+  \def\Oy{4.74}                              % 实测：原点 O 纵坐标（x 轴实测）
+  \def\OA{23.62}                             % 实测：截距 OA（直线 AB 拟合与 x 轴交点）
+  \def\OB{12.83}                             % 实测：截距 OB（直线 AB 拟合与 y 轴交点）
+  \def\axL{4.49}                             % 实测：x 轴左端点 x
+  \def\axR{35.64}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.02}                             % 实测：y 轴下端点 y
+  \def\ayT{23.00}                            % 实测：y 轴上端箭头尖端 y
+
+  % ---- 导出垂足坐标（OM ⊥ AB, MP ⊥ OA）----
+  \pgfmathsetmacro{\Mx}{\Ox + (\OA*\OB*\OB)/(\OA*\OA+\OB*\OB)} % 公式：垂足 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + (\OA*\OA*\OB)/(\OA*\OA+\OB*\OB)} % 公式：垂足 M 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                         % 实测：原点 O
+  \ZXpt{A}{({\Ox+\OA}, \Oy)}                                   % 实测：AB 在 x 轴上端点 A
+  \ZXpt{B}{(\Ox, {\Oy+\OB})}                                   % 实测：AB 在 y 轴上端点 B
+  \ZXpt{M}{(\Mx, \My)}                                         % 公式：由 O 向 AB 作垂线的垂足 M
+  \ZXpt{P}{(\Mx, \Oy)}                                         % 公式：由 M 向 OA 作垂线的垂足 P
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);               % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);               % 实测：y 轴
+  % 2. 线段 AB、垂线 OM、垂线 MP（全实线，无点、无直角记号）
+  \draw[zx main] (B) -- (A);                                   % 公式：定长线段 AB
+  \draw[zx main] (O) -- (M);                                   % 公式：垂线 OM ⊥ AB
+  \draw[zx main] (M) -- (P);                                   % 公式：垂线 MP ⊥ OA
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (6.40, 22.00) {$y$};                      % 实测：y 轴顶端左侧
+  \node[zx label] at (6.40, 17.40) {$B$};                      % 实测：点 B 左侧
+  \node[zx label] at (13.60, 16.50) {$M$};                     % 实测：点 M 上方
+  \node[zx label] at (14.20, 9.60) {$y$};                      % 实测：线段 MP 右侧坐标标注 y
+  \node[zx label] at (6.30, 3.20) {$O$};                       % 实测：原点 O 左下方
+  \node[zx label] at (9.80, 3.60) {$x$};                       % 实测：线段 OP 下方坐标标注 x
+  \node[zx label] at (12.60, 3.10) {$P$};                      % 实测：点 P 下方
+  \node[zx label] at (30.80, 3.10) {$A$};                      % 实测：点 A 下方
+  \node[zx label] at (34.50, 3.20) {$x$};                      % 实测：x 轴右端下方
+\end{tikzpicture}

@@ -1,0 +1,131 @@
+%% 图 15.1　《形形色色的曲线》　扫描 PDF p.29 ／ 原书第 21 页
+%% 按 review/插图复刻标准.md（A 解析曲线 ＋ D 立体示意，不用 pattern，斜线阴影逐条画纯黑细线）复刻；复刻卡：review/复刻卡/图15.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 69.3 × 22.9 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数（由 orig.png 拟合与实测）----
+  \def\xO{13.462}                                     % 拟合：摆线原点 O 横坐标
+  \def\yO{18.116}                                     % 拟合：摆线原点 O 纵坐标 (x 轴高度)
+  \def\r{6.600}                                       % 拟合：摆线滚圆半径 (等比例 rx=ry=r)
+  \def\rb{1.050}                                      % 拟合：滚珠半径
+  \def\tM{1.400}                                      % 拟合：滚珠 M 槽接触角参数 (80.21 deg)
+  \def\tN{2.365}                                      % 拟合：滚珠 N 槽接触角参数 (135.50 deg)
+  \def\xL{9.906}                                      % 实测：钢板正面左边界
+  \def\xR{58.600}                                     % 实测：钢板正面右边界
+  \def\yB{1.400}                                      % 实测：钢板正面底边界
+  \def\dxThree{1.250}                                 % 拟合：斜二测立体拉伸 dx
+  \def\dyThree{0.960}                                 % 拟合：斜二测立体拉伸 dy
+  \def\hStep{1.0583}                                  % 实测：45 度剖面斜线水平步距
+  \def\hPhase{0.4567}                                 % 实测：45 度剖面斜线 y=0 截距相位
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\xO, \yO)}                                % 拟合：摆线槽左上角原点
+  \ZXpt{Rtop}{({\xO + 2*pi*\r}, \yO)}                 % 公式：摆线槽右上顶点 (theta=2*pi)
+  \ZXpt{K}{({\xO + pi*\r}, {\yO - 2*\r})}             % 公式：摆线槽最低点 K (theta=pi)
+  \ZXpt{Ktop}{({\xO + pi*\r}, \yO)}                   % 公式：K 在 x 轴上的垂直投影
+  \ZXpt{Xtip}{(64.77, \yO)}                           % 实测：x 轴右箭头端点
+  \ZXpt{Ytip}{(\xO, 2.15)}                            % 实测：y 轴下箭头端点
+
+  % 滚珠 M 的接触点 Mc、球心 Mb（沿摆线内法线偏移 rb）、切向校验点 Mtan 与球底/球顶
+  \pgfmathsetmacro{\xMc}{\xO + \r*(\tM - sin(\tM r))} % 公式：M 接触点 x
+  \pgfmathsetmacro{\yMc}{\yO - \r*(1 - cos(\tM r))}   % 公式：M 接触点 y
+  \pgfmathsetmacro{\nxM}{cos(\tM/2 r)}                % 公式：M 处内法线 x 分量
+  \pgfmathsetmacro{\nyM}{sin(\tM/2 r)}                % 公式：M 处内法线 y 分量
+  \pgfmathsetmacro{\xMb}{\xMc + \rb*\nxM}             % 公式：球 M 球心 x
+  \pgfmathsetmacro{\yMb}{\yMc + \rb*\nyM}             % 公式：球 M 球心 y
+  \pgfmathsetmacro{\yMbot}{\yMb - \rb}                % 公式：球 M 最底端 y (= y_0 参考高)
+  \ZXpt{Mc}{(\xMc, \yMc)}                             % 公式：滚珠 M 与摆线接触点
+  \ZXpt{Mb}{(\xMb, \yMb)}                             % 公式：滚珠 M 球心
+  \ZXpt{Mtan}{({\xMc + sin(\tM/2 r)}, {\yMc - cos(\tM/2 r)})} % 公式：M 处摆线切向点
+  \ZXpt{Mbot}{(\xMb, \yMbot)}                         % 公式：球 M 最底端 (y_0 等高参考点)
+  \ZXpt{Mtop}{(\xMb, {\yMb + \rb})}                   % 公式：球 M 最顶端
+
+  % 滚珠 N 的接触点 Nc、球心 Nb、切向校验点 Ntan 与球底/球顶
+  \pgfmathsetmacro{\xNc}{\xO + \r*(\tN - sin(\tN r))} % 公式：N 接触点 x
+  \pgfmathsetmacro{\yNc}{\yO - \r*(1 - cos(\tN r))}   % 公式：N 接触点 y
+  \pgfmathsetmacro{\nxN}{cos(\tN/2 r)}                % 公式：N 处内法线 x 分量
+  \pgfmathsetmacro{\nyN}{sin(\tN/2 r)}                % 公式：N 处内法线 y 分量
+  \pgfmathsetmacro{\xNb}{\xNc + \rb*\nxN}             % 公式：球 N 球心 x
+  \pgfmathsetmacro{\yNb}{\yNc + \rb*\nyN}             % 公式：球 N 球心 y
+  \pgfmathsetmacro{\yNbot}{\yNb - \rb}                % 公式：球 N 最底端 y (= y 参考高)
+  \ZXpt{Nc}{(\xNc, \yNc)}                             % 公式：滚珠 N 与摆线接触点
+  \ZXpt{Nb}{(\xNb, \yNb)}                             % 公式：滚珠 N 球心
+  \ZXpt{Ntan}{({\xNc + sin(\tN/2 r)}, {\yNc - cos(\tN/2 r)})} % 公式：N 处摆线切向点
+  \ZXpt{Nbot}{(\xNb, \yNbot)}                         % 公式：球 N 最底端 (y 等高参考点)
+  \ZXpt{Ntop}{(\xNb, {\yNb + \rb})}                   % 公式：球 N 最顶端
+
+  % y_0 水平等高线左右端点（右侧止于右槽壁同高度处）
+  \pgfmathsetmacro{\tRzero}{2*pi - acos(1 - (\yO - \yMbot)/\r)*pi/180} % 公式：右壁 y_0 对应角参数
+  \pgfmathsetmacro{\xYzeroR}{\xO + \r*(\tRzero - sin(\tRzero r))}        % 公式：右壁 y_0 交点 x
+  \ZXpt{Y0L}{(6.90, \yMbot)}                          % 实测：y_0 参考线左端
+  \ZXpt{Y0R}{(\xYzeroR, \yMbot)}                      % 公式：y_0 参考线右壁交点
+  \ZXpt{YL}{(4.35, \yNbot)}                           % 实测：y 参考线左端
+
+  % ---- 1. 立体背景面与内槽立体壁 ----
+  % 左肩顶面、右肩顶面与右立面斜二测延伸
+  \fill[white] (\xL, \yO) -- ({\xL+\dxThree}, {\yO+\dyThree}) -- ({\xO+\dxThree}, {\yO+\dyThree}) -- (O) -- cycle;
+  \draw[zx main] (\xL, \yO) -- ({\xL+\dxThree}, {\yO+\dyThree}) -- ({\xO+\dxThree}, {\yO+\dyThree}) -- (O);
+  \fill[white] (\xR, \yB) -- ({\xR+\dxThree}, {\yB+\dyThree}) -- ({\xR+\dxThree}, {\yO+\dyThree}) -- (\xR, \yO) -- cycle;
+  \draw[zx main] (\xR, \yB) -- ({\xR+\dxThree}, {\yB+\dyThree}) -- ({\xR+\dxThree}, {\yO+\dyThree}) -- ({\xO+2*pi*\r+\dxThree}, {\yO+\dyThree}) -- (Rtop);
+  \draw[zx main] (\xR, \yO) -- ({\xR+\dxThree}, {\yO+\dyThree});
+
+  % 摆线槽后壁立体上沿（仅露出于前缘上方的可见段 theta ∈ [0, 4.45]；2026-12-06 按总编审校意见去掉槽壁内侧易与滚动轨迹混淆的手绘短斜纹）
+  \draw[zx main] plot[domain=0:4.45, samples=90, variable=\t] % 公式：拉伸向量斜率匹配临界角 4.45 rad
+    ({\xO + \dxThree + \r*(\t - sin(\t r))}, {\yO + \dyThree - \r*(1 - cos(\t r))});
+
+  % ---- 2. 正面钢板剖面（白底裁剪后逐条画 45 度黑色细线，不用 pattern）----
+  \begin{scope}
+    \fill[white]
+      (\xL, \yB) -- (\xR, \yB) -- (\xR, \yO) -- (Rtop)
+      -- plot[domain=6.283185:0, samples=140, variable=\t] % 公式：摆线右顶到左顶
+        ({\xO + \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))})
+      -- (\xL, \yO) -- cycle;
+    \clip
+      (\xL, \yB) -- (\xR, \yB) -- (\xR, \yO) -- (Rtop)
+      -- plot[domain=6.283185:0, samples=140, variable=\t] % 公式：剖面裁剪区边界
+        ({\xO + \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))})
+      -- (\xL, \yO) -- cycle;
+    \foreach \k in {-12,...,62} {
+      \pgfmathsetmacro{\xbot}{\hPhase + \k*\hStep + \yB} % 公式：斜线底端 x (45 度)
+      \pgfmathsetmacro{\xtop}{\hPhase + \k*\hStep + \yO} % 公式：斜线顶端 x (45 度)
+      \draw[zx thin] (\xbot, \yB) -- (\xtop, \yO);
+    }
+  \end{scope}
+
+  % ---- 3. 正面钢板外框与摆线槽前缘轮廓 ----
+  \draw[zx thick] (O) -- (\xL, \yO) -- (\xL, \yB) -- (\xR, \yB) -- (\xR, \yO) -- (Rtop);
+  \draw[zx thick] plot[domain=0:6.283185, samples=150, variable=\t] % 公式：完整摆线槽前缘 (0..2pi)
+    ({\xO + \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))});
+
+  % ---- 4. 坐标轴、参考等高线与双向高度尺寸标注 ----
+  \draw[zx thin] (4.40, \yO) -- (\xL, \yO);          % 实测：左上高度尺寸延出参考线
+  \draw[zx thin] (O) -- (Rtop);                      % 公式：槽口连线段 x 轴
+  \draw[zx main, ->] (\xR, \yO) -- (Xtip);           % 实测：x 轴右伸出段与箭头
+  \draw[zx main, ->] (O) -- (Ytip);                  % 公式：y 轴竖直向下
+
+  \draw[zx thin] (Y0L) -- (Y0R);                     % 公式：y_0 水平等高线（经过 M 底部横贯至右壁）
+  \draw[zx thin] (YL) -- (Nbot);                     % 公式：y 水平参考线（延至 N 底部）
+
+  % 左侧双向尺度箭头
+  \draw[zx thin, <->] (8.13, \yO) -- (8.13, \yMbot); % 实测：y_0 高度双向箭头
+  \draw[zx thin, <->] (5.93, \yO) -- (5.93, \yNbot); % 实测：y 高度双向箭头
+
+  % ---- 5. 滚珠 M 与 N（白底遮盖内部线，黑色描边与高光暗面弧）----
+  \fill[white] (Mb) circle (\rb);
+  \draw[zx main] (Mb) circle (\rb);
+  \draw[zx thin] ({\xMb + 0.68*\rb*cos(145)}, {\yMb + 0.68*\rb*sin(145)}) arc (145:265:{0.68*\rb}); % 版式：滚珠 M 内阴影弧
+  \fill[white] (Nb) circle (\rb);
+  \draw[zx main] (Nb) circle (\rb);
+  \draw[zx thin] ({\xNb + 0.68*\rb*cos(145)}, {\yNb + 0.68*\rb*sin(145)}) arc (145:265:{0.68*\rb}); % 版式：滚珠 N 内阴影弧
+
+  % ---- 6. 标注（照原图方位并避让墨线与阴影斜线）----
+  \node[zx label, fill=white, inner sep=0.3pt] at ({\xO - 1.5}, {\yO - 1.7}) {$O$}; % 实测：O 在原点左下方白底遮罩内
+  \node[zx label] at ({\xMb + 2.5}, {\yMb + 1.0}) {$M$};                           % 实测：M 在球 M 右上方
+  \node[zx label] at ({\xNb + 2.35}, {\yNb + 1.05}) {$N$};                         % 实测：N 在球 N 右上方
+  \node[zx label, fill=white, inner sep=0.3pt] at ({\xO + pi*\r + 0.65}, {\yO - 2*\r - 1.98}) {$K$}; % 实测：K 在最低点下方白底内
+  \node[zx label] at (63.4, {\yO - 1.25}) {$x$};                                   % 实测：x 在 x 轴箭头下方
+  \node[zx label, fill=white, inner sep=0.3pt] at ({\xO - 1.5}, 4.4) {$y$};        % 实测：y 在 y 轴下端左侧白底内
+  \node[zx label, fill=white, inner sep=0.6pt] at (8.13, 15.2) {$y_{\scriptscriptstyle 0}$};            % 实测：y_0 居于尺寸箭头中段，下标按原书缩小
+  \node[zx label, fill=white, inner sep=0.6pt] at (5.93, 12.4) {$y$};              % 实测：y 居于左尺寸箭头中段
+\end{tikzpicture}

@@ -35,6 +35,9 @@
   intersections,
   patterns
 }
+% 工作区内用共享的 zxfig.tex；同步到独立仓库 curves-retypeset 后，用其根目录的副本
+\InputIfFileExists{../../shared/tex/zxfig.tex}{}{\input{zxfig.tex}}
+\input{figures/_book.tex}
 
 % 图表与混排控制
 \usepackage{graphicx}
@@ -56,8 +59,8 @@
 \usepackage{titletoc}
 \usepackage[
   colorlinks=true,
-  linkcolor=accentblue,
-  urlcolor=accentblue,
+  linkcolor=black,   % 文字一律纯黑（判例 J3；总编 2026-12-07 要求文字全改黑色）
+  urlcolor=black,
   bookmarksnumbered=true,
   pdfstartview=FitH
 ]{hyperref}
@@ -89,7 +92,7 @@
 % ------------------------------------------------------------------------------
 \renewcommand{\thesection}{\arabic{section}}
 \titleformat{\section}
-  {\centering\large\sffamily\bfseries\color{accentblue}}
+  {\centering\large\sffamily\bfseries}
   {\thesection.}{0.45em}{}
 \titlespacing*{\section}{0pt}{1.0\baselineskip}{0.65\baselineskip}
 
@@ -100,7 +103,7 @@
   chapter = {
     name = {},
     number = {},
-    format = \centering\Large\sffamily\bfseries\color{accentblue},
+    format = \centering\Large\sffamily\bfseries,
     beforeskip = 0.8\baselineskip,
     afterskip = 0.8\baselineskip,
     pagestyle = fancy
@@ -118,11 +121,11 @@
 % ------------------------------------------------------------------------------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[LE,RO]{\footnotesize\color{mutedgray} 形形色色的曲线}
-\fancyhead[LO,RE]{\footnotesize\color{mutedgray} \leftmark}
+\fancyhead[LE,RO]{\footnotesize 形形色色的曲线}
+\fancyhead[LO,RE]{\footnotesize \leftmark}
 \fancyfoot[C]{\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{mutedgray!40}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrule}{\hbox to\headwidth{\leaders\hrule height \headrulewidth\hfill}}
 
 % 允许较长多行公式适当跨页，减少大段空白
 \allowdisplaybreaks[2]

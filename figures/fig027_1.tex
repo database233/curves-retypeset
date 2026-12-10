@@ -1,0 +1,60 @@
+%% 图 27.1　《形形色色的曲线》　扫描 PDF p.51 ／ 原书第 43 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图27.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 47.6 × 37.8 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.92}                             % 实测：定圆圆心（原点）O 横坐标
+  \def\Oy{15.92}                             % 实测：定圆圆心（原点）O 纵坐标
+  \def\R{11.05}                              % 实测：定圆半径 R（原图圈最大误差 0.08 mm）
+  \def\r{6.75}                               % 实测：动圆半径 r（原图圈最大误差 0.63 mm）
+  \def\angAON{35.0}                          % 实测：接触点极角 ∠AON（度，使 M、O1 偏差均 < 0.85 mm）
+  \pgfmathsetmacro{\tdeg}{(\R/\r)*\angAON}   % 公式：无滑动滚动条件 rt = R * angAON => t = (R/r)*angAON
+  \pgfmathsetmacro{\alp}{\angAON - 180 + \tdeg} % 公式：正文 O1M 幅角 alpha = (r/R)t - 180 + t
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                 % 实测：定圆圆心 O
+  \ZXpt{A}{({\Ox + \R}, \Oy)}                                          % 公式：起始接触点 A(R, 0)
+  \ZXpt{N}{({\Ox + \R*cos(\angAON)}, {\Oy + \R*sin(\angAON)})}        % 公式：两圆接触点 N
+  \ZXpt{O1}{({\Ox + (\R+\r)*cos(\angAON)}, {\Oy + (\R+\r)*sin(\angAON)})} % 公式：动圆圆心 O1
+  \ZXpt{M}{({\Ox + (\R+\r)*cos(\angAON) + \r*cos(\alp)}, {\Oy + (\R+\r)*sin(\angAON) + \r*sin(\alp)})} % 公式：动点 M
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头，无刻度）
+  \draw[zx main, ->] (4.40, \Oy) -- (43.18, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.35) -- (\Ox, 34.37);        % 实测：y 轴上下端点
+
+  % 定圆 O（半径 R）与动圆 O1（半径 r）
+  \draw[zx main] (O) circle (\R);                        % 公式：定圆 O
+  \draw[zx main] (O1) circle (\r);                       % 公式：动圆 O1
+
+  % 向量 OO1, O1M, OM（均带终端箭头，shorten 避让实心点）与 O1 水平右射线
+  \draw[zx thin, ->, shorten >=0.48mm] (O) -- (O1);      % 公式：向量 OO1（过切点 N）
+  \draw[zx thin, ->, >={Stealth[length=1.25mm, width=0.75mm]}, shorten >=0.48mm] (O1) -- (M); % 公式：向量 O1M（紧凑箭头避让 t 框）
+  \draw[zx thin, ->, shorten >=0.48mm] (O) -- (M);       % 公式：向量 OM
+  \draw[zx thin] (O1) -- ++(\r, 0);                      % 公式：过 O1 水平向右半径射线（无箭头）
+
+  % 角弧 t（由 O1M 至 O1N，原图无箭头）与 角弧 alpha（由水平右射线顺时针至 O1M，带箭头）
+  \draw[zx thin]
+    ($(O1) + (\alp:1.30)$) arc[start angle=\alp, end angle={\angAON - 180}, radius=1.30]; % 实测：角 t 弧半径 1.30 mm（原图无箭头）
+  \draw[zx thin, ->, >=Stealth, >={Stealth[length=1.2mm, width=0.75mm]}]
+    ($(O1) + (0:3.30)$) arc[start angle=0, end angle=\alp, radius=3.30]; % 实测：角 alpha 弧半径 3.30 mm
+
+  % ---- 关键点记号（O, N, O1, M 为实心点；A 无点）----
+  \node[zx dot] at (O) {};                               % 原图：点 O 为实心点
+  \node[zx dot] at (N) {};                               % 原图：切点 N 为实心点
+  \node[zx dot] at (O1) {};                              % 原图：动圆心 O1 为实心点
+  \node[zx dot] at (M) {};                               % 原图：动点 M 为实心点
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (17.20, 33.00) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (33.75, 27.55) {$O_1$};             % 实测：动圆心 O1 正上方
+  \node[zx label] at (37.21, 24.02) {$\alpha$};          % 实测：角 alpha 弧外右下方
+  \node[zx label] at (32.68, 22.68) {$t$};               % 实测：角 t 弧左下方（避开 t 弧与 O1M 掩膜）
+  \node[zx label] at (25.89, 22.23) {$N$};               % 实测：切点 N 左上方
+  \node[zx label] at (36.45, 17.48) {$M$};               % 实测：点 M 右下方
+  \node[zx label] at (31.36, 14.25) {$A$};               % 实测：点 A 右下方
+  \node[zx label] at (17.48, 14.25) {$O$};               % 实测：原点 O 左下方
+  \node[zx label] at (41.77, 13.91) {$x$};               % 实测：x 轴箭头下方（微避箭头翼掩膜）
+\end{tikzpicture}

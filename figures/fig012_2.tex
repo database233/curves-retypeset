@@ -1,0 +1,49 @@
+%% 图 12.2　《形形色色的曲线》　扫描 PDF p.24 ／ 原书第 16 页
+%% 按 review/插图复刻标准.md 及判例 J2 复刻；复刻卡：review/复刻卡/图12.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 32.6 × 31.6 mm（含底部图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数（由 orig.png 拟合与实测）----
+  \def\xM{4.514}                                       % 拟合：左下顶点 M 横坐标
+  \def\yM{11.377}                                      % 拟合：左下顶点 M 纵坐标
+  \def\xP{27.881}                                      % 拟合：直角顶点 P 横坐标
+  \def\yN{27.964}                                      % 拟合：右上顶点 N 纵坐标
+  \def\ctwo{0.012289}                                  % 拟合：曲线弧 MN 二次项系数 c2
+  \def\cthree{0.0000257}                               % 拟合：曲线弧 MN 三次项系数 c3
+  \def\rAlp{5.600}                                     % 实测：alpha 角弧半径
+  \def\dSq{1.450}                                      % 实测：P 处直角方框边长
+
+  % ---- 衍生参数（严格保证曲线弧过 M 与 N，且 alpha 角弧精确交于曲线弧）----
+  \pgfmathsetmacro{\dxMP}{\xP - \xM}                   % 公式：水平直角边长 dx
+  \pgfmathsetmacro{\cone}{(\yN - \yM - \ctwo*\dxMP*\dxMP - \cthree*\dxMP*\dxMP*\dxMP)/\dxMP} % 公式：曲线弧一次项系数 c1
+  % 求解 u^2 + (c1*u + c2*u^2 + c3*u^3)^2 = rAlp^2 得 uA = 5.06055 mm，对应交点角 25.351 deg
+  \def\uA{5.06055}                                     % 公式：半径 5.60 mm 圆与曲线弧精确交点水平偏移
+  \pgfmathsetmacro{\vA}{\cone*\uA + \ctwo*\uA*\uA + \cthree*\uA*\uA*\uA} % 公式：交点竖直偏移
+  \pgfmathsetmacro{\angA}{atan2(\vA, \uA)}             % 公式：alpha 角弧终止角 (deg)
+
+  % ---- 关键点 ----
+  \ZXpt{M}{(\xM, \yM)}                                 % 拟合：顶点 M
+  \ZXpt{P}{(\xP, \yM)}                                 % 公式：直角顶点 P
+  \ZXpt{N}{(\xP, \yN)}                                 % 拟合：顶点 N
+  \ZXpt{A1}{({\xM + \rAlp}, \yM)}                      % 公式：alpha 角弧在 MP 上起点
+  \ZXpt{A2}{({\xM + \uA}, {\yM + \vA})}                % 公式：alpha 角弧在曲线弧 MN 上终点
+
+  % ---- 线条（依判例 J2，斜边 MN 绘为原图曲线弧）----
+  \draw[zx main] (M) -- (P) -- (N);
+  \draw[zx thick] plot[domain=0:\dxMP, samples=100, variable=\u]
+    ({\xM + \u}, {\yM + \cone*\u + \ctwo*\u*\u + \cthree*\u*\u*\u});
+
+  % ---- 直角记号与角弧 alpha ----
+  \draw[zx thin] ({\xP - \dSq}, \yM) -- ({\xP - \dSq}, {\yM + \dSq}) -- (\xP, {\yM + \dSq});
+  \draw[zx thin] (A1) arc (0:\angA:\rAlp);
+
+  % ---- 标注（位置照原图实测）----
+  \node[zx label] at (4.38, 9.42) {$M$};               % 实测：顶点 M
+  \node[zx label] at (27.37, 9.74) {$P$};              % 实测：顶点 P
+  \node[zx label] at (27.90, 29.94) {$N$};             % 实测：顶点 N
+  \node[zx label] at (17.15, 9.41) {$dx$};             % 实测：水平边 dx
+  \node[zx label] at (29.63, 19.62) {$dy$};            % 实测：竖直边 dy
+  \node[zx label] at (16.17, 20.68) {$ds$};            % 实测：斜边曲线弧 ds
+  \node[zx label] at (11.26, 12.67) {$\alpha$};        % 实测：夹角 alpha
+\end{tikzpicture}

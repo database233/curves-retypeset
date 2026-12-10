@@ -1,0 +1,55 @@
+%% 图 78.3　《形形色色的曲线》　扫描 PDF p.145 ／ 原书第 137 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图78.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 41.1 × 23.5 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.45}                             % 实测：坐标原点 O 横坐标
+  \def\Oy{4.00}                              % 实测：x 轴纵坐标
+  \def\a{11.00}                              % 实测/拟合：细线长度 a（固定坐标轴 O 后兼顾尖点 12.05 mm 与切线 MT 10.11 mm）
+  \def\alp{27.50}                            % 实测：左支切点 M 处切线与 x 轴正方向夹角 α（度，锐角）
+  \def\tMin{10.80}                           % 实测：曳物线左支截断参数角（度）
+  \def\tMax{168.00}                          % 实测：曳物线右支截断参数角（度）
+  \def\rAlp{1.90}                            % 实测：角弧 α 半径
+
+  % ---- 导出量（正文：x = a ln tg(α/2) + a cosα, y = a sinα，0 < α < π/2 为左支，π/2 < α < π 为右支）----
+  \pgfmathsetmacro{\Ay}{\Oy + \a}                                   % 公式：y 轴上尖点 (0, a) 纵坐标
+  \pgfmathsetmacro{\Mx}{\Ox + \a*ln(tan(\alp/2)) + \a*cos(\alp)}    % 公式：左支切点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \a*sin(\alp)}                         % 公式：左支切点 M 纵坐标
+  \pgfmathsetmacro{\Tx}{\Mx - \a*cos(\alp)}                         % 公式：切线与 x 轴交点 T 横坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：坐标原点 O
+  \ZXpt{Cusp}{(\Ox, \Ay)}                    % 公式：曳物线尖点 (0, a)
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：左支切点 M
+  \ZXpt{N}{(\Mx, \Oy)}                       % 公式：垂足 N
+  \ZXpt{T}{(\Tx, \Oy)}                       % 公式：切线交 x 轴点 T（MT = a）
+
+  % ---- 坐标轴、曲线与线段 ----
+  % 1. 坐标轴（2 个箭头：x 轴右端、y 轴上端）
+  \draw[zx main, ->] (2.40, \Oy) -- (36.70, \Oy);                   % 实测：x 轴起止端与右端箭头
+  \draw[zx main, ->] (\Ox, 1.30) -- (\Ox, 20.20);                   % 实测：y 轴起止端与上端箭头
+  % 2. 完整曳物线（粗实线，左支 0 < α < π/2 与右支 π/2 < α < π 汇于尖点 (0, a)）
+  \draw[zx thick, domain=\tMin:\tMax, samples=180, variable=\t]
+    plot ({\Ox + \a*ln(tan(\t/2)) + \a*cos(\t)}, {\Oy + \a*sin(\t)}); % 公式：完整曳物线
+  % 3. 垂线 MN 与切线 MT（中实线）
+  \draw[zx main] (M) -- (N);                                        % 公式：垂线 MN
+  \draw[zx main] (M) -- (T);                                        % 公式：切线 MT（长 a）
+  % 4. 角弧 α（锐角，无箭头）
+  \draw[zx thin] ($(T)+(0:\rAlp)$) arc[start angle=0, end angle=\alp, radius=\rAlp]; % 实测：角弧 α
+
+  % ---- 关键点记号（原图仅 M 为实心黑点）----
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (18.10, 19.00) {$y$};   % 实测：y 轴标
+  \node[zx label] at (13.00, 10.70) {$M$};   % 实测：切点 M 标
+  \node[zx label] at (14.65, 6.50) {$y$};    % 实测：纵坐标 y 标
+  \node[zx label] at (9.80, 5.70) {$a$};     % 实测：切线段长 a 标
+  \node[zx label] at (7.55, 4.75) {$\alpha$}; % 实测：切线倾角 α 标
+  \node[zx label] at (4.25, 2.30) {$T$};     % 实测：交点 T 标
+  \node[zx label] at (13.20, 2.35) {$N$};    % 实测：垂足 N 标
+  \node[zx label] at (18.10, 2.55) {$O$};    % 实测：原点 O 标
+  \node[zx label] at (35.50, 2.90) {$x$};    % 实测：x 轴标
+\end{tikzpicture}

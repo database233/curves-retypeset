@@ -1,0 +1,50 @@
+%% 图 16.3　《形形色色的曲线》　扫描 PDF p.34 ／ 原书第 26 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图16.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 44.9 × 48.9 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{9.55}                              % 拟合：联合拟合摆线与坐标轴原点 O 横坐标
+  \def\Oy{6.86}                              % 拟合：联合拟合摆线与坐标轴原点 O 纵坐标
+  \def\r{7.95}                               % 拟合：摆线与渐伸线滚圆半径（兼顾 K 高度、x' 轴高度及 A/x' 字框留白）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：原坐标系原点 O
+  \ZXpt{B}{({\Ox + pi*\r}, \Oy)}             % 公式：垂足 B(pi*r, 0)
+  \ZXpt{A}{({\Ox + pi*\r}, {\Oy + 2*\r})}    % 公式：新坐标系原点 A(pi*r, 2r)
+  \ZXpt{K}{(\Ox, {\Oy + 4*\r})}              % 公式：渐伸线终点 K(0, 4r)
+
+  % ---- 线条 ----
+  % 原坐标系 x, y 轴（带箭头）
+  \draw[zx main, ->] (4.40, \Oy) -- (40.39, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.10) -- (\Ox, 45.55);        % 实测：y 轴上下端点
+
+  % 平移后的新坐标系 x', y' 轴（B 到 A 为实线，过 A 向左/右及向上为虚线并带箭头）
+  \draw[zx main] (B) -- (A);                             % 公式：垂线 BA（y' 轴 B 到 A 段为实线）
+  \draw[zx main, zx dash] (4.66, {\Oy + 2*\r}) -- (A);  % 实测：x' 轴负向延出段（虚线）
+  \draw[zx main, zx dash, ->] (A) -- (40.39, {\Oy + 2*\r}); % 实测：x' 轴正向（虚线带箭头）
+  \draw[zx main, zx dash, ->] (A) -- ({\Ox + pi*\r}, 45.04); % 实测：y' 轴 A 向上段（虚线带箭头）
+
+  % 半拱摆线 OA（粗实线）与渐伸线 AK（虚线）
+  \draw[zx thick]
+    plot[domain=0:3.14159265, samples=90, variable=\t]
+      ({\Ox + \r*(\t - sin(\t r))}, {\Oy + \r*(1 - cos(\t r))}); % 公式：半拱摆线 OA
+  \draw[zx main, zx dash]
+    plot[domain=0:3.14159265, samples=90, variable=\t]
+      ({\Ox + \r*(\t + sin(\t r))}, {\Oy + 2*\r + \r*(1 + cos(\t r))}); % 公式：渐伸线 AK（虚线）
+
+  % ---- 实心点（仅 O 与 A；B, K 无点）----
+  \node[zx dot] at (O) {};                               % 原图：原点 O 为实心圆点
+  \node[zx dot] at (A) {};                               % 原图：新原点 A 为实心圆点
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (8.07, 43.86) {$y$};                % 实测：y 轴箭头左旁
+  \node[zx label] at (7.97, 39.50) {$K$};                % 实测：K 点左旁
+  \node[zx label] at (31.93, 43.64) {$y'$};              % 实测：y' 轴箭头左旁
+  \node[zx label] at (38.67, 20.72) {$x'$};              % 实测：x' 轴箭头下方（对齐字框并避让箭头线）
+  \node[zx label] at (35.27, 21.20) {$A$};               % 实测：A 点右下方（避让竖线 AB 且偏移 <= 0.5 mm）
+  \node[zx label] at (7.86, 4.71) {$O$};                 % 实测：O 点左下方
+  \node[zx label] at (32.77, 4.17) {$B$};                % 实测：B 点下方
+  \node[zx label] at (38.79, 3.93) {$x$};                % 实测：x 轴箭头下方
+\end{tikzpicture}

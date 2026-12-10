@@ -9,117 +9,7 @@
 
 \begin{figure}[htbp]
   \centering
-  % 公共参数与绘制单个状态的命令
-  % #1: 刀盘顺时针转角 (相对于 M 在 196 deg), #2: 工件绘制代码
-  \newcommand{\hexpanel}[2]{%
-    \begin{tikzpicture}[scale=0.90, >=Stealth, line cap=round, line join=round]
-      \def\rw{0.38}
-      \def\rd{0.72}
-      \def\htip{0.84}
-      \def\lOA{1.17}
-      \def\phiA{#1}
-      \pgfmathsetmacro{\hexrot}{-(\phiA - 16)/2}
-      \coordinate (O) at (0,0);
-      \coordinate (A) at (\lOA, 0);
-
-      % 中心十字线
-      \draw[densely dash dot, thin] (-0.54, 0) -- (2.06, 0);
-      \draw[densely dash dot, thin] (0, -0.54) -- (0, 0.54);
-      \draw[densely dash dot, thin] (\lOA, -0.90) -- (\lOA, 0.90);
-
-      % 工件内部浅虚线内接正六边形参考线（随工件同步顺时针旋转）
-      \draw[densely dashed, thin, black!45]
-        ({30+\hexrot}:\rw) -- ({90+\hexrot}:\rw) -- ({150+\hexrot}:\rw)
-        -- ({210+\hexrot}:\rw) -- ({270+\hexrot}:\rw) -- ({330+\hexrot}:\rw) -- cycle;
-
-      % 工件轮廓
-      #2
-
-      % 刀盘圆
-      \draw[thick] (A) circle (\rd);
-
-      % 三把车刀 (M, N, P 顺时针相隔 120 度)
-      \pgfmathsetmacro{\angM}{196 - \phiA}
-      \pgfmathsetmacro{\angN}{196 + 120 - \phiA}
-      \pgfmathsetmacro{\angP}{196 - 120 - \phiA}
-      \foreach \ang/\lbl in {\angM/M, \angN/N, \angP/P} {
-        \coordinate (Tb1) at ($(A)+({\ang-5}:\rd)$);
-        \coordinate (Tb2) at ($(A)+({\ang+5}:\rd)$);
-        \coordinate (Ttp) at ($(A)+(\ang:\htip)$);
-        \draw[thick, fill=white] (Tb1) -- (Ttp) -- (Tb2) -- cycle;
-        % 若刀尖正在左侧 O 处切削 (165..205 deg)，标签置于刀尖外上或外下侧，避免落入圆 O 内
-        \pgfmathtruncatemacro{\side}{(\ang > 165 && \ang < 188) ? 1 : ((\ang >= 188 && \ang < 210) ? -1 : 0)}
-        \ifnum\side=1
-          \node[font=\scriptsize, fill=white, inner sep=0.4pt]
-            at ($(A)+(153:{\htip+0.19})$) {$\lbl$};
-        \else\ifnum\side=-1
-          \node[font=\scriptsize, fill=white, inner sep=0.4pt]
-            at ($(A)+(214:{\htip+0.19})$) {$\lbl$};
-        \else
-          \node[font=\scriptsize, fill=white, inner sep=0.4pt]
-            at ($(A)+(\ang:{\htip+0.18})$) {$\lbl$};
-        \fi\fi
-      }
-
-      % 旋转箭头 omega 与 2omega (均为顺时针)
-      \draw[->, thin] ($(O)+(225:0.49)$) arc (225:155:0.49);
-      \node[font=\tiny] at ($(O)+(220:0.63)$) {$\omega$};
-      \draw[->, thin] ($(A)+(252:0.54)$) arc (252:208:0.54);
-      \node[font=\tiny, fill=white, inner sep=0.4pt] at ($(A)+(230:0.39)$) {$2\omega$};
-
-      \fill (O) circle (0.9pt) node[below left=-2pt, font=\scriptsize] {$O$};
-      \fill (A) circle (0.9pt) node[below right=-2pt, font=\scriptsize] {$A$};
-    \end{tikzpicture}%
-  }
-
-  \begin{minipage}[b]{0.48\textwidth}
-    \centering
-    \hexpanel{0}{%
-      \draw[thick, curveblue] (O) circle (\rw);
-    }
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.48\textwidth}
-    \centering
-    \hexpanel{16}{%
-      \draw[densely dashed, thin, black!40] (O) circle (\rw);
-      \draw[thick, curveblue] (-30:\rw) -- ({\rw*cos(30)}, 0) -- (0:\rw) arc (0:330:\rw) -- cycle;
-    }
-  \end{minipage}
-
-  \vspace{4pt}
-  \begin{minipage}[b]{0.48\textwidth}
-    \centering
-    \hexpanel{36}{%
-      \draw[densely dashed, thin, black!40] (O) circle (\rw);
-      \draw[thick, curveblue] (20:\rw) arc (20:320:\rw) -- cycle;
-    }
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.48\textwidth}
-    \centering
-    \hexpanel{76}{%
-      \draw[densely dashed, thin, black!40] (O) circle (\rw);
-      \draw[thick, curveblue] (0:\rw) arc (0:300:\rw) -- cycle;
-    }
-  \end{minipage}
-
-  \vspace{4pt}
-  \begin{minipage}[b]{0.48\textwidth}
-    \centering
-    \hexpanel{120}{%
-      \draw[densely dashed, thin, black!40] (O) circle (\rw);
-      \draw[thick, curveblue] (-22:\rw) arc (-22:278:\rw) -- cycle;
-    }
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.48\textwidth}
-    \centering
-    \hexpanel{136}{%
-      \draw[densely dashed, thin, black!40] (O) circle (\rw);
-      \draw[thick, curveblue] (-90:\rw) -- (-30:\rw) -- ({\rw*cos(30)}, 0) -- (0:\rw) arc (0:270:\rw) -- cycle;
-    }
-  \end{minipage}
+  \input{figures/fig044_1.tex}
   \caption*{图\ 44.1}
 \end{figure}
 
@@ -141,37 +31,7 @@
 \noindent
 \begin{minipage}[c]{0.44\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.88, line cap=round, line join=round]
-    \def\aell{1.45}
-    \def\bell{0.19}
-    \pgfmathsetmacro{\lOA}{(\aell+\bell)/2}
-    \pgfmathsetmacro{\htip}{(\aell-\bell)/2}
-    \def\rd{0.50}
-    \pgfmathsetmacro{\hexr}{\bell/cos(30)}
-
-    % 中心线
-    \draw[densely dash dot, thin] (-1.45, 0) -- (1.55, 0);
-    \draw[densely dash dot, thin] (\lOA, -0.75) -- (\lOA, 0.75);
-
-    % 三个错开 60 度的扁椭圆 (长轴分别沿 90, 30, 150 度)
-    \foreach \rot in {0, 60, -60} {
-      \draw[densely dashed, thick, curveblue, rotate=\rot] (0,0) ellipse ({\bell} and {\aell});
-    }
-
-    % 中心正六边形“核”
-    \fill[pattern=north east lines, pattern color=mutedgray]
-      (30:\hexr) -- (90:\hexr) -- (150:\hexr) -- (210:\hexr) -- (270:\hexr) -- (330:\hexr) -- cycle;
-    \draw[thick]
-      (30:\hexr) -- (90:\hexr) -- (150:\hexr) -- (210:\hexr) -- (270:\hexr) -- (330:\hexr) -- cycle;
-
-    % 刀盘圆及三把车刀 (位于 180, 60, -60 度)
-    \coordinate (A) at (\lOA, 0);
-    \draw[thick] (A) circle (\rd);
-    \foreach \ang in {180, 60, -60} {
-      \draw[thick, fill=white]
-        ($(A)+({\ang-6}:\rd)$) -- ($(A)+(\ang:\htip)$) -- ($(A)+({\ang+6}:\rd)$) -- cycle;
-    }
-  \end{tikzpicture}
+  \input{figures/fig044_2}
   \captionof*{figure}{图\ 44.2}
 \end{minipage}%
 \hfill

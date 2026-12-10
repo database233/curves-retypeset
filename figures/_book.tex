@@ -1,0 +1,14 @@
+% 本书插图档位（review/插图复刻标准.md 第八节第 6 条）
+% 开书时实测原书的粗线、中线、细线、虚线墨宽和字母字号，填在这里；全书每条线都归入这几档。
+% 实测方法：在 300 DPI 原图上量墨线宽度（像素 × 0.0847 = 毫米；1 mm = 2.845 pt）。
+% 本文件由书的导言区和单图检查共同 \input，改了这里全书一起变。
+\renewcommand\zxLineThick{0.85pt}   % 粗线（实测：图 30.2 心脏线 5 像素=0.42 mm、图 9.2 椭圆 4 像素=0.34 mm、图 15.1 摆线 3.5-5 像素；含制版墨晕，矢量取 0.30 mm）
+\renewcommand\zxLineMain{0.55pt}     % 中线（实测：图 9.2 横轴与图 63.1 y 轴 3-4 像素=0.25-0.34 mm；含制版墨晕，矢量取 0.19 mm）
+\renewcommand\zxLineThin{0.35pt}     % 细线（实测：图 15.1 x 轴与参考细线、斜线剖面 2 像素=0.17 mm；含制版墨晕，矢量取 0.12 mm）
+\renewcommand\zxDashOn{1.3mm}        % 虚线段长（实测：图 9.2 圆弧 23 像素=1.95 mm，图 63.1 虚线 l 上段 15-24 像素，图 78.1 曳物线 10 像素；取 15 像素）
+\renewcommand\zxDashOff{0.7mm}       % 虚线间隔（实测：图 9.2 圆弧 5-6 像素=0.42-0.50 mm，图 63.1 虚线 l 约 11-18 像素；取 8 像素）
+\renewcommand\zxDotSize{1.0mm}       % 实心点直径（实测：图 63.1 实心点 F/P 约 10-12 像素=0.85-1.02 mm）
+\renewcommand\zxOdotSize{1.1mm}      % 空心小圆圈直径（实测：图 30.2 空心点 N/M 约 13-15 像素=1.10-1.27 mm）
+\renewcommand\zxArrowLength{1.8mm}   % 箭头长（实测：图 30.2 极轴、图 63.1 x 轴箭头 20-24 像素=1.7-2.0 mm）
+\renewcommand\zxArrowWidth{1.0mm}    % 箭头宽（实测：图 30.2、图 63.1 箭头翼宽 9-10 像素=0.76-0.85 mm）
+\renewcommand\zxLabelFont{\footnotesize}  % 字母字号（实测：图 30.2 M 高 19 像素=1.61 mm、图 63.1 O/P 高 23-24 像素=1.95-2.03 mm、图 9.2 Q 高 25 像素=2.12 mm，对应 8pt）

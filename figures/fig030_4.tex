@@ -1,0 +1,85 @@
+%% 图 30.4　《形形色色的曲线》　扫描 PDF p.56 ／ 原书第 48 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图30.4.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 说明：本图凸轮轮廓相对旋转中心存在“第六节三级”矛盾（见待裁决清单 Q31-43），总编裁决前暂照原图轮廓平滑绘制。
+%% 原图裁片约 37.2 × 35.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{17.75}                             % 实测：旋转轴中心黑点（与竖直线对齐）横坐标
+  \def\Oy{12.25}                             % 实测：旋转轴中心黑点纵坐标
+  \def\rHub{2.03}                            % 实测：中心小圆环半径
+  \def\rayAng{35.9}                          % 实测：右上斜射线仰角（度）
+  \def\rayLen{18.45}                         % 实测：斜射线自 O 到箭头尖端长度
+  \def\My{22.05}                             % 实测：从动杆尖端接触点 M 纵坐标
+  \def\rodHalfW{1.16}                        % 实测：从动杆半宽（左壁 16.64，右壁 18.97）
+  \def\rodTaperY{23.80}                      % 实测：从动杆锥尖起始纵坐标
+  \def\rodTopY{31.18}                        % 实测：从动杆断口基准纵坐标
+  \def\guideL{14.56}                         % 实测：导向套左端 x 坐标
+  \def\guideR{21.08}                         % 实测：导向套右端 x 坐标
+  \def\guideBot{28.70}                       % 实测：导向套下沿 y 坐标
+  \def\guideTop{29.70}                       % 实测：导向套上沿 y 坐标
+  \def\arcR{3.12}                            % 实测：角 omega t 弧半径
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                 % 实测：凸轮旋转中心黑点
+  \ZXpt{M}{(\Ox, \My)}                                                 % 实测：从动杆尖端与凸轮接触点 M
+  \ZXpt{RodTop}{(\Ox, \rodTopY)}                                       % 实测：从动杆轴线上端断口中点
+  \ZXpt{RayTip}{({\Ox+\rayLen*cos(\rayAng)}, {\Oy+\rayLen*sin(\rayAng)})} % 实测：斜射线箭头尖端
+
+  % ---- 线条 ----
+  % 1. 凸轮外轮廓（照原图实测点平滑闭合，待 Q31-43 裁决；凹弧处适当加密采样）
+  \draw[zx thick] plot[smooth cycle, tension=0.65] coordinates {
+    (26.29, 10.23)  % 实测：0° 处轮廓点
+    (25.67, 13.08)  % 实测：20° 处轮廓点
+    (24.35, 14.80)  % 实测：35° 处轮廓点
+    (23.51, 15.52)  % 实测：43° 凹弧最深处
+    (22.68, 16.44)  % 实测：52° 处轮廓点
+    (21.69, 18.50)  % 实测：65° 处轮廓点
+    (20.08, 20.79)  % 实测：78° 处轮廓点
+    (17.72, 22.05)  % 实测：90° 接触点 M
+    (14.64, 22.12)  % 实测：105° 处轮廓点
+    (10.48, 20.73)  % 实测：125° 处轮廓点
+    (7.26, 17.63)   % 实测：145° 处轮廓点
+    (5.34, 13.58)   % 实测：165° 处轮廓点
+    (4.82, 10.23)   % 实测：180° 处轮廓点
+    (5.83, 5.86)    % 实测：-160° 处轮廓点
+    (9.03, 2.84)    % 实测：-140° 处轮廓点
+    (12.80, 1.52)   % 实测：-120° 处轮廓点
+    (16.28, 1.42)   % 实测：-100° 处轮廓点
+    (19.27, 2.07)   % 实测：-80° 处轮廓点
+    (21.89, 3.20)   % 实测：-60° 处轮廓点
+    (24.10, 4.97)   % 实测：-40° 处轮廓点
+    (25.66, 7.38)   % 实测：-20° 处轮廓点
+  };
+
+  % 2. 中心小圆环与实心轴点
+  \draw[zx main] (O) circle (\rHub);                                   % 实测：中心圆环
+  \node[zx dot, minimum size=1.45mm] at (O) {};                        % 实测：旋转中心大实心黑点（原图直径约 1.5 mm）
+
+  % 3. 竖直从动杆轨迹线 OM 与右上斜射线
+  \draw[zx thin] (O) -- (M);                                           % 公式：竖直中心线 OM
+  \draw[zx main, ->] (O) -- (RayTip);                                  % 实测：右上斜射线及单向箭头
+
+  % 4. 角 omega t 弧（原图无箭头）
+  \draw[zx thin]
+    ($(O) + (\rayAng:\arcR)$) arc[start angle=\rayAng, end angle=90, radius=\arcR]; % 实测：角 omega t 弧（原图无箭头）
+
+  % 5. 尖顶从动杆（下端锥尖抵 M 点，顶部按原图圆柱波浪断口画）及左右导向套矩形耳片
+  \draw[zx main] (M) -- ({\Ox-\rodHalfW}, \rodTaperY) -- ({\Ox-\rodHalfW}, \rodTopY)
+    ({\Ox+\rodHalfW}, \rodTopY) -- ({\Ox+\rodHalfW}, \rodTaperY) -- (M); % 实测：从动杆锥尖与左右直壁
+  % 顶部波浪断口及右侧小扁圈
+  \draw[zx main] ({\Ox-\rodHalfW}, \rodTopY)
+    .. controls ({\Ox-0.75}, {\rodTopY+0.45}) and ({\Ox-0.25}, {\rodTopY+0.35}) .. (RodTop)
+    .. controls ({\Ox+0.25}, {\rodTopY-0.35}) and ({\Ox+0.75}, {\rodTopY-0.45}) .. ({\Ox+\rodHalfW}, \rodTopY); % 实测：左向波浪断口 S 形曲线
+  \draw[zx main] (RodTop)
+    .. controls ({\Ox+0.25}, {\rodTopY+0.45}) and ({\Ox+0.85}, {\rodTopY+0.45}) .. ({\Ox+\rodHalfW}, \rodTopY); % 实测：右侧半椭圆断口上弧
+  % 导向套左右横耳（不穿过杆身）
+  \draw[zx main] (\guideL, \guideBot) rectangle ({\Ox-\rodHalfW}, \guideTop); % 实测：左侧导向套耳片
+  \draw[zx main] ({\Ox+\rodHalfW}, \guideBot) rectangle (\guideR, \guideTop); % 实测：右侧导向套耳片
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (16.38, 18.71) {$S$};                             % 实测：竖线左侧偏上 S
+  \node[zx label] at (20.49, 23.49) {$M$};                             % 实测：锥尖右上方 M
+  \node[zx label] at (19.14, 16.43) {$\omega t$};                      % 实测：角弧外右上方 omega t
+\end{tikzpicture}

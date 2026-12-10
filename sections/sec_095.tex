@@ -12,66 +12,7 @@
 \par\medskip\noindent
 \begin{minipage}[c]{0.47\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.15]
-    % 对数螺线 rho = R0 * exp(m*theta)
-    \def\mval{0.34}
-    \def\Rzero{1.42}
-    % 螺线
-    \draw[line width=0.85pt, curveblue, domain=-8.5:0.20, samples=200, smooth]
-      plot ({\Rzero*exp(\mval*\x)*cos(\x r)}, {\Rzero*exp(\mval*\x)*sin(\x r)});
-    % 极轴（水平向右带箭头）
-    \draw[line width=0.6pt, -{Stealth[length=4pt]}] (0,0) -- (1.72,0);
-
-    % 选定 M 点：thetaM = -52 deg = -0.90757 rad
-    \pgfmathsetmacro{\thM}{-0.90757}
-    \pgfmathsetmacro{\rM}{\Rzero*exp(\mval*\thM)}
-    \pgfmathsetmacro{\Mx}{\rM*cos(\thM r)}
-    \pgfmathsetmacro{\My}{\rM*sin(\thM r)}
-    % 切线单位方向 t = (m cos - sin, m sin + cos)/sqrt(1+m^2)
-    \pgfmathsetmacro{\normt}{sqrt(1+\mval*\mval)}
-    \pgfmathsetmacro{\tx}{(\mval*cos(\thM r) - sin(\thM r))/\normt}
-    \pgfmathsetmacro{\ty}{(\mval*sin(\thM r) + cos(\thM r))/\normt}
-    % 垂足 N = M - (M.t)*t
-    \pgfmathsetmacro{\MdotT}{\Mx*\tx + \My*\ty}
-    \pgfmathsetmacro{\Nx}{\Mx - \MdotT*\tx}
-    \pgfmathsetmacro{\Ny}{\My - \MdotT*\ty}
-
-    \coordinate (O) at (0,0);
-    \coordinate (M) at (\Mx,\My);
-    \coordinate (N) at (\Nx,\Ny);
-    \coordinate (Ptan) at ({\Mx + 1.15*\tx}, {\My + 1.15*\ty});
-    \coordinate (Ttan) at ({\Mx - 0.85*\tx}, {\My - 0.85*\ty});
-
-    % 极半径 OM (适度向外延长以清晰标示夹角 psi), ON 与切线 MT
-    \draw[line width=0.6pt] (O) -- ($(O)!1.32!(M)$);
-    \draw[line width=0.6pt] (O) -- (N);
-    \draw[line width=0.65pt] (Ttan) -- (Ptan);
-
-    % 直角符号于 N
-    \coordinate (Nu) at ($(N)!0.12cm!(O)$);
-    \coordinate (Nv) at ($(N)!0.12cm!(M)$);
-    \draw[line width=0.45pt] (Nu) -- ($(Nu)+(Nv)-(N)$) -- (Nv);
-
-    % 角度标记 theta, theta1, psi
-    \draw[line width=0.45pt] (0.58,0) arc (0:-52:0.58);
-    \node[fill=white, inner sep=0.4pt] at (-24:0.74) {\scriptsize $\theta$};
-    \pgfmathsetmacro{\angN}{atan2(\Ny,\Nx)}
-    \draw[line width=0.45pt] (0.27,0) arc (0:\angN:0.27);
-    \node[fill=white, inner sep=0.3pt] at (-62:0.44) {\scriptsize $\theta_1$};
-    % psi 在 M 处 OM 延长方向与切线正方向之间
-    \pgfmathsetmacro{\angT}{atan2(\ty,\tx)}
-    \draw[line width=0.45pt] ($(M)+(-52:0.25)$) arc (-52:\angT:0.25);
-    \node at ($(M)+(-8:0.44)$) {\scriptsize $\psi$};
-
-    % 标注 rho, rho1, O, M, N, P, T
-    \fill (O) circle (1.1pt) node[above left=-1pt, fill=white, inner sep=0.4pt] {\footnotesize $O$};
-    \fill (M) circle (1.2pt) node[below=1.5pt, fill=white, inner sep=0.3pt] {\footnotesize $M$};
-    \fill (N) circle (1.2pt) node[below left=-1pt] {\footnotesize $N$};
-    \node[above right=-1pt] at (Ptan) {\footnotesize $P$};
-    \node[below=1pt] at (Ttan) {\footnotesize $T$};
-    \node[above right=-2pt] at ($(O)!0.74!(M)$) {\scriptsize $\rho$};
-    \node[below left=-2pt] at ($(O)!0.60!(N)$) {\scriptsize $\rho_1$};
-  \end{tikzpicture}
+  \input{figures/fig095_1.tex}
   \par\vspace{3pt}{\footnotesize 图\ 95.1}
 \end{minipage}%
 \hfill
@@ -90,7 +31,7 @@
 \end{minipage}
 \par\medskip
 
-从图中还看出\footnote{重排校订：原书图 95.1 中将 $\theta$、$\theta_1$ 绘作自极轴向下的小弧段且未标有向箭头，从绝对值角度易使人误读为 $|\theta_1| > |\theta|$；实则顺时针极角为负值，$\theta_1 = \theta - (\frac{\pi}{2}-\psi) < \theta < 0$。本版重绘时拉开弧径并调正切向以明晰几何关系。}
+从图中还看出
 \begin{align*}
   \theta_1 &= \theta - \angle NOM = \theta - \left(\frac{\pi}{2} - \psi\right) \\
   &= \theta + \psi - \frac{\pi}{2},
@@ -142,27 +83,6 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[scale=0.88]
-    % 雅各·贝努利墓碑纪念徽：外方框、双圆环、拉丁文颂词与对数螺线
-    \draw[line width=0.7pt] (-1.52,-1.52) rectangle (1.52,1.52);
-    \draw[line width=0.75pt] (0,0) circle (1.38);
-    \draw[line width=0.75pt] (0,0) circle (0.98);
-
-    % 圆环文字 EADEM MUTATA RESURGO（古典罗马衬线大写体，自左下起顺时针匀称环排）
-    \def\Rtxt{1.18}
-    \foreach \ch/\ang in {
-      E/236, A/219, D/202, E/185, M/167,
-      M/135, U/118, T/102, A/86,  T/70,  A/54,
-      R/22,  E/6,   S/-10, U/-26, R/-42, G/-58, O/-74%
-    } {
-      \node[rotate={\ang-90}, font=\footnotesize\rmfamily] at (\ang:\Rtxt) {\ch};
-    }
-
-    % 内圆中的正交轴与对数螺线（外端自然收于右下方内圆周）
-    \draw[line width=0.55pt] (-0.98,0) -- (0.98,0);
-    \draw[line width=0.55pt] (0,-0.98) -- (0,0.98);
-    \draw[line width=0.8pt, curveblue, domain=-12.5:-0.45, samples=220, smooth]
-      plot ({1.08*exp(0.22*\x)*cos(\x r)}, {1.08*exp(0.22*\x)*sin(\x r)});
-  \end{tikzpicture}
+  \input{figures/fig095_2.tex}
   \caption*{图\ 95.2}
 \end{figure}

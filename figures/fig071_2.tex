@@ -1,0 +1,97 @@
+%% 图 71.2　《形形色色的曲线》　扫描 PDF p.133 ／ 原书第 125 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图71.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 47.3 × 45.8 mm（已裁净底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Fx{10.95}                             % 实测：反演极（焦点）F 横坐标
+  \def\Fy{21.75}                             % 实测：极轴 Fx 纵坐标
+  \def\p{7.90}                               % 实测：抛物线焦参数 p（FA = p/2 = 3.95 mm，与上下两支吻合）
+  \def\r{6.825}                              % 实测：心脏线 ρ = 2r(1+cosθ) 参数 r（FB = 4r = 27.30 mm）
+  \def\th{39.20}                             % 实测：射线 FMN 极角 θ（兼顾原图 N 与 Q 保持在直线 b 左侧）
+
+  % ---- 导出量（正文：反演幂 R^2 = 2pr；A↔B，M↔N，P↔Q，圆 FBN/FNQ 与心脏线均严格反演）----
+  \pgfmathsetmacro{\Ax}{\Fx + \p/2}                                 % 公式：抛物线顶点 A 横坐标
+  \pgfmathsetmacro{\Gx}{\Fx + 2*\r}                                 % 公式：定圆 FBN 圆心 G 横坐标（FG = 2r）
+  \pgfmathsetmacro{\Bx}{\Fx + 4*\r}                                 % 公式：反点 B 横坐标（FB = 4r）
+  \pgfmathsetmacro{\Cx}{\Fx + \r}                                   % 公式：辅助定圆（直径 FG）圆心横坐标
+  \pgfmathsetmacro{\rM}{(\p/2)/cos(\th)}                            % 公式：FM = (p/2)/cosθ
+  \pgfmathsetmacro{\Mx}{\Ax}                                        % 公式：M 在直线 b 上
+  \pgfmathsetmacro{\My}{\Fy + (\p/2)*tan(\th)}                      % 公式：M 纵坐标
+  \pgfmathsetmacro{\rN}{4*\r*cos(\th)}                              % 公式：FN = 4r cosθ（FM·FN = 2pr = R^2）
+  \pgfmathsetmacro{\Nx}{\Fx + \rN*cos(\th)}                         % 公式：N 横坐标
+  \pgfmathsetmacro{\Ny}{\Fy + \rN*sin(\th)}                         % 公式：N 纵坐标
+  \pgfmathsetmacro{\Hx}{0.5*(\Fx + \Nx)}                            % 公式：圆 FNQ 圆心 H 横坐标（FN 中点）
+  \pgfmathsetmacro{\Hy}{0.5*(\Fy + \Ny)}                            % 公式：圆 FNQ 圆心 H 纵坐标
+  \pgfmathsetmacro{\rH}{0.5*\rN}                                    % 公式：圆 FNQ 半径 FH = HN
+  \pgfmathsetmacro{\phiQ}{2*\th}                                    % 公式：切点 P 及反点 Q 极角 2θ
+  \pgfmathsetmacro{\rP}{\p/(2*cos(\th)*cos(\th))}                   % 公式：FP = p/(1+cos 2θ)
+  \pgfmathsetmacro{\Px}{\Fx + \rP*cos(\phiQ)}                       % 公式：切点 P 横坐标
+  \pgfmathsetmacro{\Py}{\Fy + \rP*sin(\phiQ)}                       % 公式：切点 P 纵坐标
+  \pgfmathsetmacro{\rQ}{4*\r*cos(\th)*cos(\th)}                     % 公式：FQ = 2r(1+cos 2θ)（FP·FQ = 2pr）
+  \pgfmathsetmacro{\Qx}{\Fx + \rQ*cos(\phiQ)}                       % 公式：反点 Q 横坐标
+  \pgfmathsetmacro{\Qy}{\Fy + \rQ*sin(\phiQ)}                       % 公式：反点 Q 纵坐标
+  % 切线 MP 延伸端点（垂直于 FM）
+  \pgfmathsetmacro{\sT}{(37.05 - \My)/(\Py - \My)}                  % 公式：切线左上端比例（y=37.05 实测）
+  \pgfmathsetmacro{\sB}{(13.45 - \My)/(\Py - \My)}                  % 公式：切线右下端比例（y=13.45 实测）
+  \pgfmathsetmacro{\Tx}{\Mx + \sT*(\Px - \Mx)}                      % 公式：切线左上端横坐标
+  \pgfmathsetmacro{\BxT}{\Mx + \sB*(\Px - \Mx)}                     % 公式：切线右下端横坐标
+
+  % ---- 关键点 ----
+  \ZXpt{F}{(\Fx, \Fy)}                       % 实测：反演极（焦点）F
+  \ZXpt{A}{(\Ax, \Fy)}                       % 公式：抛物线顶点 A
+  \ZXpt{C}{(\Cx, \Fy)}                       % 公式：辅助定圆（直径 FG）圆心
+  \ZXpt{G}{(\Gx, \Fy)}                       % 公式：定圆 FBN 圆心 G
+  \ZXpt{B}{(\Bx, \Fy)}                       % 公式：A 的反点 B
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：直线 b 上点 M
+  \ZXpt{H}{(\Hx, \Hy)}                       % 公式：FN 中点（圆 FNQ 圆心）H
+  \ZXpt{N}{(\Nx, \Ny)}                       % 公式：M 的反点 N
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：抛物线切点 P
+  \ZXpt{Q}{(\Qx, \Qy)}                       % 公式：P 的反点（心脏线切点）Q
+
+  % ---- 线条 ----
+  % 1. 极轴 Fx（右端 1 个箭头）
+  \draw[zx main, ->] (F) -- (42.90, \Fy);                           % 实测：极轴 Fx 右端箭头
+  % 2. 三个实线圆：定圆 FBN、辅助定圆（直径 FG）、圆 FNQ
+  \draw[zx thin] (G) circle ({2*\r});                               % 公式：定圆 FBN（半径 2r）
+  \draw[zx thin] (C) circle (\r);                                   % 公式：辅助定圆（直径 FG，半径 r）
+  \draw[zx thin] (H) circle (\rH);                                  % 公式：圆 FNQ（直径 FN，圆心 H）
+  % 3. 虚线原图形：直线 b、抛物线、切线 MP
+  \draw[zx main, zx dash] (\Ax, 2.00) -- (\Ax, 42.35);              % 实测：直线 b 起止纵坐标
+  \draw[zx main, zx dash, smooth, domain=-13.60:13.05, samples=110, variable=\t]
+    plot ({\Ax - \t*\t/(2*\p)}, {\Fy + \t});                        % 公式：抛物线（起止纵坐标实测）
+  \draw[zx main, zx dash] (\Tx, 37.05) -- (\BxT, 13.45);            % 公式：切线 MP（起止纵坐标实测）
+  % 4. 虚线辅助连线：FN、NB、GH、FQ
+  \draw[zx main, zx dash] (F) -- (N);                               % 公式：线段 FMHN
+  \draw[zx main, zx dash] (N) -- (B);                               % 公式：弦 NB
+  \draw[zx main, zx dash] (G) -- (H);                               % 公式：中位线 GH ∥ NB
+  \draw[zx main, zx dash] (F) -- (Q);                               % 公式：射线线段 FPQ
+  % 5. 粗实线心脏线 ρ = 2r(1+cosθ)
+  \draw[zx thick, smooth, domain=0:360, samples=220, variable=\t]
+    plot ({\Fx + 2*\r*(1+cos(\t))*cos(\t)}, {\Fy + 2*\r*(1+cos(\t))*sin(\t)}); % 公式：心脏线
+
+  % ---- 关键点记号（原图 F、A、G、B、M、H、N、P、Q 共 9 个实心黑点）----
+  \node[zx dot] at (F) {};                   % 原图：实心黑点 F
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (G) {};                   % 原图：实心黑点 G
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (H) {};                   % 原图：实心黑点 H
+  \node[zx dot] at (N) {};                   % 原图：实心黑点 N
+  \node[zx dot] at (P) {};                   % 原图：实心黑点 P
+  \node[zx dot] at (Q) {};                   % 原图：实心黑点 Q
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (12.90, 39.15) {$Q$};   % 实测：点 Q 标
+  \node[zx label] at (10.45, 27.60) {$P$};   % 实测：点 P 标
+  \node[zx label] at (19.40, 30.25) {$H$};   % 实测：点 H 标
+  \node[zx label] at (27.65, 32.50) {$N$};   % 实测：点 N 标（略向左下避让圆 FNQ 弧）
+  \node[zx label] at (17.05, 24.45) {$M$};   % 实测：点 M 标
+  \node[zx label] at (25.95, 23.35) {$G$};   % 实测：点 G 标
+  \node[zx label] at (7.90, 21.15) {$F$};    % 实测：焦点 F 标
+  \node[zx label] at (16.40, 20.10) {$A$};   % 实测：顶点 A 标
+  \node[zx label] at (36.65, 20.20) {$B$};   % 实测：点 B 标
+  \node[zx label] at (41.20, 20.15) {$x$};   % 实测：极轴 x 标
+  \node[zx label] at (13.70, 2.75) {$b$};    % 实测：直线 b 标
+\end{tikzpicture}

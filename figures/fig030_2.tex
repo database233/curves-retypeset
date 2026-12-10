@@ -1,0 +1,50 @@
+%% 图 30.2　《形形色色的曲线》　扫描 PDF p.56 ／ 原书第 48 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图30.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 27.5 × 23.5 mm（不含图注）。采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{5.120}                             % 拟合：fit --polar 给出极点 x 坐标
+  \def\Oy{10.660}                            % 拟合：fit --polar 给出极点 y 坐标
+  \def\r{3.5364}                             % 拟合：fit --polar 给出定圆半径 r
+  \def\th{41.0}                              % 实测：由原图 M、N、O 三点实测动径极角（度）
+  \def\axEnd{24.38}                          % 实测：原图极轴向右终点 x 坐标（箭头尖端）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：心脏线尖点 O（极点）
+  \ZXpt{C}{({\Ox+\r}, \Oy)}                  % 公式：定圆圆心 (O_x + r, O_y)
+  \ZXpt{N}{({\Ox+2*\r*cos(\th)*cos(\th)}, {\Oy+2*\r*cos(\th)*sin(\th)})}       % 公式：ON = 2r cos(th)
+  \ZXpt{M}{({\Ox+2*\r*(1+cos(\th))*cos(\th)}, {\Oy+2*\r*(1+cos(\th))*sin(\th)})} % 公式：NM = 2r
+  \ZXpt{M1}{({\Ox+2*\r*(cos(\th)-1)*cos(\th)}, {\Oy+2*\r*(cos(\th)-1)*sin(\th)})} % 公式：NM1 = 2r
+
+  % ---- 线条 ----
+  % 极轴（从尖点 O 起向右，带箭头）
+  \draw[zx main, ->] (O) -- (\axEnd, \Oy);   % 实测：极轴起点 O、终点 \axEnd
+  % 定圆（圆心 C，半径 r，过 O 与 N）
+  \draw[zx main] (C) circle (\r);            % 公式：定圆方程，半径 \r
+  % 构造斜线（由 O 过 N 到 M；原图在 O 与 M1 间仅绘曲线弧）
+  \draw[zx main] (O) -- (M);                 % 公式：极角射线 OM
+  % 心脏线（分成 0..180 与 180..360 两半并在尖点前后加密，确保 t=180 处为尖点）
+  \draw[zx thick]
+    plot[domain=0:160, samples=121, variable=\t]
+      ({\Ox+2*\r*(1+cos(\t))*cos(\t)}, {\Oy+2*\r*(1+cos(\t))*sin(\t)})
+    -- plot[domain=160:180, samples=41, variable=\t]
+      ({\Ox+2*\r*(1+cos(\t))*cos(\t)}, {\Oy+2*\r*(1+cos(\t))*sin(\t)})
+    -- plot[domain=180:200, samples=41, variable=\t]
+      ({\Ox+2*\r*(1+cos(\t))*cos(\t)}, {\Oy+2*\r*(1+cos(\t))*sin(\t)})
+    -- plot[domain=200:360, samples=121, variable=\t]
+      ({\Ox+2*\r*(1+cos(\t))*cos(\t)}, {\Oy+2*\r*(1+cos(\t))*sin(\t)});
+
+  % ---- 关键点记号（空心小圆圈；O 无点；实测原图外径约 0.7 mm）----
+  \node[zx odot, minimum size=0.62mm] at (N) {}; % 实测：原图 N 为小空心圈（约 0.7 mm）
+  \node[zx odot, minimum size=0.62mm] at (M) {}; % 实测：原图 M 为小空心圈（约 0.7 mm）
+  \node[zx odot, minimum size=0.62mm] at (M1) {}; % 实测：原图 M1 为小空心圈（约 0.7 mm）
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (15.06, 20.66) {$M$};   % 实测：M 标在点 M 右上方（字框中心）
+  \node[zx label] at (8.63, 15.82) {$N$};    % 实测：N 标在点 N 左上方（字框中心）
+  \node[zx label] at (7.19, 9.68) {$O$};     % 实测：O 标在尖点右下、小圆内空白处
+  \node[zx label] at (1.81, 10.52) {$M_1$};  % 实测：M_1 标在尖点及点 M_1 左侧
+  \node[zx label] at (20.55, 3.60) {$l=2r$}; % 实测：l=2r 标在心脏线右下外侧（避让曲线）
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+%% 图 56.2　《形形色色的曲线》　扫描 PDF p.107 ／ 原书第 99 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图56.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 26.9 × 55.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{9.95}                              % 实测：极点 O 横坐标（原图 OC 微倾约 1.2°<3°，按竖直画）
+  \def\Oy{49.05}                             % 实测：极点 O 纵坐标
+  \def\r{7.60}                               % 实测：导程 r = OA（使整图叠合比例趋近 1.00；OC = 2πr = 47.75 mm）
+  \def\axExt{5.00}                           % 实测：极轴在 A 右侧延伸至箭头尖端的长度
+  \def\raSize{0.95}                          % 实测：点 O 处直角小方框边长
+  \def\rPsi{2.15}                            % 实测：点 A 处角弧 ψ 半径
+
+  % ---- 导出量（正文：阿基米德螺线导程 2πa = r，A 处切线夹角 tg ψ = 2π，OC = 2πr）----
+  \pgfmathsetmacro{\a}{\r/(2*pi)}            % 公式：螺线参数 a = r / (2π)
+  \pgfmathsetmacro{\oc}{2*pi*\r}             % 公式：OC = 2πr（45.867 mm）
+  \pgfmathsetmacro{\psiDeg}{atan(2*pi)}      % 公式：ψ = arctg(2π) = 80.957°
+  \pgfmathsetmacro{\angAC}{180+\psiDeg}      % 公式：射线 AC 的极角（260.957°）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：极点 O
+  \ZXpt{A}{({\Ox+\r}, \Oy)}                  % 公式：OA = r
+  \ZXpt{C}{(\Ox, {\Oy-\oc})}                 % 公式：OC ⊥ OA 且 OC = 2πr
+  \ZXpt{AxEnd}{({\Ox+\r+\axExt}, \Oy)}       % 实测：极轴右端箭头尖端
+
+  % ---- 线条 ----
+  % 1. 极轴 OA 及其向右延伸（右端单向箭头）
+  \draw[zx main, ->] (O) -- (AxEnd);         % 实测：极轴 OA（向右带箭头）
+  % 2. 垂线 OC 与点 O 处直角记号
+  \draw[zx main] (O) -- (C);                 % 公式：过 O 作 OA 的垂线 OC
+  \draw[zx thin] (\Ox, {\Oy-\raSize}) -- ({\Ox+\raSize}, {\Oy-\raSize}) -- ({\Ox+\raSize}, \Oy); % 实测：O 处直角记号
+  % 3. 切线 CA（止于点 A，无箭头、不延长）
+  \draw[zx main] (C) -- (A);                 % 公式：点 A 处切线 CA
+  % 4. 阿基米德螺线 ρ = aθ（0 ≤ θ ≤ 2π，粗实线）
+  \draw[zx thick, smooth, domain=0:360, samples=120, variable=\t]
+    plot ({\Ox + \a*(\t*pi/180)*cos(\t)},
+          {\Oy + \a*(\t*pi/180)*sin(\t)});   % 公式：阿基米德螺线一圈（0 ≤ θ ≤ 2π）
+  % 5. 点 A 处角弧 ψ（无箭头）
+  \draw[zx thin] ($(A)+(180:\rPsi)$) arc[start angle=180, end angle=\angAC, radius=\rPsi]; % 实测：角弧 ψ
+
+  % ---- 关键点记号（O、A、C 均为实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (C) {};                   % 原图：实心黑点 C
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (7.85, 48.85) {$O$};    % 实测：点 O 左侧
+  \node[zx label] at (13.40, 50.65) {$r$};   % 实测：线段 OA 上方
+  \node[zx label] at (17.55, 51.30) {$A$};   % 实测：点 A 上方
+  \node[zx label] at (14.65, 47.35) {$\psi$}; % 实测：角弧 ψ 左下方
+  \node[zx label] at (10.10, -0.75) {$C$};   % 公式：点 C（y=1.30）正下方，随精确 OC=2πr 下移
+\end{tikzpicture}

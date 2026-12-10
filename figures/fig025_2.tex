@@ -1,0 +1,52 @@
+%% 图 25.2　《形形色色的曲线》　扫描 PDF p.48 ／ 原书第 40 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图25.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 47.4 × 50.9 mm（底端残留图注在 check 裁剪或核对中剔除），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{24.321}                            % 拟合：fit --xy --rotate 3 给出原点 O 横坐标
+  \def\Oy{28.433}                            % 拟合：fit --xy --rotate 3 给出原点 O 纵坐标
+  \def\R{14.7711}                            % 拟合：fit --xy --rotate 3 给出定长线段长 R（残差中位 0.081 mm）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：坐标原点 O
+  \ZXpt{Axp}{({\Ox + \R}, \Oy)}              % 公式：右尖点 (R, 0)
+  \ZXpt{Byp}{(\Ox, {\Oy + \R})}              % 公式：上尖点 (0, R)
+  \ZXpt{Axm}{({\Ox - \R}, \Oy)}              % 公式：左尖点 (-R, 0)
+  \ZXpt{Bym}{(\Ox, {\Oy - \R})}              % 公式：下尖点 (0, -R)
+
+  % 切线段端点（第 1 象限 45° 典型切线端点，供数学校验定长 R）
+  \ZXpt{Px}{({\Ox + \R*cos(45)}, \Oy)}       % 公式：45° 切线在 x 轴截点
+  \ZXpt{Py}{(\Ox, {\Oy + \R*sin(45)})}       % 公式：45° 切线在 y 轴截点
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头，无刻度）
+  \draw[zx main, ->] (4.95, \Oy) -- (42.84, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 10.67) -- (\Ox, 47.50);       % 实测：y 轴上下端点
+
+  % 四象限夹在两轴间的等长切线段族（每象限 4 条：22°, 45°, 56°, 68° 实测）
+  \foreach \ang in {22, 45, 56, 68} {
+    \draw[zx thin] ({\Ox + \R*cos(\ang)}, \Oy) -- (\Ox, {\Oy + \R*sin(\ang)}); % 实测：第一象限切线段
+    \draw[zx thin] ({\Ox - \R*cos(\ang)}, \Oy) -- (\Ox, {\Oy + \R*sin(\ang)}); % 实测：第二象限切线段
+    \draw[zx thin] ({\Ox - \R*cos(\ang)}, \Oy) -- (\Ox, {\Oy - \R*sin(\ang)}); % 实测：第三象限切线段
+    \draw[zx thin] ({\Ox + \R*cos(\ang)}, \Oy) -- (\Ox, {\Oy - \R*sin(\ang)}); % 实测：第四象限切线段
+  }
+
+  % 包络星形线（按四象限尖点分段绘制，保证尖点锐利）
+  \draw[zx thick]
+    plot[domain=0:90, samples=61, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- plot[domain=90:180, samples=61, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- plot[domain=180:270, samples=61, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- plot[domain=270:360, samples=61, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- cycle;                                            % 公式：星形线包络参数方程
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (22.31, 45.70) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (22.87, 26.81) {$O$};               % 实测：原点 O 左下方
+  \node[zx label] at (41.72, 27.08) {$x$};               % 实测：x 轴箭头下方
+\end{tikzpicture}

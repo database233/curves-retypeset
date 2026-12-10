@@ -1,0 +1,57 @@
+%% 图 19.2　《形形色色的曲线》　扫描 PDF p.39 ／ 原书第 31 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图19.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 39.5 × 30.2 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{8.91}                              % 实测：y 轴横坐标（原点 O_x = O'_x）
+  \def\Oy{17.50}                             % 实测：x 轴纵坐标（原点 O_y）
+  \def\r{8.75}                               % 实测/拟合：x 与 x' 轴平移距离、虚线圆半径及参数 r
+  \def\a{5.25}                               % 拟合：短幅摆线振幅 a (CM = a < r)
+  \def\xC{20.49}                             % 实测：圆心 C 横坐标
+  \pgfmathsetmacro{\th}{(\xC - \Ox)/\r}      % 公式：对应参数 theta = (x_C - Ox)/r (1.3234 rad)
+  \def\tMin{-0.87}                           % 实测：曲线左端截断参数（x ≈ 5.31 mm）
+  \def\tMax{2.78}                            % 实测：曲线右端截断参数（x ≈ 31.38 mm）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原坐标系原点 O
+  \ZXpt{Op}{(\Ox, {\Oy - \r})}               % 公式：平移后新坐标系原点 O'(0, -r)
+  \ZXpt{C}{(\xC, \Oy)}                       % 实测：圆心 C(r*theta, 0)
+  \ZXpt{E}{(\xC, {\Oy - \r})}                % 公式：虚线圆与 x' 轴切点 E(r*theta, -r)
+  \ZXpt{M}{({\Ox + \r*\th - \a*sin(\th r)}, {\Oy - \a*cos(\th r)})} % 公式：轨迹动点 M
+
+  % ---- 线条 ----
+  % 坐标轴 x, x', y（带箭头）
+  \draw[zx main, ->] (4.66, \Oy) -- (34.97, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (4.66, {\Oy - \r}) -- (34.71, {\Oy - \r}); % 实测：平移后的 x' 轴
+  \draw[zx main, ->] (\Ox, 4.57) -- (\Ox, 26.75);        % 实测：y 轴上下端点
+
+  % 以 C 为圆心、r 为半径的虚线圆（与 x' 轴相切于 E）
+  \draw[zx main, zx dash] (C) circle (\r);               % 公式：辅助虚线圆（半径 r）
+
+  % 线段 CE 与 CM
+  \draw[zx thin] (C) -- (E);                             % 公式：垂线段 CE = r
+  \draw[zx thin] (C) -- (M);                             % 公式：线段 CM = a
+
+  % 轨迹曲线（粗实线）
+  \draw[zx thick]
+    plot[domain=\tMin:\tMax, samples=100, variable=\t]
+      ({\Ox + \r*\t - \a*sin(\t r)}, {\Oy - \a*cos(\t r)}); % 公式：变幅摆线轨迹
+
+  % ---- 实心点（仅 C 与 M；O, O', E 无圆点）----
+  \node[zx dot] at (C) {};                               % 原图：圆心 C 实心圆点
+  \node[zx dot] at (M) {};                               % 原图：动点 M 实心圆点
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (7.13, 25.47) {$y$};                % 实测：y 轴箭头左旁
+  \node[zx label] at (21.97, 15.77) {$C$};               % 实测：C 点右下方
+  \node[zx label] at (7.33, 15.53) {$O$};                % 实测：O 点左下方
+  \node[zx label] at (33.67, 16.05) {$x$};               % 实测：x 轴箭头下方
+  \node[zx label] at (18.63, 15.36) {$a$};               % 实测：CM 线段下方
+  \node[zx label] at (15.98, 13.62) {$M$};               % 实测：M 点下方（按叠图校准字框中心）
+  \node[zx label] at (21.50, 12.28) {$r$};               % 实测：CE 线段右旁
+  \node[zx label] at (6.07, 6.84) {$O'$};                % 实测：O' 点左下方
+  \node[zx label] at (20.28, 6.95) {$E$};                % 实测：E 点正下方
+  \node[zx label] at (33.48, 6.85) {$x'$};               % 实测：x' 轴箭头下方（对齐字框并避让箭头线）
+\end{tikzpicture}

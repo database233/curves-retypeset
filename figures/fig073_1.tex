@@ -1,0 +1,60 @@
+%% 图 73.1　《形形色色的曲线》　扫描 PDF p.136 ／ 原书第 128 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图73.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 34.7 × 34.5 mm（已切图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.15}                             % 实测：垂足（自交点）O 横坐标
+  \def\Oy{13.45}                             % 实测：极轴 Ax 纵坐标（原图扫偏约 1.9° < 3° 按 0° 画）
+  \def\a{14.20}                              % 实测：定点 A 到定直线 l 距离 AO = a
+  \def\th{28.00}                             % 实测：角 ∠OAB = θ（度；由原图 B、N 反求）
+  \def\rTh{3.25}                             % 实测：角弧 ∠OAB 半径（原图无字母 θ、无箭头）
+
+  % ---- 导出量（正文：AO ⊥ l，BM = BN = BO；极坐标 ρ = a(1±sinθ)/cosθ，以 O 为原点 x=a(t^2-1)/(t^2+1), y=t·x）----
+  \pgfmathsetmacro{\Ax}{\Ox - \a}                                   % 公式：定点 A 横坐标
+  \pgfmathsetmacro{\BO}{\a*tan(\th)}                                % 公式：BO = a tanθ
+  \pgfmathsetmacro{\AB}{\a/cos(\th)}                                % 公式：AB = a / cosθ
+  \pgfmathsetmacro{\AM}{\AB + \BO}                                  % 公式：AM = AB + BO
+  \pgfmathsetmacro{\AN}{\AB - \BO}                                  % 公式：AN = AB - BO
+  \pgfmathsetmacro{\By}{\Oy + \BO}                                  % 公式：动点 B 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ax + \AN*cos(\th)}                         % 公式：点 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy + \AN*sin(\th)}                         % 公式：点 N 纵坐标
+  \pgfmathsetmacro{\Mx}{\Ax + \AM*cos(\th)}                         % 公式：点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \AM*sin(\th)}                         % 公式：点 M 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：定点（极点）A
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：垂足 O
+  \ZXpt{B}{(\Ox, \By)}                       % 公式：定直线 l 上动点 B
+  \ZXpt{N}{(\Nx, \Ny)}                       % 公式：环索线内环点 N（BN = BO）
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：环索线右支点 M（BM = BO）
+
+  % ---- 线条 ----
+  % 1. 极轴 Ax（右端 1 个箭头）与定直线 l（竖直，无箭头）
+  \draw[zx main, ->] (A) -- (30.35, \Oy);                           % 实测：极轴 Ax 右端箭头
+  \draw[zx main] (\Ox, 1.40) -- (\Ox, 31.10);                       % 实测：定直线 l 起止纵坐标
+  % 2. 线段 AM（过 N、B，止于 M）与角弧 ∠OAB（无箭头、无字母）
+  \draw[zx main] (A) -- (M);                                        % 公式：线段 ANBM
+  \draw[zx thin] ($(A)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 ∠OAB
+  % 3. 环索线 x = Ox + a(t^2-1)/(t^2+1), y = Oy + a*t*(t^2-1)/(t^2+1)（粗实线）
+  \draw[zx thick, smooth, domain=-1.67:1.93, samples=180, variable=\t]
+    plot ({\Ox + \a*(\t*\t - 1)/(\t*\t + 1)},
+          {\Oy + \a*\t*(\t*\t - 1)/(\t*\t + 1)});                   % 公式：环索线（截断参数 t 实测）
+
+  % ---- 关键点记号（原图 A、O、B、N、M 共 5 个实心黑点）----
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (N) {};                   % 原图：实心黑点 N
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+
+  % ---- 标注（位置照原图实测中心；原图无 θ 字母）----
+  \node[zx label] at (3.70, 11.45) {$A$};    % 实测：点 A 标
+  \node[zx label] at (12.35, 19.25) {$N$};   % 实测：点 N 标
+  \node[zx label] at (17.30, 22.85) {$B$};   % 实测：点 B 标
+  \node[zx label] at (27.20, 24.45) {$M$};   % 实测：点 M 标（略向右避让实心点 M）
+  \node[zx label] at (22.35, 11.95) {$O$};   % 实测：垂足 O 标
+  \node[zx label] at (29.10, 12.15) {$x$};   % 实测：极轴 x 标
+  \node[zx label] at (20.65, 3.25) {$l$};    % 实测：定直线 l 标
+\end{tikzpicture}

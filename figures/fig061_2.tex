@@ -1,0 +1,66 @@
+%% 图 61.2　《形形色色的曲线》　扫描 PDF p.116 ／ 原书第 108 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图61.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 30.6 × 28.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{15.22}                             % 实测：定圆圆心 O 横坐标
+  \def\Oy{14.00}                             % 实测：定圆圆心 O 纵坐标
+  \def\R{10.56}                              % 实测：定圆半径 R（AB=21.15、CD=21.10 取均半）
+  \def\alp{44.50}                            % 实测：角 ∠COP = ∠CON = α（度；由原图 P、N、K 综合反求）
+
+  % ---- 导出量（正文：AB ⊥ CD，arc CP = arc CN，PS ∥ CD，NQ ⊥ AB，BK 切圆于 B，M = PS ∩ AN，K = BK ∩ AN）----
+  \pgfmathsetmacro{\Ax}{\Ox-\R}              % 公式：A 横坐标
+  \pgfmathsetmacro{\Bx}{\Ox+\R}              % 公式：B 横坐标
+  \pgfmathsetmacro{\Cy}{\Oy+\R}              % 公式：C 纵坐标
+  \pgfmathsetmacro{\Dy}{\Oy-\R}              % 公式：D 纵坐标
+  \pgfmathsetmacro{\Px}{\Ox-\R*sin(\alp)}    % 公式：P、S、M 横坐标
+  \pgfmathsetmacro{\Py}{\Oy+\R*cos(\alp)}    % 公式：P、N 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ox+\R*sin(\alp)}    % 公式：N、Q 横坐标
+  \pgfmathsetmacro{\Ky}{\Oy+2*\R*cos(\alp)/(1+sin(\alp))}              % 公式：切线交点 K 纵坐标
+  \pgfmathsetmacro{\My}{\Oy+\R*(1-sin(\alp))*cos(\alp)/(1+sin(\alp))}  % 公式：蔓叶线上点 M 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：定圆圆心 O
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：左端点 A
+  \ZXpt{B}{(\Bx, \Oy)}                       % 公式：右端点 B
+  \ZXpt{C}{(\Ox, \Cy)}                       % 公式：上端点 C
+  \ZXpt{D}{(\Ox, \Dy)}                       % 公式：下端点 D
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：圆周上点 P
+  \ZXpt{N}{(\Nx, \Py)}                       % 公式：圆周上点 N
+  \ZXpt{S}{(\Px, \Oy)}                       % 公式：PS 与 AB 交点 S
+  \ZXpt{Q}{(\Nx, \Oy)}                       % 公式：NQ 垂足 Q
+  \ZXpt{K}{(\Bx, \Ky)}                       % 公式：切线 BK 与 AN 交点 K
+  \ZXpt{M}{(\Px, \My)}                       % 公式：PS 与 AN 交点 M
+
+  % ---- 线条 ----
+  % 1. 定圆及互相垂直的直径 AB、CD
+  \draw[zx main] (O) circle[radius=\R];                     % 公式：定圆
+  \draw[zx main] (A) -- (B);                                % 公式：直径 AB
+  \draw[zx main] (C) -- (D);                                % 公式：直径 CD
+  % 2. 辅助线段 PS、NQ、BK、AK
+  \draw[zx main] (P) -- (S);                                % 公式：垂线 PS
+  \draw[zx main] (N) -- (Q);                                % 公式：垂线 NQ
+  \draw[zx main] (B) -- (K);                                % 公式：切线 BK
+  \draw[zx main] (A) -- (K);                                % 公式：线段 AK（过 M、N）
+  % 3. 圆内蔓叶线弧 CMAD（以 A 为尖点，直径 a = 2R，t ∈ [-1, 1]，粗实线）
+  \draw[zx thick, smooth, domain=-1:1, samples=120, variable=\t]
+    plot ({\Ax + 2*\R*\t*\t/(1+\t*\t)},
+          {\Oy + 2*\R*\t*\t*\t/(1+\t*\t)});                 % 公式：圆内蔓叶线弧 CMAD
+
+  % ---- 关键点记号（原图无实心点、无空心点）----
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (3.25, 13.85) {$A$};                   % 实测：点 A 标
+  \node[zx label] at (27.30, 14.70) {$B$};                  % 实测：点 B 标
+  \node[zx label] at (15.10, 26.05) {$C$};                  % 实测：点 C 标
+  \node[zx label] at (15.05, 1.80) {$D$};                   % 实测：点 D 标
+  \node[zx label] at (13.80, 12.40) {$O$};                  % 实测：圆心 O 标
+  \node[zx label] at (7.00, 22.15) {$P$};                   % 实测：点 P 标
+  \node[zx label] at (6.20, 16.05) {$M$};                   % 实测：点 M 标
+  \node[zx label] at (9.90, 12.50) {$S$};                   % 实测：点 S 标
+  \node[zx label] at (23.10, 23.60) {$N$};                  % 实测：点 N 标
+  \node[zx label] at (22.35, 12.35) {$Q$};                  % 实测：点 Q 标
+  \node[zx label] at (27.10, 24.00) {$K$};                  % 实测：点 K 标
+\end{tikzpicture}

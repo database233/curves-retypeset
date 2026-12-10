@@ -1,0 +1,95 @@
+%% 图 10.1　《形形色色的曲线》　扫描 PDF p.21 ／ 原书第 13 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图10.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{4.787}                              % 拟合：定点（双曲线中心）O 的 x 坐标
+  \def\Oy{9.662}                              % 拟合：定点（双曲线中心）O 的 y 坐标
+  \def\phiDeg{30.546}                         % 拟合：双曲线实轴倾角（度）
+  \def\a{14.8541}                             % 拟合：双曲线半实轴 a
+  \def\b{8.3428}                              % 拟合：双曲线半虚轴 b
+  \pgfmathsetmacro{\cp}{cos(\phiDeg)}         % 公式：cos(phi)
+  \pgfmathsetmacro{\sp}{sin(\phiDeg)}         % 公式：sin(phi)
+  \def\tCmin{-1.36}                           % 实测：曲线 c 右下端参数 t
+  \def\tCmax{1.36}                            % 实测：曲线 c 右上端参数 t
+  \def\rtSz{1.00}                             % 实测：垂足处直角方框边长
+
+  % ---- 定点 O ----
+  \ZXpt{O}{(\Ox, \Oy)}                        % 拟合：定点 O
+
+  % ---- 曲线 c（双曲线一支，粗实线）----
+  \draw[zx thick] plot[domain=\tCmin:\tCmax, samples=160, variable=\t]
+    ({\Ox + \cp*\a*0.5*(exp(\t)+exp(-\t)) - \sp*\b*0.5*(exp(\t)-exp(-\t))},
+     {\Oy + \sp*\a*0.5*(exp(\t)+exp(-\t)) + \cp*\b*0.5*(exp(\t)-exp(-\t))}); % 公式：旋转双曲线一支 c
+
+  % ---- 垂足曲线 s（双曲线关于中心 O 的严格垂足曲线，中虚线闭环）----
+  \pgfmathsetmacro{\abSq}{(\a/\b)*(\a/\b)}    % 公式：(a/b)^2，用于高数值精度垂足计算
+  \pgfmathsetmacro{\aaOb}{\a*\a/\b}           % 公式：a^2/b
+  \draw[zx main, zx dash] (O) --
+    plot[domain=-4.2:4.2, samples=220, variable=\t]
+    ({\Ox + (\cp*\a*0.5*(exp(\t)+exp(-\t)) - \sp*(-\aaOb*0.5*(exp(\t)-exp(-\t)))) / ((0.5*(exp(\t)+exp(-\t)))^2 + \abSq*(0.5*(exp(\t)-exp(-\t)))^2)},
+     {\Oy + (\sp*\a*0.5*(exp(\t)+exp(-\t)) + \cp*(-\aaOb*0.5*(exp(\t)-exp(-\t)))) / ((0.5*(exp(\t)+exp(-\t)))^2 + \abSq*(0.5*(exp(\t)-exp(-\t)))^2)})
+    -- cycle;                                 % 公式：双曲线关于中心 O 的垂足曲线 s
+
+  % ---- 5 组切线、垂线与直角记号 ----
+  % 格式：参数 t / 垂足名 / 切点名 / 沿 P->M 延伸长 / 沿反向延伸长
+  \foreach \ti/\pname/\mname/\efwd/\eback in {
+    -0.834/P1/M1/34.0/0.0,
+    -0.176/P/M/15.8/3.0,
+     0.148/P3/M3/14.8/0.0,
+     0.421/P4/M4/24.0/0.0,
+     0.773/P5/M5/33.6/0.0
+  } {
+    \pgfmathsetmacro{\ch}{0.5*(exp(\ti)+exp(-\ti))}   % 公式：cosh(t)
+    \pgfmathsetmacro{\sh}{0.5*(exp(\ti)-exp(-\ti))}   % 公式：sinh(t)
+    % 切点 M_i
+    \pgfmathsetmacro{\mxl}{\a*\ch}                    % 公式：切点局部 X
+    \pgfmathsetmacro{\myl}{\b*\sh}                    % 公式：切点局部 Y
+    \pgfmathsetmacro{\mx}{\Ox+\cp*\mxl-\sp*\myl}      % 公式：切点全局 x
+    \pgfmathsetmacro{\my}{\Oy+\sp*\mxl+\cp*\myl}      % 公式：切点全局 y
+    \ZXpt{\mname}{(\mx, \my)}                         % 公式：曲线 c 上切点
+    % 垂足 P_i（分子分母同乘 a^2 避免定点数下溢）
+    \pgfmathsetmacro{\den}{\ch*\ch+\abSq*\sh*\sh}     % 公式：高精分母 cosh^2 t + (a/b)^2 sinh^2 t
+    \pgfmathsetmacro{\pxl}{\a*\ch/\den}               % 公式：垂足局部 X
+    \pgfmathsetmacro{\pyl}{-\aaOb*\sh/\den}           % 公式：垂足局部 Y
+    \pgfmathsetmacro{\px}{\Ox+\cp*\pxl-\sp*\pyl}      % 公式：垂足全局 x
+    \pgfmathsetmacro{\py}{\Oy+\sp*\pxl+\cp*\pyl}      % 公式：垂足全局 y
+    \ZXpt{\pname}{(\px, \py)}                         % 公式：垂足曲线 s 上垂足
+    % 沿 P_i -> M_i 的单位切向量 (ux, uy)
+    \pgfmathsetmacro{\dpm}{sqrt((\mx-\px)^2+(\my-\py)^2)} % 公式：|P_i M_i|
+    \pgfmathsetmacro{\ux}{(\mx-\px)/\dpm}             % 公式：切线单位方向 x
+    \pgfmathsetmacro{\uy}{(\my-\py)/\dpm}             % 公式：切线单位方向 y
+    % 绘制垂线 OP_i 与切线段
+    \draw[zx main] (O) -- (\pname);                   % 公式：垂线 OP_i
+    \draw[zx main] ({\px-\eback*\ux}, {\py-\eback*\uy}) -- ({\px+\efwd*\ux}, {\py+\efwd*\uy}); % 公式：过 M_i 的切线
+    % 绘制 ∠O P_i M_i 内侧直角方框
+    \draw[zx thin] ($(\pname)!\rtSz mm!(O)$) --
+      ($($(\pname)!\rtSz mm!(O)$) + ($(\pname)!\rtSz mm!(\mname)$) - (\pname)$) --
+      ($(\pname)!\rtSz mm!(\mname)$);                 % 公式：垂足直角符号
+  }
+
+  % ---- 记录切线端 T 用于数学校验 ----
+  \pgfmathsetmacro{\chT}{0.5*(exp(-0.176)+exp(0.176))} % 公式：主切线 cosh(-0.176)
+  \pgfmathsetmacro{\shT}{0.5*(exp(-0.176)-exp(0.176))} % 公式：主切线 sinh(-0.176)
+  \pgfmathsetmacro{\mxt}{\Ox+\cp*\a*\chT-\sp*\b*\shT}  % 公式：主切点 M 的 x
+  \pgfmathsetmacro{\myt}{\Oy+\sp*\a*\chT+\cp*\b*\shT}  % 公式：主切点 M 的 y
+  \pgfmathsetmacro{\denT}{\chT*\chT+\abSq*\shT*\shT}   % 公式：主垂足高精分母
+  \pgfmathsetmacro{\pxt}{\Ox+\cp*(\a*\chT/\denT)-\sp*(-\aaOb*\shT/\denT)} % 公式：主垂足 P 的 x
+  \pgfmathsetmacro{\pyt}{\Oy+\sp*(\a*\chT/\denT)+\cp*(-\aaOb*\shT/\denT)} % 公式：主垂足 P 的 y
+  \pgfmathsetmacro{\dpmT}{sqrt((\mxt-\pxt)^2+(\myt-\pyt)^2)} % 公式：|PM|
+  \ZXpt{T}{({\pxt-3.0*(\mxt-\pxt)/\dpmT}, {\pyt-3.0*(\myt-\pyt)/\dpmT})} % 公式：切线端 T
+
+  % ---- 空心小圆圈（O、P、M 三点；照原图实测 8–9 px ≈ 0.72 mm 外径重绘，避免与直角框/线段比例失调）----
+  \draw[zx main, fill=white] (O) circle (0.28mm); % 实测：定点 O 处小型空心圆圈
+  \draw[zx main, fill=white] (P) circle (0.28mm); % 实测：垂足 P 处小型空心圆圈
+  \draw[zx main, fill=white] (M) circle (0.28mm); % 实测：切点 M 处小型空心圆圈
+
+  % ---- 标注（位置照原图实测字框中心）----
+  \node[zx label] at (3.06, 9.13) {$O$};      % 实测：O 标在定点 O 左下方
+  \node[zx label] at (8.92, 21.13) {$s$};     % 实测：s 标在垂足曲线 s 左上方
+  \node[zx label] at (11.75, 23.85) {$T$};    % 实测：T 标在切线端 T 上方
+  \node[zx label] at (14.58, 22.12) {$P$};    % 实测：P 标在垂足 P 上方
+  \node[zx label] at (20.75, 17.00) {$M$};    % 实测：M 标在切点 M 右上方
+  \node[zx label] at (23.48, 35.28) {$c$};    % 实测：c 标在曲线 c 上支右侧
+\end{tikzpicture}

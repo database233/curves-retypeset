@@ -1,0 +1,37 @@
+%% 图 34.2　《形形色色的曲线》　扫描 PDF p.62 ／ 原书第 54 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图34.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 30.5 × 29.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{16.78}                             % 拟合：定圆圆心 O 横坐标（fit 原点 16.776）
+  \def\Oy{13.50}                             % 拟合：定圆圆心 O 纵坐标（fit 原点 13.50）
+  \def\R{8.61}                               % 拟合：定圆半径 R（fit R=8.6119）
+  \def\h{3.16}                               % 拟合：描点杆长 h（fit h=3.1572；m=1/4，h > r）
+  \def\phi{26.40}                            % 实测：滚圆圆心当前接触极角（度），沿杆 O1M 命中原图轨迹点
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\r}{0.25*\R}              % 公式：滚圆半径 r = mR = 0.25R（正文 m = 1/4）
+  \pgfmathsetmacro{\tdeg}{4*\phi}            % 公式：参数 t = phi/m = 4*phi
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 拟合：定圆圆心 O
+  \ZXpt{N}{({\Ox+\R*cos(\phi)}, {\Oy+\R*sin(\phi)})}                         % 公式：定圆与滚圆切点 N
+  \ZXpt{O1}{({\Ox+(\R+\r)*cos(\phi)}, {\Oy+(\R+\r)*sin(\phi)})}              % 公式：当前滚圆圆心 O1
+  \ZXpt{M}{({\Ox+(\R+\r)*cos(\phi)-\h*cos(5*\phi)}, {\Oy+(\R+\r)*sin(\phi)-\h*sin(5*\phi)})} % 公式：当前动点 M
+
+  % ---- 线条 ----
+  % 1. 定圆（中线）
+  \draw[zx main] (O) circle (\R);                                            % 公式：定圆，半径 R
+  % 2. m = 1/4 长幅外摆线（粗线，4 个完整结环对应 u = 0.25t ∈ [0, 360°]）
+  \draw[zx thick] plot[domain=0:360, samples=289, smooth]                    % 公式：u = 0.25t 扫过 360°（每 90° 一个内结环）
+    ({\Ox+(\R+\r)*cos(\x)-\h*cos(5*\x)}, {\Oy+(\R+\r)*sin(\x)-\h*sin(5*\x)});
+  % 3. 当前滚圆与描点连杆（中线）
+  \draw[zx main] (O1) circle (\r);                                           % 公式：滚圆，半径 r = 0.25R
+  \draw[zx main] (O1) -- (M);                                                % 公式：连杆 O1M，长 h = 3.16 mm
+
+  % ---- 点记号（滚圆心空心小圆、动点实心黑点）----
+  \node[zx odot, minimum size=0.65mm] at (O1) {};                             % 实测：滚圆圆心空心小圆（约 0.65 mm，遮住连杆起点）
+  \node[zx dot]  at (M)  {};                                                 % 原图：杆末端动点为实心黑点
+\end{tikzpicture}

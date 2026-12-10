@@ -1,0 +1,40 @@
+%% 图 45.2　《形形色色的曲线》　扫描 PDF p.85 ／ 原书第 77 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图45.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 19.0 × 19.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Cx{8.509}                             % 拟合：曲线中心横坐标（fit）
+  \def\Cy{8.986}                             % 拟合：曲线中心纵坐标（fit）
+  \def\lval{4.366}                           % 拟合：圆心距 l（fit，最大残差 0.51 mm，正文 0 < h < l）
+  \def\hval{3.461}                           % 拟合：刀尖半径 h（fit，正文 m = 3/5）
+
+  % ---- 导出量（正文：m = 3/5，周期 10π）----
+  \pgfmathsetmacro{\rmax}{\lval+\hval}       % 公式：最大极径 l + h
+  \pgfmathsetmacro{\rmin}{\lval-\hval}       % 公式：最小极径 l - h（正五边形核内切圆半径）
+  \pgfmathsetmacro{\rpent}{\rmin/cos(36)}    % 公式：正五边形核外接圆半径 (l - h)/cos(36°)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Cx, \Cy)}                       % 拟合：曲线中心 O
+  \ZXpt{Pmax}{({\Cx+\rmax}, \Cy)}            % 公式：右侧瓣尖（θ = 0，距 O 为 l + h）
+  \ZXpt{Pmin}{({\Cx-\rmin}, \Cy)}            % 公式：左侧核边中点（θ = 5π，距 O 为 l - h）
+
+  % ---- 中心正五边形“核”水平细排线（纯黑细线，不用 pattern）----
+  \begin{scope}
+    \clip
+      ({\Cx+\rpent*cos(0)}, {\Cy+\rpent*sin(0)}) --
+      ({\Cx+\rpent*cos(72)}, {\Cy+\rpent*sin(72)}) --
+      ({\Cx+\rpent*cos(144)}, {\Cy+\rpent*sin(144)}) --
+      ({\Cx+\rpent*cos(216)}, {\Cy+\rpent*sin(216)}) --
+      ({\Cx+\rpent*cos(288)}, {\Cy+\rpent*sin(288)}) -- cycle;
+    \foreach \dy in {-0.80, -0.40, 0.00, 0.40, 0.80} { % 实测：核内水平细排线（间距 0.40 mm）
+      \draw[zx thin] ({\Cx-1.5}, {\Cy+\dy}) -- ({\Cx+1.5}, {\Cy+\dy});
+    }
+  \end{scope}
+
+  % ---- 刀尖轨迹曲线（m = 3/5，θ ∈ [0, 1800°]）----
+  \draw[zx thick, smooth, domain=0:1800, samples=360, variable=\t]
+    plot ({\Cx + \lval*cos(3*\t/5) + \hval*cos(2*\t/5)},
+          {\Cy + \lval*sin(3*\t/5) - \hval*sin(2*\t/5)}); % 公式：第 45 节参数方程（m = 3/5）
+\end{tikzpicture}

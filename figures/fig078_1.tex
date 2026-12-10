@@ -1,0 +1,62 @@
+%% 图 78.1　《形形色色的曲线》　扫描 PDF p.144 ／ 原书第 136 页
+%% 按 review/插图复刻标准.md（v1.1 路线 B 标杆：高还原纯黑 AI 钢笔清稿平滑矢量化 ＋ 精确射影曳物线与切线）复刻；复刻卡：review/复刻卡/图78.1.md
+%% 原图裁片 74.25 × 24.21 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (4.2, 0.6) rectangle (70.5, 22.6); % 原图：墨迹外接框留白
+
+  % ---- 底层：高还原纯黑 AI 钢笔清稿平滑矢量化（517 DPI 清底转纯黑矢量 PDF，无位图）----
+  \node[anchor=south west, inner sep=0pt] at (3.850, 0.600) {\includegraphics{figures/trace/fig078_1.pdf}}; % 实测：对齐原图墨迹外框
+
+  % ---- 射影曳物线参数（由桌角尖点 C、钮扣中心 B 与指尖捏线点 T 严格反解，残差 < 0.002 mm）----
+  \def\cxO{5.00697}                                % 公式：桌面前左角渐近线起点横坐标
+  \def\pOne{18.01287}                               % 公式：u 方向水平投影系数
+  \def\pTwo{5.99153}                               % 公式：v 方向水平偏移系数
+  \def\ky{5.73807}                                 % 公式：v 方向纵深比例系数
+  \def\hOne{-0.22492}                               % 公式：u 方向透视分母系数
+  \def\hTwo{-0.45000}                               % 拟合：v 方向透视分母系数
+  \def\yT{10.1375}                                 % 实测：桌沿渐近线高度 y_T
+  \def\betaB{0.48904}                           % 公式：钮扣中心对应角参数 beta_B
+  \def\betaL{0.52691}                           % 公式：虚线止于钮扣左缘角参数 beta_L
+  \def\tR{0.06507}                                 % 公式：细线出钮扣右缘线段参数 t_R
+
+  % ---- 关键点（全部由射影曳物线方程严格算出）----
+  \ZXpt{C}{({\cxO+\pTwo)/(1+\hTwo)}, {\yT+\ky/(1+\hTwo)})} % 公式：曳物线尖点 C
+  \pgfmathsetmacro{\uB}{ln((1+cos(\betaB r))/sin(\betaB r))-cos(\betaB r)} % 公式：B 的桌面 u
+  \pgfmathsetmacro{\vB}{sin(\betaB r)}          % 公式：B 的桌面 v
+  \pgfmathsetmacro{\DB}{1+\hOne*\uB+\hTwo*\vB} % 公式：B 透视分母
+  \ZXpt{B}{({(\cxO+\pOne*\uB+\pTwo*\vB)/\DB}, {\yT+\ky*\vB/\DB})} % 公式：钮扣中心 B
+  \pgfmathsetmacro{\uT}{\uB+cos(\betaB r)}     % 公式：切点 T 的桌面 u (v=0)
+  \ZXpt{T}{({(\cxO+\pOne*\uT)/(1+\hOne*\uT)}, {\yT})} % 公式：指尖捏线点 T
+  \ZXpt{R}{({(\cxO+\pOne*\uB+\pTwo*\vB)/\DB + \tR*((\cxO+\pOne*\uT)/(1+\hOne*\uT)-(\cxO+\pOne*\uB+\pTwo*\vB)/\DB)}, {\yT+\ky*\vB/\DB + \tR*(\yT-(\yT+\ky*\vB/\DB))})} % 公式：细线出钮扣右缘
+  \pgfmathsetmacro{\upB}{-pow(cos(\betaB r),2)/sin(\betaB r)} % 公式：u'(betaB)
+  \pgfmathsetmacro{\vpB}{cos(\betaB r)}        % 公式：v'(betaB)
+  \pgfmathsetmacro{\NXB}{\cxO+\pOne*\uB+\pTwo*\vB} % 公式：B 分子 X
+  \pgfmathsetmacro{\dNXB}{\pOne*\upB+\pTwo*\vpB} % 公式：B 分子导数
+  \pgfmathsetmacro{\dDB}{\hOne*\upB+\hTwo*\vpB} % 公式：B 分母导数
+  \pgfmathsetmacro{\dXB}{(\dNXB*\DB-\NXB*\dDB)/(\DB*\DB)} % 公式：dX/dbeta|_B
+  \pgfmathsetmacro{\dYB}{\ky*(\vpB*\DB-\vB*\dDB)/(\DB*\DB)} % 公式：dY/dbeta|_B
+  \ZXpt{Btan}{({\NXB/\DB + \dXB}, {\yT+\ky*\vB/\DB + \dYB})} % 公式：B 处严格解析切向点
+  \def\betaM{0.90000}                             % 定义：中段校验点角参数
+  \pgfmathsetmacro{\uM}{ln((1+cos(\betaM r))/sin(\betaM r))-cos(\betaM r)} % 公式：M 的桌面 u
+  \pgfmathsetmacro{\vM}{sin(\betaM r)}          % 公式：M 的桌面 v
+  \pgfmathsetmacro{\DM}{1+\hOne*\uM+\hTwo*\vM} % 公式：M 透视分母
+  \pgfmathsetmacro{\NXM}{\cxO+\pOne*\uM+\pTwo*\vM} % 公式：M 分子 X
+  \ZXpt{M}{({\NXM/\DM}, {\yT+\ky*\vM/\DM})} % 公式：轨迹中段 M 点
+  \pgfmathsetmacro{\uTM}{\uM+cos(\betaM r)}    % 公式：M 切线交渐近线 u
+  \ZXpt{TM}{({(\cxO+\pOne*\uTM)/(1+\hOne*\uTM)}, {\yT})} % 公式：M 处定长切线终点
+  \pgfmathsetmacro{\upM}{-pow(cos(\betaM r),2)/sin(\betaM r)} % 公式：u'(betaM)
+  \pgfmathsetmacro{\vpM}{cos(\betaM r)}        % 公式：v'(betaM)
+  \pgfmathsetmacro{\dNXM}{\pOne*\upM+\pTwo*\vpM} % 公式：M 分子导数
+  \pgfmathsetmacro{\dDM}{\hOne*\upM+\hTwo*\vpM} % 公式：M 分母导数
+  \pgfmathsetmacro{\dXM}{(\dNXM*\DM-\NXM*\dDM)/(\DM*\DM)} % 公式：dX/dbeta|_M
+  \pgfmathsetmacro{\dYM}{\ky*(\vpM*\DM-\vM*\dDM)/(\DM*\DM)} % 公式：dY/dbeta|_M
+  \ZXpt{Mtan}{({\NXM/\DM + \dXM}, {\yT+\ky*\vM/\DM + \dYM})} % 公式：M 处严格解析切向点
+  \ZXpt{Eleft}{(10.0, \yT)}                      % 公式：渐近直线左参考点
+  \ZXpt{Eright}{(45.0, \yT)}                     % 公式：渐近直线右参考点
+
+  % ---- 顶层数学层：精确射影曳物线虚线轨迹 ＋ 严格相切拉直细绳 ----
+  \draw[zx main, zx dash] plot[domain=\betaL:1.5707, samples=120, variable=\t] % 公式：钮扣左缘到尖点曳物线
+    ({(\cxO+\pOne*(ln((1+cos(\t r))/sin(\t r))-cos(\t r))+\pTwo*sin(\t r))/(1+\hOne*(ln((1+cos(\t r))/sin(\t r))-cos(\t r))+\hTwo*sin(\t r))},
+     {\yT+\ky*sin(\t r)/(1+\hOne*(ln((1+cos(\t r))/sin(\t r))-cos(\t r))+\hTwo*sin(\t r))});
+  \draw[zx main] (R) -- (T); % 公式：钮扣右缘至指尖相切细绳
+\end{tikzpicture}

@@ -1,0 +1,90 @@
+%% 图 17.1　《形形色色的曲线》　扫描 PDF p.32 ／ 原书第 24 页
+%% 按 review/插图复刻标准.md（v1.1 路线 A，图 15.1 同宗纯 TikZ 立体木块＋逐条纯黑 45 度细斜线）复刻；复刻卡：review/复刻卡/图17.1.md
+%% 原图裁片 43.86 × 29.13 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (3.6, 2.2) rectangle (40.0, 25.8); % 原图：紧贴墨迹外接框留白
+
+  % ---- 参数（由原图摆线挡板与摆锤位置联合拟合确定）----
+  \def\xO{22.850}                              % 拟合：悬挂尖点 O 横坐标
+  \def\yO{24.050}                              % 拟合：悬挂尖点 O 纵坐标
+  \def\r{4.860}                                % 拟合：摆线滚圆半径 r（满足宽 2*pi*r、高 2r、摆长 4r）
+  \def\thR{1.340}                            % 拟合：右摆位置接触角参数 theta (rad)
+  \def\rb{1.050}                              % 实测：摆球半径
+  \def\dxThree{1.050}                       % 实测：立体木块斜二测拉伸 dx
+  \def\dyThree{0.920}                       % 实测：立体木块斜二测拉伸 dy
+
+  % ---- 关键点（全部由摆线渐屈/渐开严格公式算出）----
+  \pgfmathsetmacro{\xL}{\xO - pi*\r}             % 公式：左挡板左端 x
+  \pgfmathsetmacro{\xR}{\xO + pi*\r}             % 公式：右挡板右端 x
+  \pgfmathsetmacro{\yS}{\yO - 2*\r}              % 公式：挡板底沿 y (= yO - 2r)
+  \pgfmathsetmacro{\yBot}{\yO - 4*\r}            % 公式：摆锤最低点 y (= yO - 4r)
+  \pgfmathsetmacro{\xM}{\xO + \r*(\thR - sin(\thR r))}  % 公式：右摆细线离板切点 M 的 x
+  \pgfmathsetmacro{\yM}{\yO - \r*(1 - cos(\thR r))}      % 公式：右摆细线离板切点 M 的 y
+  \pgfmathsetmacro{\xBtwo}{\xO + \r*(\thR + sin(\thR r))} % 公式：右摆摆锤中心 B2 的 x
+  \pgfmathsetmacro{\yBtwo}{\yO - 2*\r - \r*(1 + cos(\thR r))} % 公式：右摆摆锤中心 B2 的 y
+
+  \ZXpt{O}{(\xO, \yO)}                           % 拟合：悬挂点 O
+  \ZXpt{TL}{(\xL, \yO)}                          % 公式：木块左上角
+  \ZXpt{BL}{(\xL, \yS)}                          % 公式：左挡板底角
+  \ZXpt{TR}{(\xR, \yO)}                          % 公式：木块右上角
+  \ZXpt{BR}{(\xR, \yS)}                          % 公式：右挡板底角
+  \ZXpt{B1}{(\xO, \yBot)}                        % 公式：最低点摆锤中心 B1
+  \ZXpt{M}{(\xM, \yM)}                           % 公式：右摆细线切点 M
+  \ZXpt{B2}{(\xBtwo, \yBtwo)}                    % 公式：右摆摆锤中心 B2
+
+  % ---- 1. 立体木块顶面与右侧立面（斜二测白底黑线）----
+  \fill[white] (\xL, \yO) -- ({\xL+\dxThree}, {\yO+\dyThree}) -- ({\xR+\dxThree}, {\yO+\dyThree}) -- (\xR, \yO) -- cycle;
+  \draw[zx main] (\xL, \yO) -- ({\xL+\dxThree}, {\yO+\dyThree}) -- ({\xR+\dxThree}, {\yO+\dyThree}) -- (\xR, \yO);
+  \fill[white] (\xR, \yS) -- ({\xR+\dxThree}, {\yS+\dyThree}) -- ({\xR+\dxThree}, {\yO+\dyThree}) -- (\xR, \yO) -- cycle;
+  \draw[zx main] (\xR, \yS) -- ({\xR+\dxThree}, {\yS+\dyThree}) -- ({\xR+\dxThree}, {\yO+\dyThree});
+
+  % ---- 2. 左右摆线挡板正面 45 度逐条纯黑细斜线阴影（不用 pattern）----
+  \begin{scope}
+    \clip (\xL, \yO) -- (\xO, \yO)
+      -- plot[domain=0:3.141593, samples=70, variable=\t] ({\xO - \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))})
+      -- (\xL, \yO) -- cycle; % 公式：左挡板裁剪边界
+    \foreach \k in {-14,...,24} {
+      \draw[zx thin] ({\xL + \k*0.88}, \yS) -- ({\xL + \k*0.88 + 10.5}, {\yS + 10.5}); % 版式：45度黑细斜线
+    }
+  \end{scope}
+  \begin{scope}
+    \clip (\xO, \yO) -- (\xR, \yO) -- (\xR, \yS)
+      -- plot[domain=3.141593:0, samples=70, variable=\t] ({\xO + \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))})
+      -- cycle; % 公式：右挡板裁剪边界
+    \foreach \k in {-14,...,24} {
+      \draw[zx thin] ({\xO + \k*0.88}, \yS) -- ({\xO + \k*0.88 + 10.5}, {\yS + 10.5}); % 版式：45度黑细斜线
+    }
+  \end{scope}
+
+  % ---- 3. 摆线挡板轮廓外框 ----
+  \draw[zx thick] (\xL, \yS) -- (\xL, \yO) -- (\xR, \yO) -- (\xR, \yS); % 公式：木块正面三直边
+  \draw[zx thick] plot[domain=0:3.141593, samples=80, variable=\t] % 公式：左半拱摆线挡板
+    ({\xO - \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))});
+  \draw[zx thick] plot[domain=0:3.141593, samples=80, variable=\t] % 公式：右半拱摆线挡板
+    ({\xO + \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))});
+
+  % ---- 4. 摆锤等时摆线虚线轨迹（渐开摆线，严格等长 4r）----
+  \draw[zx main, zx dash] plot[domain=-3.141593:3.141593, samples=140, variable=\t] % 公式：完整摆锤摆线轨迹
+    ({\xO + \r*(\t + sin(\t r))}, {\yO - 2*\r - \r*(1 + cos(\t r))});
+
+  % ---- 5. 铅垂摆线（长 4r）与右摆绷紧细线（贴合段 + 切线段）----
+  \draw[zx main] (O) -- (B1); % 公式：最低点铅垂摆线
+  \draw[zx main] (M) -- (B2); % 公式：右摆切线悬线 MB2
+
+  % ---- 6. 左侧高度 2r 尺寸参考线与双向箭头 ----
+  \draw[zx thin] (4.30, \yO) -- (\xL, \yO);          % 实测：顶部参考线
+  \draw[zx thin] (4.30, \yS) -- (\xL, \yS);          % 实测：底部参考线
+  \draw[zx thin, <->] (5.75, \yS) -- (5.75, \yO);    % 实测：2r 双向竖直箭头
+
+  % ---- 7. 两个立体摆球（白底圆球 + 内部细阴影弧，同图 15.1）----
+  \fill[white] (B1) circle (\rb);
+  \draw[zx thick] (B1) circle (\rb);
+  \draw[zx thin] ({\xO + 0.65*\rb*cos(150)}, {\yBot + 0.65*\rb*sin(150)}) arc (150:260:{0.65*\rb}); % 版式：球 B1 暗面弧
+  \fill[white] (B2) circle (\rb);
+  \draw[zx thick] (B2) circle (\rb);
+  \draw[zx thin] ({\xBtwo + 0.65*\rb*cos(150)}, {\yBtwo + 0.65*\rb*sin(150)}) arc (150:260:{0.65*\rb}); % 版式：球 B2 暗面弧
+
+  % ---- 8. 标注（照原图实测位置）----
+  \node[zx label, fill=white, inner sep=0.6pt] at (5.75, 19.35) {$2r$}; % 实测：左侧 2r 标注
+  \node[zx label] at (20.95, 13.70) {$4r$};                              % 实测：中垂线左侧 4r 标注
+\end{tikzpicture}

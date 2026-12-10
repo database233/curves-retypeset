@@ -1,0 +1,71 @@
+%% 图 34.1　《形形色色的曲线》　扫描 PDF p.62 ／ 原书第 54 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图34.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 46.2 × 38.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{17.15}                             % 实测：定圆圆心（原点）O 横坐标
+  \def\Oy{14.18}                             % 实测：定圆圆心（原点）O 纵坐标
+  \def\R{9.65}                               % 实测：定圆 O 半径 R
+  \def\r{7.70}                               % 实测：动圆 O1 半径 r
+  \def\h{4.10}                               % 实测：动点距离 h = O1M = O10M0
+  \def\angAON{42.6}                          % 实测：接触角 ∠xOO1（度）
+  \def\axL{4.49}                             % 实测：x 轴左端点 x
+  \def\axR{44.75}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.10}                             % 实测：y 轴下端点 y
+  \def\ayT{35.48}                            % 实测：y 轴上端箭头尖端 y
+  \def\oHorizLen{4.80}                       % 实测：过 O1 水平向右参考实线长度
+  \def\rtArc{1.75}                           % 实测：角 t 弧半径
+  \def\rAlpArc{2.10}                         % 实测：角 alpha 弧半径
+
+  % ---- 导出角度 ----
+  \pgfmathsetmacro{\tdeg}{(\R/\r)*\angAON}   % 公式：无滑动滚动角 t = (R/r)*angAON
+  \pgfmathsetmacro{\alp}{\angAON-180+\tdeg}  % 公式：向量 O1M 幅角 alpha = (r/R)t - 180 + t
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 实测：原点 O
+  \ZXpt{Xref}{({\Ox+10}, \Oy)}                                               % 公式：x 轴正向参考点
+  \ZXpt{N}{({\Ox+\R*cos(\angAON)}, {\Oy+\R*sin(\angAON)})}                  % 公式：切点 N
+  \ZXpt{O1}{({\Ox+(\R+\r)*cos(\angAON)}, {\Oy+(\R+\r)*sin(\angAON)})}        % 公式：当前动圆圆心 O1
+  \ZXpt{M}{({\Ox+(\R+\r)*cos(\angAON)+\h*cos(\alp)}, {\Oy+(\R+\r)*sin(\angAON)+\h*sin(\alp)})} % 公式：当前动点 M
+  \ZXpt{O1h}{({\Ox+(\R+\r)*cos(\angAON)+\oHorizLen}, {\Oy+(\R+\r)*sin(\angAON)})} % 实测：O1 水平向右参考线端点
+  \ZXpt{O1init}{({\Ox+\R+\r}, \Oy)}                                          % 公式：动圆初始圆心 (R+r, 0)
+  \ZXpt{Minit}{({\Ox+\R+\r-\h}, \Oy)}                                        % 公式：动点初始位置 (R+r-h, 0)
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                             % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                             % 实测：y 轴
+  % 2. 定圆 O（实线）、初始动圆（虚线）、当前动圆 O1（实线）
+  \draw[zx main] (O) circle (\R);                                            % 公式：定圆 O
+  \draw[zx dash] (O1init) circle (\r);                                       % 公式：初始动圆（虚线）
+  \draw[zx main] (O1) circle (\r);                                           % 公式：当前动圆 O1
+  % 3. 向量 OO1、O1M、OM、初始向量 O1init->Minit 及 O1 水平向右实线
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (O1);                          % 公式：向量 OO1（过切点 N）
+  \draw[zx main, ->, shorten >=0.48mm] (O1) -- (M);                          % 公式：向量 O1M
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (M);                           % 公式：向量 OM
+  \draw[zx main, ->, shorten >=0.48mm] (O1init) -- (Minit);                  % 公式：初始向量 O1M（沿 x 轴向左）
+  \draw[zx main] (O1) -- (O1h);                                              % 实测：O1 水平向右实线
+  % 4. 角弧 t（由 O1O 至 O1M，原图无箭头）与 角弧 alpha（由 O1h 顺时针至 O1M，带箭头）
+  \draw[zx thin]
+    ($(O1) + ({\angAON-180}:\rtArc)$) arc[start angle={\angAON-180}, end angle=\alp, radius=\rtArc]; % 实测：角 t 弧（原图无箭头）
+  \draw[zx thin, ->, >={Stealth[length=1.05mm, width=0.6mm]}]
+    ($(O1) + (0:\rAlpArc)$) arc[start angle=0, end angle=\alp, radius=\rAlpArc]; % 实测：角 alpha 弧
+
+  % ---- 关键点记号（5 个实心黑点：O, O1, M, O1init, Minit）----
+  \foreach \pt in {O, O1, M, O1init, Minit} {
+    \node[zx dot] at (\pt) {};                                               % 原图：5 个点皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (15.62, 33.82) {$y$};                                   % 实测：y 轴顶端左侧
+  \node[zx label] at (45.17, 13.00) {$x$};                                   % 实测：x 轴右端下方
+  \node[zx label] at (15.62, 12.53) {$O$};                                   % 实测：原点 O 左下方
+  \node[zx label] at (20.43, 20.04) {$R$};                                   % 实测：线段 ON 上方
+  \node[zx label] at (26.43, 24.54) {$r$};                                   % 实测：线段 NO1 左上方
+  \node[zx label] at (30.12, 28.07) {$O_1$};                                 % 实测：点 O1 上方
+  \node[zx label] at (29.31, 22.90) {$t$};                                   % 实测：角 t 弧下方
+  \node[zx label] at (32.52, 25.05) {$\alpha$};                              % 实测：O1 右水平参考线下方
+  \node[zx label] at (32.77, 23.08) {$M$};                                   % 实测：点 M 右上方
+\end{tikzpicture}

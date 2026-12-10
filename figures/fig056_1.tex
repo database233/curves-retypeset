@@ -1,0 +1,70 @@
+%% 图 56.1　《形形色色的曲线》　扫描 PDF p.106 ／ 原书第 98 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图56.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 37.4 × 33.4 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{5.05}                              % 实测：极点 A 横坐标
+  \def\Ay{4.80}                              % 实测：极点 A 纵坐标（原图极轴微倾 -0.8°<3°，按 0° 画）
+  \def\R{37.15}                              % 实测：线段 AB 长（由原图 A、B 中心实测反求）
+  \def\angB{42.35}                           % 实测：角 CAB 角度（度）
+  \def\axR{33.35}                            % 实测：极轴 AC 右端箭头尖端 x
+  \def\tickHalf{0.65}                        % 实测：等分双短线半长
+  \def\tickGap{0.35}                         % 实测：等分双短线中心距
+
+  % ---- 导出量（正文：阿基米德螺线 ρ = aθ 过点 B，a = R / θ_B）----
+  \pgfmathsetmacro{\radB}{\angB*pi/180}      % 公式：角 CAB 弧度
+  \pgfmathsetmacro{\a}{\R/\radB}             % 公式：螺线参数 a = R / θ_B（48.81 mm/rad）
+  \pgfmathsetmacro{\rOne}{\R/3}              % 公式：AN1 = AB/3
+  \pgfmathsetmacro{\rTwo}{2*\R/3}            % 公式：AN2 = 2AB/3
+  \pgfmathsetmacro{\angOne}{\angB/3}         % 公式：∠CAM1 = ∠CAB/3
+  \pgfmathsetmacro{\angTwo}{2*\angB/3}       % 公式：∠CAM2 = 2∠CAB/3
+
+  % ---- 关键点 ----
+  \ZXpt{A}{(\Ax, \Ay)}                       % 实测：极点 A
+  \ZXpt{C}{(\axR, \Ay)}                      % 实测：极轴 AC 右端
+  \ZXpt{B}{({\Ax+\R*cos(\angB)}, {\Ay+\R*sin(\angB)})}             % 公式：螺线与另一边交点 B
+  \ZXpt{N1}{({\Ax+\rOne*cos(\angB)}, {\Ay+\rOne*sin(\angB)})}      % 公式：AB 三等分点 N1
+  \ZXpt{N2}{({\Ax+\rTwo*cos(\angB)}, {\Ay+\rTwo*sin(\angB)})}      % 公式：AB 三等分点 N2
+  \ZXpt{M1}{({\Ax+\rOne*cos(\angOne)}, {\Ay+\rOne*sin(\angOne)})}  % 公式：弧 N1M1 与螺线交点 M1
+  \ZXpt{M2}{({\Ax+\rTwo*cos(\angTwo)}, {\Ay+\rTwo*sin(\angTwo)})}  % 公式：弧 N2M2 与螺线交点 M2
+
+  % ---- 线条 ----
+  % 1. 极轴 AC（右端单向箭头）与角的另一边 AB
+  \draw[zx main, ->] (A) -- (C);             % 实测：极轴 AC
+  \draw[zx main] (A) -- (B);                 % 实测：角的另一边 AB
+  % 2. AB 三等分双短线记号（分别位于三段中点附近）
+  \foreach \frac in {1/6, 3/6, 5/6} {
+    \coordinate (T) at ({\Ax+\frac*\R*cos(\angB)}, {\Ay+\frac*\R*sin(\angB)});
+    \draw[zx main] ($(T)+(\angB:{-\tickGap/2})+({\angB+90}:-\tickHalf)$)
+                -- ($(T)+(\angB:{-\tickGap/2})+({\angB+90}:\tickHalf)$); % 公式：三等分记号左线
+    \draw[zx main] ($(T)+(\angB:{\tickGap/2})+({\angB+90}:-\tickHalf)$)
+                -- ($(T)+(\angB:{\tickGap/2})+({\angB+90}:\tickHalf)$);  % 公式：三等分记号右线
+  }
+  % 3. 两条虚线辅助圆弧 N1M1、N2M2（以 A 为圆心）
+  \draw[zx dash] (N1) arc[start angle=\angB, end angle=\angOne, radius=\rOne]; % 公式：圆弧 N1M1
+  \draw[zx dash] (N2) arc[start angle=\angB, end angle=\angTwo, radius=\rTwo]; % 公式：圆弧 N2M2
+  % 4. 三等分射线 AM1、AM2
+  \draw[zx main] (A) -- (M1);                % 公式：线段 AM1
+  \draw[zx main] (A) -- (M2);                % 公式：线段 AM2
+  % 5. 阿基米德螺线 ρ = aθ（0 ≤ θ ≤ θ_B，粗实线）
+  \draw[zx thick, smooth, domain=0:\angB, samples=80, variable=\t]
+    plot ({\Ax + \a*(\t*pi/180)*cos(\t)},
+          {\Ay + \a*(\t*pi/180)*sin(\t)});   % 公式：阿基米德螺线 ρ = aθ
+
+  % ---- 关键点记号（原图仅 A、B、M1、M2 为实心黑点，N1、N2 无黑点）----
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (M1) {};                  % 原图：实心黑点 M1
+  \node[zx dot] at (M2) {};                  % 原图：实心黑点 M2
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (4.45, 2.65) {$A$};     % 实测：极点 A 左下方
+  \node[zx label] at (31.85, 2.05) {$C$};    % 实测：极轴右端下方
+  \node[zx label] at (34.05, 29.75) {$B$};   % 实测：点 B 右侧
+  \node[zx label] at (12.15, 14.90) {$N_1$}; % 实测：分点 N1 左上方
+  \node[zx label] at (21.25, 23.05) {$N_2$}; % 实测：分点 N2 左上方
+  \node[zx label] at (20.20, 6.25) {$M_1$};  % 实测：点 M1 右下方
+  \node[zx label] at (30.05, 15.10) {$M_2$}; % 实测：点 M2 右下方
+\end{tikzpicture}

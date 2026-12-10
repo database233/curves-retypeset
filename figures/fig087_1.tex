@@ -1,0 +1,51 @@
+%% 图 87.1　《形形色色的曲线》　扫描 PDF p.165 ／ 原书第 157 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图87.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 49.4 × 23.8 mm（无图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{23.884}                            % 拟合：fit --xy 给出对称中心 O 横坐标
+  \def\Oy{9.317}                             % 拟合：fit --xy 给出对称中心 O 纵坐标
+  \def\a{11.8308}                            % 拟合：fit --xy 给出焦半距 a（0° 拟合，残差中位 0.232 mm，最大 0.647 mm）
+  \def\tM{22.0}                              % 实测：动点 M 的参数角 t（度，sin(t)=tg(θ)，θ ≈ 20.5°）
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\sM}{sin(\tM)}            % 公式：sin(tM)
+  \pgfmathsetmacro{\cM}{cos(\tM)}            % 公式：cos(tM)
+  \pgfmathsetmacro{\denM}{1 + \sM*\sM}       % 公式：分母 1 + sin^2(tM)
+  \pgfmathsetmacro{\Mx}{\Ox + sqrt(2)*\a*\cM/\denM}       % 公式：M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + sqrt(2)*\a*\sM*\cM/\denM}   % 公式：M 纵坐标
+
+  % ---- 关键点（第 87 节第 2 段：F1=(-a,0), F=(a,0), O 为 F1F 中点, MF1*MF = a^2）----
+  \ZXpt{O}{(\Ox, \Oy)}                                    % 拟合：原点（F1F 中点）O
+  \ZXpt{F1}{({\Ox - \a}, \Oy)}                            % 公式：左焦点 F1(-a, 0)
+  \ZXpt{F}{({\Ox + \a}, \Oy)}                             % 公式：右焦点 F(a, 0)
+  \ZXpt{M}{(\Mx, \My)}                                    % 公式：双纽线上动点 M
+  \ZXpt{Rtip}{({\Ox + sqrt(2)*\a}, \Oy)}                  % 公式：双纽线右顶点 (sqrt(2)a, 0)
+
+  % ---- 坐标轴（2 个箭头：x 轴右端、y 轴上端）----
+  \draw[zx main, ->] (4.40, \Oy) -- (44.95, \Oy);         % 实测：x 轴起止端
+  \draw[zx main, ->] (\Ox, 1.00) -- (\Ox, 20.30);         % 实测：y 轴起止端
+
+  % ---- 焦半径线段 F_1M 与 FM（细实线）----
+  \draw[zx thin] (F1) -- (M) -- (F);                      % 公式：焦点连线 F1M、MF
+
+  % ---- 贝努利双纽线（粗实线，平滑有理参数方程整圈闭合）----
+  \draw[zx thick, domain=0:360, samples=240, variable=\t]
+    plot ({\Ox + sqrt(2)*\a*cos(\t)/(1 + sin(\t)*sin(\t))},
+          {\Oy + sqrt(2)*\a*sin(\t)*cos(\t)/(1 + sin(\t)*sin(\t))}) -- cycle; % 公式：双纽线
+
+  % ---- 关键点记号（F1、F、M 为实心黑点）----
+  \node[zx dot] at (F1) {};
+  \node[zx dot] at (F) {};
+  \node[zx dot] at (M) {};
+
+  % ---- 字母标注（位置照原图实测中心）----
+  \node[zx label] at (22.30, 19.00) {$y$};                % 实测
+  \node[zx label] at (22.70, 6.52) {$O$};                 % 实测（按 check 微调）
+  \node[zx label] at (12.20, 7.20) {$F_1$};               % 实测
+  \node[zx label] at (34.45, 7.20) {$F$};                 % 实测
+  \node[zx label] at (38.65, 16.65) {$M$};                % 实测
+  \node[zx label] at (43.30, 7.50) {$x$};                 % 实测
+\end{tikzpicture}

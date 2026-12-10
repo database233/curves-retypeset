@@ -5,183 +5,20 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{minipage}[b]{0.55\textwidth}
+  \begin{minipage}[b]{0.66\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.82, >=Stealth, line cap=round, line join=round]
-      % 桌面透视顶面与立体木纹前立边
-      \fill[black!2] (-2.55, 0.05) -- (-1.35, 1.32) -- (2.35, 0.78) -- (2.35, -0.22) -- cycle;
-      \shade[top color=black!12, bottom color=black!4]
-        (-2.55, 0.05) -- (2.35, -0.22) -- (2.35, -0.54) -- (-2.55, -0.27) -- cycle;
-      % 桌面轮廓线
-      \draw[thick] (-2.55, 0.05) -- (2.35, -0.22);
-      \draw[thick] (-2.55, 0.05) -- (-1.35, 1.32) -- (2.35, 0.78);
-      \draw[thick] (-2.55, 0.05) -- (-2.55, -0.27) -- (2.35, -0.54);
-      % 前立边木纹细线与竖向明暗排线
-      \draw[very thin, mutedgray!70] (-2.50, -0.06) .. controls (-1.10, -0.13) and (0.20, -0.22) .. (1.25, -0.27);
-      \draw[very thin, mutedgray!60] (-2.50, -0.17) .. controls (-0.95, -0.25) and (0.35, -0.32) .. (1.15, -0.37);
-      \foreach \x in {-2.42,-2.28,...,0.72} {
-        \pgfmathsetmacro{\ytop}{0.05 - (\x+2.55)*0.0551}
-        \pgfmathsetmacro{\ybot}{-0.27 - (\x+2.55)*0.0551}
-        \draw[very thin, mutedgray!65] (\x, \ytop) -- (\x, \ybot);
-      }
-      % 桌下暗影围板与立体方桌腿
-      \fill[black!18] (-2.25, -0.29) -- (0.75, -0.45) -- (0.75, -0.54) -- (-2.25, -0.38) -- cycle;
-      \draw[thin] (-2.25, -0.38) -- (0.75, -0.54);
-      \fill[black!8] (-1.62, -0.35) -- (-1.32, -0.37) -- (-1.32, -0.82) -- (-1.62, -0.82) -- cycle;
-      \fill[black!22] (-1.32, -0.37) -- (-1.12, -0.38) -- (-1.12, -0.78) -- (-1.32, -0.82) -- cycle;
-      \draw[thick] (-1.62, -0.35) -- (-1.62, -0.82);
-      \draw[thick] (-1.32, -0.37) -- (-1.32, -0.82);
-      \draw[thick] (-1.12, -0.38) -- (-1.12, -0.78);
-      \foreach \y in {-0.46,-0.56,-0.66,-0.74} {
-        \draw[very thin, mutedgray] (-1.30, \y) -- (-1.14, {\y+0.02});
-      }
-
-      % 纽扣位置与手指捏线点（沿桌前缘滑动）
-      \coordinate (Btn) at (-0.92, 0.56);
-      \coordinate (Pinch) at (0.86, -0.135);
-
-      % 纽扣经过的虚线水迹（末段严格与细线 Btn--Pinch 方向相切）
-      \draw[densely dashed, curveblue, thick]
-        (-1.42, 1.24) .. controls (-1.40, 0.94) and (-1.31, 0.712) .. (Btn);
-
-      % 立体四眼圆纽扣（投影、扣缘厚度、内凹环与四孔缝线）
-      \fill[black!18] ($(Btn)+(0.035,-0.032)$) ellipse (0.165 and 0.078);
-      \fill[black!15, draw=black, line width=0.65pt]
-        ($(Btn)+(-0.16,0)$) arc (180:360:0.16 and 0.076) -- ++(0,-0.034)
-        arc (360:180:0.16 and 0.076) -- cycle;
-      \shade[top color=white, bottom color=black!8] (Btn) ellipse (0.16 and 0.076);
-      \draw[thick] (Btn) ellipse (0.16 and 0.076);
-      \draw[thin, black!55] (Btn) ellipse (0.115 and 0.052);
-      \fill ($(Btn)+(-0.042, 0.018)$) circle (0.65pt);
-      \fill ($(Btn)+(0.042, 0.018)$) circle (0.65pt);
-      \fill ($(Btn)+(-0.042,-0.018)$) circle (0.65pt);
-      \fill ($(Btn)+(0.042,-0.018)$) circle (0.65pt);
-      \draw[thin] ($(Btn)+(-0.042,0.018)$) -- ($(Btn)+(0.042,-0.018)$);
-      \draw[thin] ($(Btn)+(-0.042,-0.018)$) -- ($(Btn)+(0.042,0.018)$);
-
-      % 拉直细线（自纽扣引向指尖捏合点）
-      \draw[line width=0.65pt] (Btn) -- (Pinch);
-
-      % 右手捏线（分层绘制：远侧食指 -> 弯曲中/无名/小指 -> 手背与腕部 -> 近侧拇指）
-      % 1) 食指（从手背上方弓起，指尖下压至 Pinch 上侧捏住细线）
-      \fill[white]
-        (1.66, 0.28) .. controls (1.36, 0.25) and (1.14, 0.14) .. (0.89, -0.05)
-        .. controls (0.83, -0.095) and (0.85, -0.145) .. (0.94, -0.135)
-        .. controls (1.08, -0.11) and (1.22, -0.02) .. (1.42, 0.04)
-        -- (1.68, 0.10) -- cycle;
-      \draw[thick]
-        (1.66, 0.28) .. controls (1.36, 0.25) and (1.14, 0.14) .. (0.89, -0.05)
-        .. controls (0.83, -0.095) and (0.85, -0.145) .. (0.94, -0.135)
-        .. controls (1.08, -0.11) and (1.22, -0.02) .. (1.40, 0.03);
-      % 食指关节折痕与指甲提示
-      \draw[very thin] (1.19, 0.14) .. controls (1.23, 0.10) and (1.24, 0.06) .. (1.21, 0.03);
-      \draw[very thin] (0.93, -0.055) .. controls (0.89, -0.075) and (0.90, -0.10) .. (0.95, -0.095);
-
-      % 2) 自然向掌心弯曲的中指、无名指与小指（逐指分层，呈现指节立体感）
-      % 小指（最下方）
-      \fill[white, draw=black, thick]
-        (1.38, -0.41) .. controls (1.40, -0.49) and (1.60, -0.51) .. (1.82, -0.44)
-        -- (1.92, -0.34) -- (1.42, -0.35) -- cycle;
-      % 无名指（中下）
-      \fill[white, draw=black, thick]
-        (1.18, -0.34) .. controls (1.17, -0.43) and (1.38, -0.46) .. (1.66, -0.39)
-        -- (1.78, -0.28) -- (1.26, -0.28) -- cycle;
-      % 中指（紧贴拇指下方）
-      \fill[white, draw=black, thick]
-        (1.02, -0.24) .. controls (0.98, -0.34) and (1.20, -0.39) .. (1.52, -0.33)
-        .. controls (1.64, -0.31) and (1.72, -0.26) .. (1.76, -0.22)
-        -- (1.48, -0.18) -- cycle;
-      % 三指指节细微阴影与折纹
-      \draw[very thin] (1.30, -0.33) .. controls (1.32, -0.29) .. (1.35, -0.26);
-      \draw[very thin] (1.46, -0.40) .. controls (1.48, -0.36) .. (1.51, -0.34);
-
-      % 3) 手背、大鱼际与手腕轮廓
-      \fill[white]
-        (2.45, 0.25) .. controls (2.15, 0.34) and (1.84, 0.33) .. (1.58, 0.26)
-        .. controls (1.44, 0.20) and (1.36, 0.08) .. (1.36, -0.02)
-        -- (1.45, -0.24)
-        .. controls (1.65, -0.38) and (1.96, -0.44) .. (2.45, -0.39) -- cycle;
-      \draw[thick]
-        (2.45, 0.25) .. controls (2.15, 0.34) and (1.84, 0.33) .. (1.58, 0.26);
-      \draw[thick]
-        (1.80, -0.44) .. controls (2.02, -0.44) and (2.22, -0.42) .. (2.45, -0.39);
-      % 虎口处弧线（自然分隔食指与拇指）
-      \draw[thin] (1.34, 0.02) .. controls (1.42, 0.01) and (1.50, -0.03) .. (1.54, -0.09);
-
-      % 4) 近侧拇指（自大鱼际伸出，指腹紧捏细线并与食指指尖相对）
-      \fill[white]
-        (1.66, -0.02) .. controls (1.42, 0.00) and (1.16, -0.04) .. (0.93, -0.115)
-        .. controls (0.84, -0.14) and (0.86, -0.22) .. (0.98, -0.235)
-        .. controls (1.20, -0.25) and (1.46, -0.23) .. (1.72, -0.24) -- cycle;
-      \draw[thick]
-        (1.66, -0.02) .. controls (1.42, 0.00) and (1.16, -0.04) .. (0.93, -0.115)
-        .. controls (0.84, -0.14) and (0.86, -0.22) .. (0.98, -0.235)
-        .. controls (1.20, -0.25) and (1.46, -0.23) .. (1.74, -0.24);
-      % 拇指指节纹、指甲与大鱼际掌纹
-      \draw[very thin] (1.26, -0.05) .. controls (1.28, -0.11) and (1.27, -0.17) .. (1.23, -0.22);
-      \draw[very thin] (0.95, -0.125) .. controls (0.91, -0.145) and (0.92, -0.175) .. (0.98, -0.175);
-      \draw[thin] (1.68, -0.02) .. controls (1.82, -0.08) and (1.88, -0.18) .. (1.82, -0.29);
-
-      % 从拇指与食指指尖之间自然垂落的一小截弯曲余线
-      \draw[line width=1.6pt, white]
-        (Pinch) .. controls (0.76, -0.25) and (0.83, -0.39) .. (0.71, -0.52);
-      \draw[line width=0.65pt]
-        (Pinch) .. controls (0.76, -0.25) and (0.83, -0.39) .. (0.71, -0.52);
-
-      % 袖口与腕部细线装饰
-      \draw[thick] (2.45, 0.29) -- (2.45, -0.43);
-      \foreach \y in {-0.34,-0.21,-0.08,0.05,0.18} {
-        \draw[thin] (2.45, \y) -- (2.59, \y);
-      }
-    \end{tikzpicture}
+    \input{figures/fig078_1.tex}
     \caption*{图\ 78.1}
   \end{minipage}
   \hfill
-  \begin{minipage}[b]{0.42\textwidth}
+  \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.82, >=Stealth, line cap=round, line join=round]
-      \def\a{1.55}
-      % 坐标轴
-      \draw[->] (-0.35, 0) -- (2.65, 0) node[below, font=\scriptsize] {$x$};
-      \draw[->] (0, -0.32) -- (0, 1.85) node[left, font=\scriptsize] {$y$};
-
-      % 曳物线右支 (alpha 从 90 deg 到 158 deg)
-      \draw[very thick, curveblue, domain=90:158, samples=120, variable=\t]
-        plot ({\a*ln(tan(\t/2)) + \a*cos(\t)}, {\a*sin(\t)});
-
-      % 选定切点 M (alpha = 138 deg)
-      \def\alp{138}
-      \pgfmathsetmacro{\xm}{\a*ln(tan(\alp/2)) + \a*cos(\alp)}
-      \pgfmathsetmacro{\ym}{\a*sin(\alp)}
-      \pgfmathsetmacro{\xt}{\xm - \ym/tan(\alp)}
-
-      \coordinate (O) at (0,0);
-      \coordinate (M) at (\xm, \ym);
-      \coordinate (N) at (\xm, 0);
-      \coordinate (T) at (\xt, 0);
-
-      % 垂线 MN 与切线 MT
-      \draw (M) -- (N);
-      \draw (M) -- (T);
-
-      % 标注角 alpha (钝角：从 x 轴正方向到 MT 方向)
-      \draw ($(\xt,0)+(0.26,0)$) arc (0:\alp:0.26);
-      \node[above right=-1pt, font=\scriptsize] at (\xt, 0.16) {$\alpha$};
-
-      % 长度与点标注
-      \node[below left=-1pt, font=\scriptsize] at (O) {$O$};
-      \node[left, font=\scriptsize] at (0, 0.52*\a) {$a$};
-      \fill (M) circle (1.3pt) node[above right=-1pt, font=\scriptsize] {$M(x,y)$};
-      \node[left, font=\scriptsize] at (\xm, 0.45*\ym) {$y$};
-      \node[above right=0.5pt, font=\scriptsize] at ($0.45*(M)+0.55*(T)$) {$a$};
-      \node[below, font=\scriptsize] at (N) {$N$};
-      \node[below, font=\scriptsize] at (T) {$T$};
-    \end{tikzpicture}
+    \input{figures/fig078_2.tex}
     \caption*{图\ 78.2}
   \end{minipage}
 \end{figure}
 
-为了推导曳物线的方程，我们设细线在手指与钮扣间的长度为 $a$，并且取手指沿着它滑动的那条桌边为 $x$ 轴，并假设开始滑动时，细线的位置与 $x$ 轴垂直。把细线的初始位置取成 $y$ 轴。因为钮扣是被细线拖着走的，所以在运动的任何瞬间，细线都与钮扣画出的曳物线相切。如图 78.2\footnote{重排校订：原书第 135 页此图图注误印作“图 73.2”，据节次与上下文订正为“图 78.2”。}，设 $M(x,y)$ 是曳物线上的任意点，$MN$ 是 $x$ 轴的垂线，$MT$ 是曳物线的切线，$MT$ 与 $x$ 轴正方向的夹角为 $\alpha$，则 $MT=a$，$\angle MTN=\pi-\alpha$，因而
+为了推导曳物线的方程，我们设细线在手指与钮扣间的长度为 $a$，并且取手指沿着它滑动的那条桌边为 $x$ 轴，并假设开始滑动时，细线的位置与 $x$ 轴垂直。把细线的初始位置取成 $y$ 轴。因为钮扣是被细线拖着走的，所以在运动的任何瞬间，细线都与钮扣画出的曳物线相切。如图 78.2，设 $M(x,y)$ 是曳物线上的任意点，$MN$ 是 $x$ 轴的垂线，$MT$ 是曳物线的切线，$MT$ 与 $x$ 轴正方向的夹角为 $\alpha$，则 $MT=a$，$\angle MTN=\pi-\alpha$，因而
 \[
   y = a\sin(\pi-\alpha) = a\sin\alpha.
 \]
@@ -215,39 +52,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{4pt}
   \centering
-  \begin{tikzpicture}[scale=0.80, >=Stealth, line cap=round, line join=round]
-    \def\a{1.25}
-    % 坐标轴
-    \draw[->] (-2.25, 0) -- (2.25, 0) node[below, font=\scriptsize] {$x$};
-    \draw[->] (0, -0.25) -- (0, 1.58) node[left, font=\scriptsize] {$y$};
-
-    % 曳物线左右两支
-    \draw[very thick, curveblue, domain=21:159, samples=160, variable=\t]
-      plot ({\a*ln(tan(\t/2)) + \a*cos(\t)}, {\a*sin(\t)});
-
-    % 左支上的点 M (alpha = 28 deg)
-    \def\alp{28}
-    \pgfmathsetmacro{\xm}{\a*ln(tan(\alp/2)) + \a*cos(\alp)}
-    \pgfmathsetmacro{\ym}{\a*sin(\alp)}
-    \pgfmathsetmacro{\xt}{\xm - \ym/tan(\alp)}
-
-    \coordinate (M) at (\xm, \ym);
-    \coordinate (N) at (\xm, 0);
-    \coordinate (T) at (\xt, 0);
-
-    \draw (M) -- (N);
-    \draw (M) -- (T);
-
-    \draw ($(\xt,0)+(0.34,0)$) arc (0:\alp:0.34);
-    \node[font=\scriptsize] at (\xt+0.48, 0.12) {$\alpha$};
-
-    \node[below left=-1pt, font=\scriptsize] at (0,0) {$O$};
-    \fill (M) circle (1.2pt) node[above left=0.5pt, font=\scriptsize] {$M$};
-    \node[right=0.5pt, font=\scriptsize] at (\xm, 0.45*\ym) {$y$};
-    \node[above left=0pt, font=\scriptsize] at ($0.52*(M)+0.48*(T)$) {$a$};
-    \node[below, font=\scriptsize] at (N) {$N$};
-    \node[below, font=\scriptsize] at (T) {$T$};
-  \end{tikzpicture}
+  \input{figures/fig078_3.tex}
   \captionof*{figure}{图\ 78.3}
 \end{minipage}
 

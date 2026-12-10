@@ -1,0 +1,38 @@
+%% 图 34.3　《形形色色的曲线》　扫描 PDF p.62 ／ 原书第 54 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图34.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 27.8 × 29.5 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{13.71}                             % 拟合：定圆圆心 O 横坐标（fit 原点 13.709）
+  \def\Oy{14.21}                             % 拟合：定圆圆心 O 纵坐标（fit 原点 14.207）
+  \def\R{8.61}                               % 拟合：定圆半径 R（fit R=8.613）
+  \def\phi{19.00}                            % 实测：滚圆圆心当前接触极角（度），沿半径 O1M 命中原图线段 100%
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\r}{0.25*\R}              % 公式：滚圆半径 r = mR = 0.25R（正文 m = 1/4，h = r）
+  \pgfmathsetmacro{\h}{\r}                   % 公式：普通外摆线动点在滚圆周上，h = r = 0.25R
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 拟合：定圆圆心 O
+  \ZXpt{N}{({\Ox+\R*cos(\phi)}, {\Oy+\R*sin(\phi)})}                         % 公式：定圆与滚圆切点 N
+  \ZXpt{O1}{({\Ox+(\R+\r)*cos(\phi)}, {\Oy+(\R+\r)*sin(\phi)})}              % 公式：当前滚圆圆心 O1
+  \ZXpt{M}{({\Ox+(\R+\r)*cos(\phi)-\h*cos(5*\phi)}, {\Oy+(\R+\r)*sin(\phi)-\h*sin(5*\phi)})} % 公式：当前滚圆周上动点 M
+
+  % ---- 线条 ----
+  % 1. 定圆（中线）
+  \draw[zx main] (O) circle (\R);                                            % 公式：定圆，半径 R
+  % 2. m = 1/4 四尖点外摆线（粗线；在尖点 0°, 90°, 180°, 270° 处分段保持尖锐）
+  \draw[zx thick]
+    plot[domain=0:90,    samples=73, smooth] ({\Ox+(\R+\r)*cos(\x)-\h*cos(5*\x)}, {\Oy+(\R+\r)*sin(\x)-\h*sin(5*\x)}) --
+    plot[domain=90:180,  samples=73, smooth] ({\Ox+(\R+\r)*cos(\x)-\h*cos(5*\x)}, {\Oy+(\R+\r)*sin(\x)-\h*sin(5*\x)}) --
+    plot[domain=180:270, samples=73, smooth] ({\Ox+(\R+\r)*cos(\x)-\h*cos(5*\x)}, {\Oy+(\R+\r)*sin(\x)-\h*sin(5*\x)}) --
+    plot[domain=270:360, samples=73, smooth] ({\Ox+(\R+\r)*cos(\x)-\h*cos(5*\x)}, {\Oy+(\R+\r)*sin(\x)-\h*sin(5*\x)}); % 公式：4 瓣外摆线
+  % 3. 当前滚圆与半径线段 O1M（中线）
+  \draw[zx main] (O1) circle (\r);                                           % 公式：滚圆，半径 r = 0.25R
+  \draw[zx main] (O1) -- (M);                                                % 公式：滚圆半径线段 O1M
+
+  % ---- 点记号（滚圆圆心空心小圆）----
+  \node[zx odot, minimum size=0.65mm] at (O1) {};                             % 实测：滚圆圆心为空心小圆（约 0.65 mm）
+\end{tikzpicture}

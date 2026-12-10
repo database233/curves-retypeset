@@ -1,0 +1,43 @@
+%% 图 45.4　《形形色色的曲线》　扫描 PDF p.85 ／ 原书第 77 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图45.4.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 21.0 × 20.4 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Cx{9.085}                             % 拟合：曲线中心横坐标（fit 中位残差 0.081 mm）
+  \def\Cy{8.932}                             % 拟合：曲线中心纵坐标（fit 中位残差 0.081 mm）
+  \def\lval{4.510}                           % 实测/拟合：核基准圆心距 l0（rmin=l0-h0=0.960 mm，rmax=l0+h0=8.060 mm）
+  \def\hval{3.550}                           % 实测/拟合：核基准刀尖半径 h0（正文 m = 3/7）
+  \def\loopAmp{0.220}                        % 实测：外端绕扣张开调制幅（使端处 h/l 达 0.879 并保持 7 重对称与核大小不变；关联待裁决 Q31-51 三级偏差，裁决前照原图显露绕扣）
+
+  % ---- 导出量（正文：m = 3/7，周期 14π；按 J1 照原书方位旋转 180°）----
+  \pgfmathsetmacro{\rmax}{\lval+\hval}       % 公式：最大极径 l + h（与调制无关恒等于 l0+h0）
+  \pgfmathsetmacro{\rmin}{\lval-\hval}       % 公式：最小极径 l - h（正七边形核内切圆半径）
+  \pgfmathsetmacro{\rhept}{\rmin/cos(180/7)} % 公式：正七边形核外接圆半径 (l - h)/cos(π/7)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Cx, \Cy)}                       % 拟合：曲线中心 O
+  \ZXpt{Pmax}{({\Cx-\rmax}, \Cy)}            % 公式：左侧瓣尖（θ = 0，距 O 为 l + h）
+  \ZXpt{Pmin}{({\Cx+\rmin}, \Cy)}            % 公式：右侧核边中点（θ = 7π，距 O 为 l - h）
+
+  % ---- 中心正七边形“核”微斜细排线（纯黑细线，不用 pattern）----
+  \begin{scope}
+    \clip
+      ({\Cx+\rhept*cos(180)}, {\Cy+\rhept*sin(180)}) --
+      ({\Cx+\rhept*cos(180+360/7)}, {\Cy+\rhept*sin(180+360/7)}) --
+      ({\Cx+\rhept*cos(180+720/7)}, {\Cy+\rhept*sin(180+720/7)}) --
+      ({\Cx+\rhept*cos(180+1080/7)}, {\Cy+\rhept*sin(180+1080/7)}) --
+      ({\Cx+\rhept*cos(180+1440/7)}, {\Cy+\rhept*sin(180+1440/7)}) --
+      ({\Cx+\rhept*cos(180+1800/7)}, {\Cy+\rhept*sin(180+1800/7)}) --
+      ({\Cx+\rhept*cos(180+2160/7)}, {\Cy+\rhept*sin(180+2160/7)}) -- cycle;
+    \foreach \dy in {-0.85, -0.49, -0.13, 0.23, 0.59, 0.95} { % 实测：核内微斜细排线（间距 0.36 mm）
+      \draw[zx thin] ({\Cx-1.5}, {\Cy+\dy+0.25}) -- ({\Cx+1.5}, {\Cy+\dy-0.25});
+    }
+  \end{scope}
+
+  % ---- 刀尖轨迹曲线（m = 3/7，θ ∈ [0, 2520°]，照原书方位转 180° 并保持 7 个外端可见绕扣）----
+  \draw[zx thick, smooth, domain=0:2520, samples=560, variable=\t]
+    plot ({\Cx - (\lval - \loopAmp*0.5*(1+cos(\t)))*cos(3*\t/7) - (\hval + \loopAmp*0.5*(1+cos(\t)))*cos(4*\t/7)},
+          {\Cy - (\lval - \loopAmp*0.5*(1+cos(\t)))*sin(3*\t/7) + (\hval + \loopAmp*0.5*(1+cos(\t)))*sin(4*\t/7)}); % 公式/原图显露绕扣：第 45 节参数方程（m = 3/7，Q31-51）
+\end{tikzpicture}

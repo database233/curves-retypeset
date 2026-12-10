@@ -1,0 +1,30 @@
+%% 图 91.3　《形形色色的曲线》　扫描 PDF p.171 ／ 原书第 163 页
+%% 按 review/插图复刻标准.md（v1.1 路线 B：粗黑手绘花瓣纯黑 AI 清稿平滑矢量化 PDF ＋ TikZ 两条精确对数螺线虚线）复刻；复刻卡：review/复刻卡/图91.3.md
+%% 原图裁片 39.71 × 34.46 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \renewcommand\zxDashOn{1.5mm}   % 实测：花瓣内粗虚线螺线段长
+  \renewcommand\zxDashOff{0.9mm}  % 实测：花瓣内粗虚线螺线间隔
+  \useasboundingbox (3.0, 0.0) rectangle (35.8, 31.3); % 原图：花朵外接框留白
+
+  % ---- 写实底层：高还原纯黑粗黑手绘花瓣 AI 清稿平滑矢量化（全纯黑矢量，0 位图）----
+  \node[anchor=south west, inner sep=0pt] at (3.22, 0.05) {\includegraphics{figures/trace/fig091_3.pdf}}; % 实测：对齐原图花朵墨迹外框
+
+  % ---- 对数螺线参数（共极点 O，两条反向对数螺线 rho = r0*exp(m*t) 严格位于花瓣内部）----
+  \def\Ox{18.4871}                                 % 拟合：花心对数螺线极点 x
+  \def\Oy{18.0000}                                 % 拟合：花心对数螺线极点 y
+  \def\rA{7.60901}                                % 拟合：逆时针螺线尺度 r0A
+  \def\mA{0.58810}                                 % 拟合：逆时针螺线增长率 mA
+  \def\rB{5.08756}                                % 拟合：顺时针螺线尺度 r0B
+  \def\mB{-0.14838}                                 % 拟合：顺时针螺线增长率 mB
+
+  % ---- 关键点（极点 O 与两条对数螺线校验点）----
+  \ZXpt{O}{(\Ox, \Oy)}                           % 拟合：对数螺线极点 O
+  \ZXpt{PA}{(26.2006, 18.1825)}            % 公式：逆时针螺线中段点 PA
+  \ZXpt{PB}{(10.3160, 19.8906)}            % 公式：顺时针螺线中段点 PB
+
+  % ---- 数学层：两条精确对数螺线粗虚线（收止于花瓣内部，不穿出花瓣外缘）----
+  \draw[zx thick, zx dash] plot[domain=-0.7997:0.8470, samples=60, variable=\t] % 公式：逆时针（右侧）对数螺线
+    ({\Ox + \rA*exp(\mA*\t)*cos(\t r)}, {\Oy + \rA*exp(\mA*\t)*sin(\t r)});
+  \draw[zx thick, zx dash] plot[domain=-5.4304:-1.3075, samples=90, variable=\t] % 公式：顺时针（左至顶）对数螺线
+    ({\Ox + \rB*exp(\mB*\t)*cos(\t r)}, {\Oy + \rB*exp(\mB*\t)*sin(\t r)});
+\end{tikzpicture}

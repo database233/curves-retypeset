@@ -1,0 +1,62 @@
+%% 图 62.1　《形形色色的曲线》　扫描 PDF p.118 ／ 原书第 110 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图62.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 34.4 × 50.2 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{5.05}                              % 实测：原点 O 横坐标
+  \def\Oy{4.55}                              % 实测：原点 O 纵坐标
+  \def\u{18.55}                              % 实测：单位长 OA = 1 对应毫米数（原图 OA=18.60、半圆半径=9.25）
+
+  % ---- 导出量（正文：OA=1，OC=2，M = AC ∩ 蔓叶线 y^2=x^3/(1-x)，D = OM ∩ (x=1)，AD=2^(1/3)）----
+  \pgfmathsetmacro{\cbrtTwo}{pow(2,1/3)}     % 公式：2^(1/3) ≈ 1.259921
+  \pgfmathsetmacro{\Ax}{\Ox+\u}              % 公式：A 横坐标（OA = u）
+  \pgfmathsetmacro{\Cy}{\Oy+2*\u}            % 公式：C 纵坐标（OC = 2u）
+  \pgfmathsetmacro{\Mx}{\Ox+\u*2/(2+\cbrtTwo)}            % 公式：M 横坐标 x = 2/(2+2^(1/3))
+  \pgfmathsetmacro{\My}{\Oy+\u*2*\cbrtTwo/(2+\cbrtTwo)}   % 公式：M 纵坐标 y = 2^(4/3)/(2+2^(1/3))
+  \pgfmathsetmacro{\Dy}{\Oy+\u*\cbrtTwo}     % 公式：D 纵坐标（AD = 2^(1/3) u）
+  \pgfmathsetmacro{\R}{\u/2}                 % 公式：辅助半圆半径 R = OA/2
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：点 A(1, 0)
+  \ZXpt{C}{(\Ox, \Cy)}                       % 公式：点 C(0, 2)
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：AC 与蔓叶线交点 M
+  \ZXpt{N}{(\Mx, \Oy)}                       % 公式：M 向 OA 所作垂线垂足 N
+  \ZXpt{D}{(\Ax, \Dy)}                       % 公式：OM 延长线与过 A 垂线交点 D
+
+  % ---- 线条 ----
+  % 1. 坐标轴 Ox、Oy（自 O 起，各一箭头）
+  \draw[zx main, ->] (O) -- (29.80, \Oy);    % 实测：x 轴正半轴
+  \draw[zx main, ->] (O) -- (\Ox, 46.80);    % 实测：y 轴正半轴
+  % 2. 辅助半圆（以 OA 为直径，实线）
+  \draw[zx main] (A) arc[start angle=0, end angle=180, radius=\R]; % 公式：以 OA 为直径的上半圆
+  % 3. 蔓叶线上支 y^2 = x^3/(1-x)（参数 t = y/x：x = u t^2/(1+t^2), y = u t^3/(1+t^2)，粗实线）
+  \draw[zx thick, smooth, domain=0:1.64, samples=100, variable=\t]
+    plot ({\Ox + \u*\t*\t/(1+\t*\t)},
+          {\Oy + \u*\t*\t*\t/(1+\t*\t)});   % 公式：蔓叶线上支（上端延过 M 实测至 t=1.64）
+  % 4. 线段 AC、OD、AD（实线）与垂线 MN（虚线）
+  \draw[zx main] (A) -- (C);                 % 公式：线段 AC
+  \draw[zx main] (O) -- (D);                 % 公式：线段 OD（过 M）
+  \draw[zx main] (A) -- (D);                 % 公式：垂线段 AD
+  \draw[zx dash] (M) -- (N);                 % 公式：垂线 MN
+
+  % ---- 关键点记号（原图仅 O、A、M 为实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (3.40, 45.20) {$y$};    % 实测：y 轴标
+  \node[zx label] at (3.30, 40.30) {$C$};    % 实测：点 C 标
+  \node[zx label] at (3.85, 21.55) {$2$};    % 实测：OC 长 2 标
+  \node[zx label] at (4.00, 2.55) {$O$};     % 实测：原点 O 标
+  \node[zx label] at (14.65, 2.70) {$1$};    % 实测：OA 长 1 标
+  \node[zx label] at (17.80, 6.20) {$N$};    % 实测：垂足 N 标
+  \node[zx label] at (23.60, 2.20) {$A$};    % 实测：点 A 标
+  \node[zx label] at (28.25, 2.85) {$x$};    % 实测：x 轴标
+  \node[zx label] at (13.65, 19.00) {$M$};   % 实测：交点 M 标
+  \node[zx label] at (23.65, 30.70) {$D$};   % 实测：点 D 标
+  \node[zx label] at (25.30, 16.50) {$\sqrt[3]{2}$}; % 实测：AD 长 2^(1/3) 标
+\end{tikzpicture}

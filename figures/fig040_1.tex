@@ -1,0 +1,46 @@
+%% 图 40.1　《形形色色的曲线》　扫描 PDF p.76 ／ 原书第 68 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图40.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 39.6 × 30.7 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{4.40}                              % 拟合：极点 O 横坐标（全局几何拟合，中位残差 0.00 mm）
+  \def\Oy{4.00}                              % 拟合：极点 O 纵坐标（极轴 OX 实测与拟合）
+  \def\R{24.50}                              % 拟合：定长 R = ON = NA = NM（最大残差 0.169 mm）
+  \def\th{19.25}                             % 拟合：极角 θ = ∠XOM（度）
+  \def\axR{35.22}                            % 实测：极轴 OX 右端箭头尖端 x
+  \def\rThArc{6.65}                          % 实测：角 θ 弧半径
+
+  % ---- 导出圆弧起止角（以 N 为圆心、R 为半径的圆弧 OAM）----
+  \pgfmathsetmacro{\angO}{-90-\th}           % 公式：NO 相对 N 的方位角 = -(90+θ)
+  \pgfmathsetmacro{\angM}{-90+3*\th}         % 公式：NM 相对 N 的方位角 = -90+3θ（∠ANM = 2θ）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 拟合：定点（极点）O
+  \ZXpt{A}{({\Ox+2*\R*sin(\th)}, \Oy)}                                       % 公式：点 A（OA = AM = 2R sin θ）
+  \ZXpt{N}{({\Ox+\R*sin(\th)}, {\Oy+\R*cos(\th)})}                           % 公式：圆心 N（ON = NA = NM = R）
+  \ZXpt{M}{({\Ox+2*\R*sin(2*\th)*cos(\th)}, {\Oy+2*\R*sin(2*\th)*sin(\th)})} % 公式：动点 M（ρ = 2R sin 2θ）
+  \ZXpt{D}{({\Ox+\R*sin(2*\th)*cos(\th)}, {\Oy+\R*sin(2*\th)*sin(\th)})}     % 公式：OM 与 NA 交点 D（OM 中点，ND ⊥ OM）
+
+  % ---- 线条 ----
+  % 1. 极轴 OX（带右箭头）
+  \draw[zx main, ->] (O) -- (\axR, \Oy);                                     % 实测：极轴 OX
+  % 2. 四边形 OAMN 边与对角线 NA, OM（全实线，无点记号）
+  \draw[zx main] (O) -- (N) -- (M) -- (A);                                   % 公式：边 ON, NM, MA
+  \draw[zx main] (N) -- (A);                                                 % 公式：对角线 NA
+  \draw[zx main] (O) -- (M);                                                 % 公式：对角线 OM
+  % 3. 以 N 为圆心、R 为半径过 O, A, M 的辅助虚线圆弧
+  \draw[zx main, zx dash] ($(N) + (\angO:\R)$) arc[start angle=\angO, end angle=\angM, radius=\R]; % 公式：圆弧 OAM
+  % 4. 角弧 θ（无箭头）
+  \draw[zx thin] ($(O) + (0:\rThArc)$) arc[start angle=0, end angle=\th, radius=\rThArc]; % 实测：角 θ 弧
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (12.60, 29.00) {$N$};                                   % 实测：顶点 N 上方
+  \node[zx label] at (20.20, 11.20) {$D$};                                   % 实测：交点 D 右上方
+  \node[zx label] at (34.50, 14.00) {$M$};                                   % 实测：顶点 M 右侧
+  \node[zx label] at (4.10, 2.20) {$O$};                                     % 实测：极点 O 下方
+  \node[zx label] at (12.30, 5.20) {$\theta$};                               % 实测：角 θ 弧右侧
+  \node[zx label] at (21.40, 2.30) {$A$};                                    % 实测：点 A 下方
+  \node[zx label] at (34.10, 2.10) {$X$};                                    % 实测：极轴右端下方
+\end{tikzpicture}

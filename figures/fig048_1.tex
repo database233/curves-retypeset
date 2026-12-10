@@ -1,0 +1,83 @@
+%% 图 48.1　《形形色色的曲线》　扫描 PDF p.90 ／ 原书第 82 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图48.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 42.8 × 38.7 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{10.05}                             % 实测：坐标原点（基圆圆心）O 横坐标
+  \def\Oy{14.15}                             % 实测：坐标原点（基圆圆心）O 纵坐标
+  \def\a{15.25}                              % 实测：基圆半径 a（四分之一圆弧实测）
+  \def\phideg{62.50}                         % 实测：参数角 φ = ∠AOB（度，由原图 B 与 C 综合反求）
+  \def\phiMax{74.0}                          % 实测：圆的渐伸线绘制终角（度）
+  \def\axL{4.55}                             % 实测：x 轴左端点 x
+  \def\axR{40.40}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{9.35}                             % 实测：y 轴下端点 y
+  \def\ayT{35.15}                            % 实测：y 轴上端箭头尖端 y
+  \def\extBot{5.60}                          % 实测：切线向下超过垂足 C 的延伸长
+  \def\extTop{6.50}                          % 实测：切线向上超过切点 P 的延伸长
+  \def\rSq{1.05}                             % 实测：C 处直角记号边长
+  \def\rPhi{2.15}                            % 实测：O 处角 φ 弧半径
+  \def\rAlpha{1.65}                          % 实测：切线与 x 轴交点处角 α 弧半径
+
+  % ---- 导出量（正文：PB ⊥ OB，PB = aφ，PT ∥ OB，OC ⊥ PT，OC = aφ）----
+  \pgfmathsetmacro{\phirad}{\phideg*pi/180}  % 公式：参数角 φ（弧度）
+  \pgfmathsetmacro{\Bx}{\Ox+\a*cos(\phideg)} % 公式：基圆切点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy+\a*sin(\phideg)} % 公式：基圆切点 B 纵坐标
+  \pgfmathsetmacro{\Px}{\Ox+\a*(cos(\phideg)+\phirad*sin(\phideg))} % 公式：渐伸线动点 P 横坐标
+  \pgfmathsetmacro{\Py}{\Oy+\a*(sin(\phideg)-\phirad*cos(\phideg))} % 公式：渐伸线动点 P 纵坐标
+  \pgfmathsetmacro{\Cx}{\Ox+\a*\phirad*sin(\phideg)}  % 公式：垂足 C 横坐标（OC 方向 φ-90°，长 aφ）
+  \pgfmathsetmacro{\Cy}{\Oy-\a*\phirad*cos(\phideg)}  % 公式：垂足 C 纵坐标
+  \pgfmathsetmacro{\Qx}{\Ox+\a*\phirad/sin(\phideg)}  % 公式：切线 PT 与 x 轴交点 Q 横坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{({\Ox+\a}, \Oy)}                  % 公式：渐伸线起点 A(a, 0)
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：基圆对应切点 B
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：渐伸线动点 P
+  \ZXpt{C}{(\Cx, \Cy)}                       % 公式：O 向切线 PT 所作垂线的垂足 C
+  \ZXpt{Q}{(\Qx, \Oy)}                       % 公式：切线 PT 与 x 轴交点 Q
+  \ZXpt{T}{({\Px+\extTop*cos(\phideg)}, {\Py+\extTop*sin(\phideg)})} % 实测：切线上端 T 端点
+  \ZXpt{Cext}{({\Cx-\extBot*cos(\phideg)}, {\Cy-\extBot*sin(\phideg)})} % 实测：切线下端延长端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy); % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT); % 实测：y 轴
+  % 2. 第一象限四分之一基圆弧与圆的渐伸线
+  \draw[zx main] (A) arc[start angle=0, end angle=90, radius=\a]; % 公式：第一象限四分之一基圆弧
+  \draw[zx thick, smooth, domain=0:\phiMax, samples=80, variable=\t]
+    plot ({\Ox + \a*(cos(\t) + (\t*pi/180)*sin(\t))},
+          {\Oy + \a*(sin(\t) - (\t*pi/180)*cos(\t))}); % 公式：圆的渐伸线参数方程
+  % 3. 半径 OB、法线（基圆切线）BP、垂线 OC、渐伸线切线 Cext--T
+  \draw[zx main] (O) -- (B);                 % 公式：基圆半径 OB
+  \draw[zx main] (B) -- (P);                 % 公式：法线 BP
+  \draw[zx main] (O) -- (C);                 % 公式：垂线 OC
+  \draw[zx main] (Cext) -- (T);              % 公式：渐伸线切线 PT（含延长段）
+  % 4. C 处直角记号（OC ⊥ CT）
+  \draw[zx thin]
+    ($(C)+(\phideg:\rSq)$) --
+    ($(C)+(\phideg:\rSq)+({\phideg+90}:\rSq)$) --
+    ($(C)+({\phideg+90}:\rSq)$);             % 公式：C 处直角记号
+  % 5. 角弧 φ（在 O 处，无箭头）与角弧 α（在 Q 处，无箭头）
+  \draw[zx thin] ($(O)+(0:\rPhi)$) arc[start angle=0, end angle=\phideg, radius=\rPhi]; % 实测：角 φ 弧
+  \draw[zx thin] ($(Q)+(0:\rAlpha)$) arc[start angle=0, end angle=\phideg, radius=\rAlpha]; % 实测：角 α 弧
+
+  % ---- 关键点记号（仅 O、P 为实心黑点；原图 A、B、C 无点）----
+  \foreach \pt in {O, P} {
+    \node[zx dot] at (\pt) {};               % 原图：O、P 为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (8.65, 34.00) {$y$};    % 实测：y 轴上端左侧
+  \node[zx label] at (38.80, 12.60) {$x$};   % 实测：x 轴右端下方
+  \node[zx label] at (8.40, 12.60) {$O$};    % 实测：原点 O 左下方
+  \node[zx label] at (24.80, 12.40) {$A$};   % 实测：点 A 下方
+  \node[zx label] at (17.75, 29.50) {$B$};   % 实测：点 B 上方
+  \node[zx label] at (13.00, 22.40) {$a$};   % 实测：半径 OB 左侧
+  \node[zx label] at (13.20, 15.65) {$\varphi$}; % 实测：角 φ 弧右侧
+  \node[zx label] at (33.65, 18.60) {$P$};   % 实测：点 P 右下方
+  \node[zx label] at (36.60, 25.80) {$T$};   % 实测：切线上端右侧
+  \node[zx label] at (32.10, 15.40) {$\alpha$}; % 实测：角 α 弧右侧
+  \node[zx label] at (26.55, 5.05) {$C$};    % 实测：垂足 C 右下方
+\end{tikzpicture}

@@ -29,39 +29,21 @@
 因而在驻点两边 $y'$ 的符号相同，驻点不是极值点。这时的三次抛物线如图 83.2 所示（图中坐标轴已经过平移）。整个曲线既没有山谷，也没有山峰，只有驻点处的切线成水平方向，可以在那里立足稍留，其余各处都是单调的斜坡。
 
 \begin{center}
-  \begin{minipage}[b]{0.31\textwidth}
+  \begin{minipage}[b]{0.35\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.68, >=Stealth, line cap=round, line join=round]
-      \draw[->] (-1.65, 0) -- (1.65, 0) node[below, font=\footnotesize] {$x$};
-      \draw[->] (0, -1.85) -- (0, 1.95) node[left, font=\footnotesize] {$y$};
-      \node[below left, font=\footnotesize] at (0, 0) {$O$};
-      \draw[very thick, curveblue, domain=-1.35:1.35, samples=60]
-        plot (\x, {1.25 * \x * \x * \x - 1.5 * \x});
-    \end{tikzpicture}
+    \input{figures/fig083_1.tex}
     \captionof*{figure}{图\ 83.1}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.31\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.68, >=Stealth, line cap=round, line join=round]
-      \draw[->] (-1.45, 0) -- (1.45, 0) node[below, font=\footnotesize] {$x$};
-      \draw[->] (0, -1.85) -- (0, 1.95) node[left, font=\footnotesize] {$y$};
-      \node[below left, font=\footnotesize] at (0, 0) {$O$};
-      \draw[very thick, curveblue, domain=-1.18:1.22, samples=60]
-        plot (\x, {1.05 * \x * \x * \x});
-    \end{tikzpicture}
+    \input{figures/fig083_2.tex}
     \captionof*{figure}{图\ 83.2}
   \end{minipage}
   \hfill
-  \begin{minipage}[b]{0.31\textwidth}
+  \begin{minipage}[b]{0.27\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.68, >=Stealth, line cap=round, line join=round]
-      \draw[->] (-1.45, 0) -- (1.45, 0) node[below, font=\footnotesize] {$x$};
-      \draw[->] (0, -1.85) -- (0, 1.95) node[left, font=\footnotesize] {$y$};
-      \node[below left, font=\footnotesize] at (0, 0) {$O$};
-      \draw[very thick, curveblue, domain=-1.15:1.05, samples=60]
-        plot (\x, {0.85 * \x * \x * \x + 0.85 * \x + 0.18});
-    \end{tikzpicture}
+    \input{figures/fig083_3.tex}
     \captionof*{figure}{图\ 83.3}
   \end{minipage}
 \end{center}

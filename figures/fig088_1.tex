@@ -1,0 +1,72 @@
+%% 图 88.1　《形形色色的曲线》　扫描 PDF p.167 ／ 原书第 159 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图88.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 41.3 × 32.0 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{9.05}                              % 实测：原点 O（y 轴）横坐标
+  \def\Oy{5.00}                              % 实测：原点 O（x 轴）纵坐标
+  \def\rFoot{14.85}                          % 实测：曲线 C 在 x 轴端点到 O 的距离
+  \def\rA{15.85}                             % 实测：极半径 OA
+  \def\thDeg{40.85}                          % 实测：射线 OB 倾角 θ（度）
+  \def\kScale{1.47}                          % 实测：位似比 k = OB/OA = OPC1/OPC
+  % 曲线 C 相对原点 O 的控制点（由 orig_grid.png 实测 C 的弯度与底端/顶端切向）
+  \def\cOneDx{10.50}                         % 实测：C 第一控制点相对 O 的 dx
+  \def\cOneDy{2.20}                          % 实测：C 第一控制点相对 O 的 dy
+  \def\cTwoDx{10.20}                         % 实测：C 第二控制点相对 O 的 dx
+  \def\cTwoDy{6.80}                          % 实测：C 第二控制点相对 O 的 dy
+
+  % ---- 导出量（第 88 节：C_1 由 C 关于位似中心 O 按位似比 k 变换得到）----
+  \pgfmathsetmacro{\Ax}{\Ox + \rA*cos(\thDeg)}                % 公式：点 A 横坐标
+  \pgfmathsetmacro{\Ay}{\Oy + \rA*sin(\thDeg)}                % 公式：点 A 纵坐标
+  \pgfmathsetmacro{\Bx}{\Ox + \kScale*\rA*cos(\thDeg)}        % 公式：点 B 横坐标（OB = k·OA）
+  \pgfmathsetmacro{\By}{\Oy + \kScale*\rA*sin(\thDeg)}        % 公式：点 B 纵坐标
+  \pgfmathsetmacro{\PCx}{\Ox + \rFoot}                        % 公式：曲线 C 在 x 轴端点
+  \pgfmathsetmacro{\PCox}{\Ox + \kScale*\rFoot}               % 公式：曲线 C_1 在 x 轴端点（k 倍位似）
+  \pgfmathsetmacro{\Conx}{\Ox + \cOneDx}                      % 公式：C 第一控制点 x
+  \pgfmathsetmacro{\Cony}{\Oy + \cOneDy}                      % 公式：C 第一控制点 y
+  \pgfmathsetmacro{\Ctwx}{\Ox + \cTwoDx}                      % 公式：C 第二控制点 x
+  \pgfmathsetmacro{\Ctwy}{\Oy + \cTwoDy}                      % 公式：C 第二控制点 y
+  \pgfmathsetmacro{\CoOnx}{\Ox + \kScale*\cOneDx}             % 公式：C_1 第一控制点 x（k 倍位似）
+  \pgfmathsetmacro{\CoOny}{\Oy + \kScale*\cOneDy}             % 公式：C_1 第一控制点 y（k 倍位似）
+  \pgfmathsetmacro{\CoTwx}{\Ox + \kScale*\cTwoDx}             % 公式：C_1 第二控制点 x（k 倍位似）
+  \pgfmathsetmacro{\CoTwy}{\Oy + \kScale*\cTwoDy}             % 公式：C_1 第二控制点 y（k 倍位似）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                        % 实测：位似中心（原点）O
+  \ZXpt{A}{(\Ax, \Ay)}                                        % 公式：曲线 C 上点 A
+  \ZXpt{B}{(\Bx, \By)}                                        % 公式：A 的位似点 B
+  \ZXpt{PC}{(\PCx, \Oy)}                                      % 公式：曲线 C 在 x 轴上的端点
+  \ZXpt{PC1}{(\PCox, \Oy)}                                    % 公式：曲线 C_1 在 x 轴上的端点
+  \ZXpt{Xr}{(36.85, \Oy)}                                     % 实测：x 轴右端箭头尖端
+
+  % ---- 坐标轴与射线 OB（x 轴右端、y 轴上端各有 1 个箭头；射线无箭头）----
+  \draw[zx main, ->] (4.55, \Oy) -- (Xr);                     % 实测：x 轴起止端
+  \draw[zx main, ->] (\Ox, 0.70) -- (\Ox, 28.00);             % 实测：y 轴起止端
+  \draw[zx thin] (O) -- (B);                                  % 公式：射线 OA（延至 B）
+
+  % ---- 角弧 θ（无箭头）----
+  \draw[zx thin] ({\Ox + 2.65}, \Oy) arc[start angle=0, end angle=\thDeg, radius=2.65]; % 实测：角 θ 弧
+
+  % ---- 曲线 C（粗实线）与位似曲线 C_1（中实线）----
+  \draw[zx thick] (PC) .. controls (\Conx, \Cony) and (\Ctwx, \Ctwy) .. (A);           % 公式/实测：曲线 C
+  \draw[zx main]  (PC1) .. controls (\CoOnx, \CoOny) and (\CoTwx, \CoTwy) .. (B);      % 公式：C_1 = 位似(C, O, k)
+
+  % ---- 关键点实心点（原图 5 处：O、A、B 及两曲线在 x 轴端点）----
+  \node[zx dot] at (O) {};
+  \node[zx dot] at (A) {};
+  \node[zx dot] at (B) {};
+  \node[zx dot] at (PC) {};
+  \node[zx dot] at (PC1) {};
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (7.20, 26.80) {$y$};                     % 实测
+  \node[zx label] at (26.90, 22.70) {$B$};                    % 实测
+  \node[zx label] at (19.10, 16.40) {$A$};                    % 实测
+  \node[zx label] at (18.60, 8.90) {$C$};                     % 实测
+  \node[zx label] at (27.82, 12.48) {$C_1$};                  % 实测（按 check 微调）
+  \node[zx label] at (12.60, 6.33) {$\theta$};                % 实测（按 check 微调）
+  \node[zx label] at (7.30, 2.70) {$O$};                      % 实测
+  \node[zx label] at (35.20, 2.90) {$x$};                     % 实测
+\end{tikzpicture}

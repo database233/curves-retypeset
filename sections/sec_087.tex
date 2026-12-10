@@ -15,27 +15,7 @@
 \begin{minipage}[t]{0.45\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
-    \def\a{1.05}
-    \draw[->] (-1.75, 0) -- (1.85, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -0.95) -- (0, 1.05) node[left, font=\footnotesize] {$y$};
-    \node[font=\footnotesize, fill=white, inner sep=0.5pt] at (-0.12, -0.20) {$O$};
-    % 伯努利双纽线参数方程: x = a*sqrt(2)*cos(t)/(1+sin^2(t)), y = a*sqrt(2)*sin(t)*cos(t)/(1+sin^2(t))
-    \draw[very thick, curveblue, domain=0:360, samples=120, smooth]
-      plot ({\a*1.4142*cos(\x)/(1 + sin(\x)*sin(\x))}, {\a*1.4142*sin(\x)*cos(\x)/(1 + sin(\x)*sin(\x))});
-    % 焦点 F1, F
-    \coordinate (F1) at (-\a, 0);
-    \coordinate (F) at (\a, 0);
-    \fill (F1) circle (1.2pt) node[below, font=\footnotesize] {$F_1$};
-    \fill (F) circle (1.2pt) node[below, font=\footnotesize] {$F$};
-    % 点 M (t = 28 deg)
-    \pgfmathsetmacro{\tdeg}{28}
-    \pgfmathsetmacro{\mx}{\a*1.4142*cos(\tdeg)/(1 + sin(\tdeg)*sin(\tdeg))}
-    \pgfmathsetmacro{\my}{\a*1.4142*sin(\tdeg)*cos(\tdeg)/(1 + sin(\tdeg)*sin(\tdeg))}
-    \coordinate (M) at (\mx, \my);
-    \fill (M) circle (1.3pt) node[above right=-1pt, font=\footnotesize] {$M$};
-    \draw[thin] (F1) -- (M) -- (F);
-  \end{tikzpicture}
+  \input{figures/fig087_1.tex}
   \captionof*{figure}{图\ 87.1}
 \end{minipage}
 

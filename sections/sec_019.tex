@@ -12,45 +12,7 @@
 \noindent
 \begin{minipage}[c]{0.43\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.80, >=Stealth, font=\footnotesize]
-    \def\a{0.78}
-    \def\cx{2.05}
-    \def\th{0.85}
-    \pgfmathsetmacro{\mx}{\cx - \a*sin(\th r)}
-    \pgfmathsetmacro{\my}{-\a*cos(\th r)}
-    \pgfmathsetmacro{\angM}{deg(1.5*pi - \th)}
-
-    % 坐标轴
-    \draw[->] (-1.1, 0) -- ({\cx + \a + 0.55}, 0) node[below] {$x$};
-    \draw[->] (0, {-\a - 0.35}) -- (0, {\a + 0.45}) node[left] {$y$};
-    \node[above left] at (0, 0) {$O$};
-
-    % 两个辅助虚圆
-    \draw[thick, dashed] (0, 0) circle (\a);
-    \draw[thick, dashed] (\cx, 0) circle (\a);
-
-    % 向量与辅助线段
-    \coordinate (O) at (0, 0);
-    \coordinate (A) at (0, -\a);
-    \coordinate (C) at (\cx, 0);
-    \coordinate (M) at (\mx, \my);
-
-    \draw[->, thick] (O) -- (A);
-    \draw[->, thick] (O) -- (M);
-    \draw[->, thick] (C) -- (M);
-    \draw[dashed, mutedgray] (C) -- (\cx, -\a);
-
-    % 角度 theta 与 alpha
-    \draw (C) ++(270:0.28) arc (270:\angM:0.28);
-    \node at ($(C)+({0.5*(270+\angM)}:0.44)$) {\scriptsize$\theta$};
-    \draw (C) ++(0:0.24) arc (0:\angM:0.24);
-    \node at ($(C)+(82:0.42)$) {\scriptsize$\alpha$};
-
-    \fill (A) circle (1.2pt) node[below left, inner sep=1.5pt] {$A$};
-    \fill (C) circle (1.2pt) node[below right, inner sep=1.5pt] {$C$};
-    \fill (M) circle (1.2pt) node[below left, inner sep=1.5pt] {$M$};
-    \node[above left, inner sep=0.8pt] at ($(C)!0.52!(M)$) {\scriptsize$a$};
-  \end{tikzpicture}
+  \input{figures/fig019_1}
   \captionof*{figure}{图 19.1}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.54\textwidth}
@@ -79,39 +41,7 @@
 \end{minipage}\hfill
 \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.84, >=Stealth, font=\footnotesize]
-    \def\r{1.05}
-    \def\a{0.72}
-    \def\th{0.70}
-    \pgfmathsetmacro{\cx}{\r*\th}
-    \pgfmathsetmacro{\mx}{\r*\th - \a*sin(\th r)}
-    \pgfmathsetmacro{\my}{-\a*cos(\th r)}
-
-    % 坐标轴与平移后的 x' 轴
-    \draw[->] (-0.45, 0) -- ({\cx + \a + 0.55}, 0) node[below] {$x$};
-    \draw[->] (-0.45, -\r) -- ({\cx + \a + 0.55}, -\r) node[below] {$x'$};
-    \draw[->] (0, {-\r - 0.25}) -- (0, {\a + 0.45}) node[left] {$y$};
-    \node[above left] at (0, 0) {$O$};
-    \node[below left] at (0, -\r) {$O'$};
-
-    % 辅助圆与线段
-    \draw[thick, dashed] (\cx, 0) circle (\a);
-    \coordinate (C) at (\cx, 0);
-    \coordinate (M) at (\mx, \my);
-    \coordinate (E) at (\cx, -\r);
-    \draw[thin] (C) -- (M);
-    \draw[thin] (C) -- (E);
-
-    % 轨迹曲线（参数方程精确绘制）
-    \draw[very thick, curveblue, smooth, domain=-0.35:2.25, samples=60]
-      plot ({\r*\x - \a*sin(\x r)}, {-\a*cos(\x r)});
-
-    \fill (C) circle (1.2pt) node[below right, inner sep=1.5pt] {$C$};
-    \fill (M) circle (1.2pt) node[below, yshift=-1.5pt] {$M$};
-    \fill (E) circle (1.2pt) node[below] {$E$};
-    \node[above left, inner sep=0.8pt] at ($(C)!0.52!(M)$) {\scriptsize$a$};
-    \node[right, inner sep=1.5pt] at ($(C)!0.55!(E)$) {\scriptsize$r$};
-  \end{tikzpicture}
+  \input{figures/fig019_2}
   \captionof*{figure}{图 19.2}
 \end{minipage}
 从方程看出，所求的曲线仍为摆线或变幅摆线，式中 $r$ 是辅助量，定义为直线运动速度 $u$ 与旋转角速度 $\omega$ 之比。因而结论是：当 $a = \frac{u}{\omega}$ 时，轨迹是摆线；当 $a < \frac{u}{\omega}$ 时，轨迹是短幅摆线；当 $a > \frac{u}{\omega}$ 时，轨迹是长幅摆线。

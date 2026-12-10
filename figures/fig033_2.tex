@@ -1,0 +1,82 @@
+%% 图 33.2　《形形色色的曲线》　扫描 PDF p.60 ／ 原书第 52 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图33.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 48.0 × 41.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{16.85}                             % 实测：坐标轴原点（定圆圆心）O 横坐标
+  \def\Oy{18.10}                             % 实测：坐标轴原点（定圆圆心）O 纵坐标
+  \def\l{12.70}                              % 实测：两等圆圆心距 l = OC = OC0（圆半径 l/2 = 6.35 mm）
+  \def\r{9.20}                               % 实测：距离 r = OO1 = CP = C0P0
+  \def\th{43.0}                              % 实测：滚动角 ∠COE = ∠OCF（度）
+  \def\axL{3.81}                             % 实测：x 轴左端点 x
+  \def\axR{43.43}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{7.20}                             % 实测：y 轴下端点 y
+  \def\ayT{37.68}                            % 实测：y 轴上端箭头尖端 y
+  \def\cHorizLen{4.85}                       % 实测：过 C 水平向右实线段长度
+  \def\rThetaO{2.65}                         % 实测：O 处角 theta 弧半径
+  \def\rThetaC{2.70}                         % 实测：C 处角 theta 弧半径
+  \def\rAlpha{2.05}                          % 实测：C 处角 alpha 弧半径
+
+  % ---- 导出坐标 ----
+  \pgfmathsetmacro{\Cx}{\Ox+\l*cos(\th)}     % 公式：动圆心 C 横坐标
+  \pgfmathsetmacro{\Cy}{\Oy+\l*sin(\th)}     % 公式：动圆心 C 纵坐标
+  \pgfmathsetmacro{\Gx}{\Cx-(\Cy-\Oy)/tan(2*\th)} % 公式：CP 反向延长线与 x 轴交点 G 横坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 实测：定圆圆心 O
+  \ZXpt{O1}{({\Ox-\r}, \Oy)}                                                 % 公式：新极点 O1(-r, 0)
+  \ZXpt{E}{({\Ox+0.5*\l}, \Oy)}                                              % 公式：初始切点 E(l/2, 0)
+  \ZXpt{C0}{({\Ox+\l}, \Oy)}                                                 % 公式：初始动圆心 C0(l, 0)
+  \ZXpt{P0}{({\Ox+\l+\r}, \Oy)}                                              % 公式：初始动点 P0(l+r, 0)
+  \ZXpt{D}{({\Ox+0.5*\l*cos(\th)}, {\Oy+0.5*\l*sin(\th)})}                   % 公式：当前切点 D
+  \ZXpt{C}{(\Cx, \Cy)}                                                       % 公式：当前动圆心 C
+  \ZXpt{F}{({\Cx-0.5*\l*cos(2*\th)}, {\Cy-0.5*\l*sin(2*\th)})}               % 公式：动圆 C 上对应点 F
+  \ZXpt{G}{(\Gx, \Oy)}                                                       % 公式：CF 延长线与 x 轴交点 G
+  \ZXpt{P}{({\Cx+\r*cos(2*\th)}, {\Cy+\r*sin(2*\th)})}                       % 公式：当前动点 P
+  \ZXpt{Ch}{({\Cx+\cHorizLen}, \Cy)}                                         % 公式：C 处水平向右参考线端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                             % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                             % 实测：y 轴
+  % 2. 定圆 O（实线）、初始圆 C0（虚线）、当前动圆 C（实线），半径皆为 l/2
+  \draw[zx main] (O) circle ({0.5*\l});                                      % 公式：定圆 O
+  \draw[zx dash] (C0) circle ({0.5*\l});                                     % 公式：初始动圆 C0（虚线）
+  \draw[zx main] (C) circle ({0.5*\l});                                      % 公式：当前动圆 C
+  % 3. 向量与辅助线段
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (C);                           % 公式：向量 OC（实线带箭头）
+  \draw[zx main, ->, shorten >=0.48mm] (C) -- (P);                           % 公式：向量 CP（实线带箭头）
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (P);                           % 公式：向量 OP（实线带箭头）
+  \draw[zx main] (O1) -- (P);                                                % 公式：连线 O1P（实线无箭头）
+  \draw[zx dash] (C) -- (G);                                                 % 公式：连线 CFG（虚线）
+  \draw[zx main] (C) -- (Ch);                                                % 公式：过 C 水平向右实线
+  % 4. 角弧：O 处 theta（无箭头）、C 处 theta（无箭头）、C 处 alpha（逆时针带箭头）
+  \draw[zx thin] ($(O) + (0:\rThetaO)$) arc[start angle=0, end angle=\th, radius=\rThetaO]; % 实测：O 处角 theta 弧
+  \draw[zx thin] ($(C) + ({180+\th}:\rThetaC)$) arc[start angle={180+\th}, end angle={180+2*\th}, radius=\rThetaC]; % 实测：C 处角 theta 弧
+  \draw[zx thin, ->, >={Stealth[length=1.15mm, width=0.65mm]}]
+    ($(C) + (0:\rAlpha)$) arc[start angle=0, end angle={2*\th}, radius=\rAlpha]; % 实测：C 处角 alpha 弧带箭头
+
+  % ---- 关键点记号（全部 10 个标出点均为实心黑点）----
+  \foreach \pt in {O1, O, E, G, C0, P0, D, C, F, P} {
+    \node[zx dot] at (\pt) {};                                               % 原图：10 个关键点皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (15.37, 36.24) {$y$};                                   % 实测：y 轴顶端左侧
+  \node[zx label] at (42.38, 16.14) {$x$};                                   % 实测：x 轴右端下方
+  \node[zx label] at (7.07, 16.26) {$O_1$};                                  % 实测：点 O1 下方
+  \node[zx label] at (15.62, 16.64) {$O$};                                   % 实测：原点 O 左下方
+  \node[zx label] at (22.14, 16.26) {$E$};                                   % 实测：点 E 左下方
+  \node[zx label] at (25.78, 16.47) {$G$};                                   % 实测：点 G 下方
+  \node[zx label] at (30.01, 16.30) {$C_0$};                                 % 实测：点 C0 右下方
+  \node[zx label] at (38.57, 16.09) {$P_0$};                                 % 实测：点 P0 下方
+  \node[zx label] at (21.98, 24.21) {$D$};                                   % 实测：点 D 右上方（避让定圆与虚线不重叠）
+  \node[zx label] at (27.90, 25.44) {$C$};                                   % 实测：点 C 右下方
+  \node[zx label] at (27.39, 21.63) {$F$};                                   % 实测：点 F 右上方
+  \node[zx label] at (27.39, 37.38) {$P$};                                   % 实测：点 P 正上方偏右
+  \node[zx label] at (19.73, 19.43) {$\theta$};                              % 实测：O 处角 theta 内侧上方
+  \node[zx label] at (25.45, 23.35) {$\theta$};                              % 实测：C 处角 theta 下方（微调避让虚线不重叠）
+  \node[zx label] at (29.38, 28.61) {$\alpha$};                              % 实测：C 处角 alpha 右上方
+\end{tikzpicture}

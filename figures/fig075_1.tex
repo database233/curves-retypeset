@@ -1,0 +1,71 @@
+%% 图 75.1　《形形色色的曲线》　扫描 PDF p.139 ／ 原书第 131 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图75.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 32.4 × 38.5 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{5.50}                              % 实测：极点 A 横坐标（与拟合原点 5.58 mm 一致）
+  \def\Ay{11.75}                             % 实测：极轴 ADK 纵坐标
+  \def\a{10.80}                              % 实测：极点到定直线 l 距离 AD = a（定直线 l 在 x = 16.30）
+  \def\b{5.05}                               % 实测：结点 O 到极轴距离 OD = b（O 在 y = 16.80）
+  \def\th{44.50}                             % 实测：动射线极角 ∠DAB = θ（度）
+  \def\rTh{2.65}                             % 实测：角弧 θ 半径
+  \def\thMax{54.0}                           % 实测：右上支截断极角（度）
+  \def\phiMin{-20.5}                         % 实测：右下支截断极角（度）
+
+  % ---- 导出量（正文：AD ⊥ l，AD = a，OD = b，BM = BN = BO，ρ = a/cosθ + a tgθ - b）----
+  \pgfmathsetmacro{\Dx}{\Ax + \a}                                   % 公式：垂足 D 横坐标
+  \pgfmathsetmacro{\Oy}{\Ay + \b}                                   % 公式：结点 O 纵坐标
+  \pgfmathsetmacro{\By}{\Ay + \a*tan(\th)}                          % 公式：l 上动点 B 纵坐标
+  \pgfmathsetmacro{\AB}{\a/cos(\th)}                                % 公式：AB = a / cosθ
+  \pgfmathsetmacro{\BO}{\a*tan(\th) - \b}                           % 公式：BO = a tgθ - b
+  \pgfmathsetmacro{\rhoM}{\AB + \BO}                                % 公式：AM = AB + BO
+  \pgfmathsetmacro{\rhoN}{\AB - \BO}                                % 公式：AN = AB - BO
+  \pgfmathsetmacro{\Mx}{\Ax + \rhoM*cos(\th)}                       % 公式：点 M 横坐标
+  \pgfmathsetmacro{\My}{\Ay + \rhoM*sin(\th)}                       % 公式：点 M 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ax + \rhoN*cos(\th)}                       % 公式：点 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Ay + \rhoN*sin(\th)}                       % 公式：点 N 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{A}{(\Ax, \Ay)}                       % 实测：极点 A
+  \ZXpt{D}{(\Dx, \Ay)}                       % 公式：垂足 D（AD ⊥ l，AD = a）
+  \ZXpt{O}{(\Dx, \Oy)}                       % 公式：定点 O（在 l 上，OD = b，曲线结点）
+  \ZXpt{B}{(\Dx, \By)}                       % 公式：动点 B（在 l 上，∠DAB = θ）
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：轨迹点 M（BM = BO）
+  \ZXpt{N}{(\Nx, \Ny)}                       % 公式：轨迹点 N（BN = BO）
+
+  % ---- 曲线与线段 ----
+  % 1. 斜环索线（两支在 (Ax, Ay+b) 处光滑衔接）
+  \draw[zx thick, domain=-89.5:\thMax, samples=160, variable=\t]
+    plot ({\Ax + \a + \a*sin(\t) - \b*cos(\t)}, {\Ay + (\a + \a*sin(\t) - \b*cos(\t))*tan(\t)}); % 公式：斜环索线支 1（下环与右上支）
+  \draw[zx thick, domain=\phiMin:89.5, samples=160, variable=\t]
+    plot ({\Ax + \a - \a*sin(\t) + \b*cos(\t)}, {\Ay + (\a - \a*sin(\t) + \b*cos(\t))*tan(\t)}); % 公式：斜环索线支 2（上环与右下支）
+  % 2. 定直线 l、极轴 ADK（右端 1 个箭头）、射线 AM
+  \draw[zx main] (\Dx, 1.00) -- (\Dx, 35.00);                       % 实测：定直线 l 起止端
+  \draw[zx main, ->] (A) -- (27.10, \Ay);                           % 实测：极轴 ADK 右端箭头
+  \draw[zx main] (A) -- (M);                                        % 公式：线段 ANBM
+  % 3. 角弧 θ（无箭头）
+  \draw[zx thin] ($(A)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 θ
+
+  % ---- 关键点记号（原图 A、D、O、B、M、N 共 6 个实心黑点）----
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (D) {};                   % 原图：实心黑点 D
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (N) {};                   % 原图：实心黑点 N
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (3.70, 10.60) {$A$};    % 实测：极点 A 标
+  \node[zx label] at (9.10, 13.00) {$\theta$}; % 实测：极角 θ 标
+  \node[zx label] at (13.50, 10.60) {$a$};   % 实测：距离 a 标
+  \node[zx label] at (17.15, 13.70) {$b$};   % 实测：距离 b 标
+  \node[zx label] at (17.60, 10.00) {$D$};   % 实测：垂足 D 标
+  \node[zx label] at (18.60, 17.20) {$O$};   % 实测：结点 O 标
+  \node[zx label] at (10.90, 20.10) {$N$};   % 实测：轨迹点 N 标
+  \node[zx label] at (14.70, 24.00) {$B$};   % 实测：动点 B 标
+  \node[zx label] at (22.40, 26.20) {$M$};   % 实测：轨迹点 M 标
+  \node[zx label] at (15.10, 2.70) {$l$};    % 实测：定直线 l 标
+  \node[zx label] at (26.40, 9.75) {$K$};    % 实测：极轴端 K 标（原图有，正文未提，见 Q31-37）
+\end{tikzpicture}

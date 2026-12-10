@@ -1,0 +1,65 @@
+%% 图 61.1　《形形色色的曲线》　扫描 PDF p.116 ／ 原书第 108 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图61.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 44.3 × 38.8 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{9.60}                              % 实测：极点（原点）O 横坐标
+  \def\Oy{17.10}                             % 实测：极点（原点）O 纵坐标
+  \def\a{22.95}                              % 实测：定圆直径 OA = a（圆顶 28.58、圆底 5.63）
+  \def\th{33.40}                             % 实测：射线 OB 极角 θ（度；由原图 C、B 反求）
+  \def\rTh{4.55}                             % 实测：角弧 θ 半径
+
+  % ---- 导出量（正文：定圆以 OA 为直径，l 切于 A，射线 OB 交圆于 C、交 l 于 B，OM = CB，ρ = a sin θ tg θ）----
+  \pgfmathsetmacro{\R}{\a/2}                 % 公式：定圆半径 R = a/2
+  \pgfmathsetmacro{\Bx}{\Ox+\a}              % 公式：点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy+\a*tan(\th)}     % 公式：点 B 纵坐标
+  \pgfmathsetmacro{\Cx}{\Ox+\a*cos(\th)*cos(\th)}          % 公式：点 C 横坐标（OC = a cos θ）
+  \pgfmathsetmacro{\Cy}{\Oy+\a*sin(\th)*cos(\th)}          % 公式：点 C 纵坐标
+  \pgfmathsetmacro{\Mx}{\Ox+\a*sin(\th)*sin(\th)}          % 公式：点 M 横坐标（OM = a sin θ tg θ）
+  \pgfmathsetmacro{\My}{\Oy+\a*sin(\th)*sin(\th)*tan(\th)} % 公式：点 M 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：极点 O
+  \ZXpt{A}{({\Ox+\a}, \Oy)}                  % 公式：直径另一端 A
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：射线与切线 l 交点 B
+  \ZXpt{C}{(\Cx, \Cy)}                       % 公式：射线与定圆交点 C
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：蔓叶线上动点 M（OM = CB）
+
+  % ---- 线条 ----
+  % 1. 坐标轴 Ox、Oy（各一箭头）与切线（渐近线）l（无箭头）
+  \draw[zx main, ->] (4.40, \Oy) -- (39.30, \Oy);           % 实测：x 轴
+  \draw[zx main, ->] (\Ox, 1.35) -- (\Ox, 35.30);           % 实测：y 轴
+  \draw[zx main] ({\Ox+\a}, 1.05) -- ({\Ox+\a}, 34.90);     % 实测：过 A 切线（渐近线）l
+  % 2. 定圆（以 OA 中点为圆心，半径 a/2）
+  \draw[zx main] ({\Ox+\R}, \Oy) circle[radius=\R];         % 公式：定圆
+  % 3. 蔓叶线 y^2 = x^3/(a-x)（参数 t = tg θ：x = a t^2/(1+t^2), y = a t^3/(1+t^2)，粗实线）
+  \draw[zx thick, smooth, domain=-1.21:1.25, samples=140, variable=\t]
+    plot ({\Ox + \a*\t*\t/(1+\t*\t)},
+          {\Oy + \a*\t*\t*\t/(1+\t*\t)});                   % 公式：狄奥克勒斯蔓叶线
+  % 4. 射线 OB（止于 B）与辅助弦 AC（虚线）
+  \draw[zx main] (O) -- (B);                                % 公式：线段 OB
+  \draw[zx dash] (A) -- (C);                                % 公式：辅助虚线 AC
+  % 5. 角弧 θ（无箭头）
+  \draw[zx thin] ($(O)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 θ
+
+  % ---- 关键点记号（O、A、B、C、M 为实心黑点）----
+  \node[zx dot] at (O) {};                                  % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                                  % 原图：实心黑点 A
+  \node[zx dot] at (B) {};                                  % 原图：实心黑点 B
+  \node[zx dot] at (C) {};                                  % 原图：实心黑点 C
+  \node[zx dot] at (M) {};                                  % 原图：实心黑点 M
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (8.00, 34.00) {$y$};                   % 实测：y 轴标
+  \node[zx label] at (7.95, 15.65) {$O$};                   % 实测：原点 O 标
+  \node[zx label] at (15.40, 18.55) {$\theta$};             % 实测：角 θ 标
+  \node[zx label] at (15.55, 24.00) {$M$};                  % 实测：点 M 标
+  \node[zx label] at (25.00, 29.55) {$C$};                  % 实测：点 C 标
+  \node[zx label] at (34.25, 32.35) {$B$};                  % 实测：点 B 标
+  \node[zx label] at (22.45, 15.85) {$a$};                  % 实测：直径长 a 标
+  \node[zx label] at (33.90, 15.40) {$A$};                  % 实测：点 A 标
+  \node[zx label] at (37.55, 15.20) {$x$};                  % 实测：x 轴标
+  \node[zx label] at (33.70, 4.15) {$l$};                   % 实测：渐近线 l 标
+\end{tikzpicture}

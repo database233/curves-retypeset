@@ -1,0 +1,116 @@
+%% 图 77.2　《形形色色的曲线》　扫描 PDF p.142 ／ 原书第 134 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图77.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑（不用 pattern，重物斜排线用纯黑细线绘制）；
+%%       每个点要么由公式算出（注释写“公式”），要么是原图实测（注释写“实测”）；
+%%       关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 41.5 × 25.7 mm（已修框裁净底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{7.70}                              % 实测：坐标原点 O 横坐标
+  \def\Oy{18.20}                             % 实测：x 轴（天花板）纵坐标
+  \def\Ax{23.50}                             % 实测：小环 A 横坐标
+  \def\Ay{12.15}                             % 实测：小环 A 纵坐标
+  \def\Mx{31.15}                             % 实测：定滑轮中心 M 横坐标
+  \def\rpul{0.80}                            % 实测：定滑轮外圆半径
+  \def\rax{0.26}                             % 实测：定滑轮中心轴黑点半径
+  \def\Fx{3.40}                              % 实测：受力平行四边形水平分力长度 AC
+  \def\rAlp{2.45}                            % 实测：O 处角弧 α 半径
+  \def\rBet{1.65}                            % 实测：M 左侧角弧 β 半径
+  \def\rAarc{1.65}                           % 实测：A 处水平虚线上下两角弧半径
+  \def\GyTop{6.10}                           % 实测：重物 G 顶边纵坐标
+  \def\GyBot{3.60}                           % 实测：重物 G 底边纵坐标
+  \def\GwHalf{0.60}                          % 实测：重物 G 半宽
+  \def\KyTop{4.75}                           % 实测：重物 K 顶边纵坐标
+  \def\KyBot{1.40}                           % 实测：重物 K 底边纵坐标
+  \def\KwHalf{1.05}                          % 实测：重物 K 半宽
+
+  % ---- 导出量（正文：S 为 G 与 K 之合力，沿 OA 延长线方向，满足 |S|cosα = |K|cosβ，|S|sinα + |K|sinβ = |G|）----
+  \pgfmathsetmacro{\My}{\Oy - \rpul}                                % 公式：定滑轮中心 M 纵坐标（上缘切 x 轴）
+  \pgfmathsetmacro{\dMx}{\Mx - \Ax}                                 % 公式：M 相对 A 横差
+  \pgfmathsetmacro{\dMy}{\My - \Ay}                                 % 公式：M 相对 A 纵差
+  \pgfmathsetmacro{\AMlen}{veclen(\dMx, \dMy)}                      % 公式：AM 距离
+  \pgfmathsetmacro{\angAM}{atan2(\dMy, \dMx)}                       % 公式：向量 AM 倾角
+  \pgfmathsetmacro{\angOff}{acos(\rpul/\AMlen)}                     % 公式：切点相对 MA 偏角
+  \pgfmathsetmacro{\angT}{\angAM + 180 - \angOff}                   % 公式：滑轮上缘切点 T 圆心角
+  \pgfmathsetmacro{\Tx}{\Mx + \rpul*cos(\angT)}                     % 公式：切点 T 横坐标
+  \pgfmathsetmacro{\Ty}{\My + \rpul*sin(\angT)}                     % 公式：切点 T 纵坐标
+  \pgfmathsetmacro{\alp}{atan2(\Oy - \Ay, \Ax - \Ox)}               % 公式：绳 OA 与 x 轴夹角 α（度）
+  \pgfmathsetmacro{\bet}{atan2(\Ty - \Ay, \Tx - \Ax)}               % 公式：绳 AT 与 x 轴夹角 β（度）
+  \pgfmathsetmacro{\Mzerox}{\Ax + (\Oy - \Ay)/tan(\bet)}            % 公式：绳 AT 延长交 x 轴点 M0 横坐标
+  \pgfmathsetmacro{\Cx}{\Ax + \Fx}                                  % 公式：平行四边形水平中分点 C 横坐标
+  \pgfmathsetmacro{\Key}{\Ay + \Fx*tan(\bet)}                       % 公式：力矢量 K 终点纵坐标
+  \pgfmathsetmacro{\Sey}{\Ay - \Fx*tan(\alp)}                       % 公式：合力矢量 S 终点纵坐标
+  \pgfmathsetmacro{\Gey}{\Ay - \Fx*(tan(\alp) + tan(\bet))}         % 公式：力矢量 G 终点纵坐标
+  \pgfmathsetmacro{\Kx}{\Mx + \rpul}                                % 公式：重物 K 悬绳横坐标（切滑轮右缘）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：坐标原点 O
+  \ZXpt{B}{(\Ax, \Oy)}                       % 公式：A 在 x 轴垂足 B
+  \ZXpt{A}{(\Ax, \Ay)}                       % 实测：小环 A
+  \ZXpt{M}{(\Mx, \My)}                       % 实测/公式：定滑轮中心 M
+  \ZXpt{T}{(\Tx, \Ty)}                       % 公式：绳 AT 与滑轮切点 T
+  \ZXpt{M0}{(\Mzerox, \Oy)}                  % 公式：绳 AT 延长交 x 轴点 M0
+  \ZXpt{C}{(\Cx, \Ay)}                       % 公式：AC 水平虚线右端点 C（在 Ke-Se 竖直线上）
+  \ZXpt{Ke}{(\Cx, \Key)}                     % 公式：力矢量 K 终点
+  \ZXpt{Se}{(\Cx, \Sey)}                     % 公式：合力矢量 S 终点
+  \ZXpt{Ge}{(\Ax, \Gey)}                     % 公式：力矢量 G 终点
+
+  % ---- 坐标轴、绳子、受力平行四边形与装置 ----
+  % 1. 坐标轴（2 个箭头：x 轴右端、y 轴上端）
+  \draw[zx main, ->] (4.40, \Oy) -- (37.00, \Oy);                   % 实测：x 轴起止端与右端箭头
+  \draw[zx main, ->] (\Ox, 1.50) -- (\Ox, 22.40);                   % 实测：y 轴起止端与上端箭头
+  % 2. 绳子：OA、AT、重物 K 悬绳、重物 G 悬绳
+  \draw[zx main] (O) -- (A) -- (T);                                 % 公式：绳段 OA 与切线绳段 AT
+  \draw[zx main] (\Kx, \My) -- (\Kx, \KyTop);                       % 公式/实测：重物 K 悬绳
+  \draw[zx main] (A) -- (\Ax, \GyTop);                              % 公式/实测：重物 G 悬绳
+  % 3. 虚线：垂线 AB、平行四边形边 Ke-Se 与 Ge-Se、水平辅助线 AC
+  \draw[zx main, zx dash] (B) -- (A);                               % 公式：竖直虚线 AB
+  \draw[zx main, zx dash] (Ke) -- (Se) -- (Ge);                     % 公式：力平行四边形两虚线边
+  \draw[zx main, zx dash] (A) -- (C);                               % 公式：水平辅助虚线 AC
+  % 4. 三个力矢量（3 个箭头：K、S、G）
+  \draw[zx thick, ->] (A) -- (Ke);                                  % 公式：力矢量 K
+  \draw[zx thick, ->] (A) -- (Se);                                  % 公式：合力矢量 S（沿 OA 延长线）
+  \draw[zx thick, ->] (A) -- (Ge);                                  % 公式：力矢量 G（竖直向下）
+  % 5. 四段角弧（均无箭头）
+  \draw[zx thin] ($(O)+(0:\rAlp)$) arc[start angle=0, end angle=-\alp, radius=\rAlp]; % 实测：O 处角弧 α
+  \draw[zx thin] ($(M0)+(180:\rBet)$) arc[start angle=180, end angle=180+\bet, radius=\rBet]; % 实测：M 左侧角弧 β
+  \draw[zx thin] ($(A)+(0:\rAarc)$) arc[start angle=0, end angle=\bet, radius=\rAarc]; % 实测：A 处角弧 ∠CAK = β
+  \draw[zx thin] ($(A)+(0:\rAarc)$) arc[start angle=0, end angle=-\alp, radius=\rAarc]; % 实测：A 处角弧 ∠CAS = α
+  % 6. 定滑轮 M（白底外圆 + 中心实心轴点）与小环 A（空心小圆圈）
+  \fill[white] (M) circle (\rpul);                                  % 公式：定滑轮白底遮罩
+  \draw[zx thick] (M) circle (\rpul);                               % 公式：定滑轮外圆
+  \fill (M) circle (\rax);                                          % 实测：定滑轮中心轴黑点
+  \node[zx odot] at (A) {};                                         % 原图：小环 A（空心圆）
+  % 7. 重物 G（纯黑框 + 纯黑 45° 斜排线，不用 pattern）
+  \begin{scope}
+    \clip ({\Ax - \GwHalf}, \GyBot) rectangle ({\Ax + \GwHalf}, \GyTop); % 实测：重物 G 矩形区域
+    \foreach \s in {-1.8,-1.2,-0.6,0.0,0.6,1.2,1.8,2.4} {           % 实测：重物 G 斜排线步距 0.6 mm
+      \draw[zx thin] ({\Ax - \GwHalf - 0.5}, {\GyBot + \s}) -- ++(3.0, 3.0); % 实测：45° 排线
+    }
+  \end{scope}
+  \draw[zx thick] ({\Ax - \GwHalf}, \GyBot) rectangle ({\Ax + \GwHalf}, \GyTop); % 实测：重物 G 外框
+  % 8. 重物 K（纯黑框 + 纯黑 45° 斜排线，不用 pattern）
+  \begin{scope}
+    \clip ({\Kx - \KwHalf}, \KyBot) rectangle ({\Kx + \KwHalf}, \KyTop); % 实测：重物 K 矩形区域
+    \foreach \s in {-2.4,-1.8,-1.2,-0.6,0.0,0.6,1.2,1.8,2.4,3.0} {  % 实测：重物 K 斜排线步距 0.6 mm
+      \draw[zx thin] ({\Kx - \KwHalf - 0.5}, {\KyBot + \s}) -- ++(4.2, 4.2); % 实测：45° 排线
+    }
+  \end{scope}
+  \draw[zx thick] ({\Kx - \KwHalf}, \KyBot) rectangle ({\Kx + \KwHalf}, \KyTop); % 实测：重物 K 外框
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (6.40, 20.80) {$y$};    % 实测：y 轴标
+  \node[zx label] at (6.50, 16.70) {$O$};    % 实测：原点 O 标
+  \node[zx label] at (12.10, 17.15) {$\alpha$}; % 实测：夹角 α 标
+  \node[zx label] at (23.70, 19.60) {$B$};   % 实测：垂足 B 标
+  \node[zx label] at (31.40, 19.65) {$M$};   % 实测：定滑轮 M 标
+  \node[zx label] at (35.50, 16.80) {$x$};   % 实测：x 轴标
+  \node[zx label] at (27.70, 16.85) {$\beta$}; % 实测：夹角 β 标
+  \node[zx label] at (22.25, 11.20) {$A$};   % 实测：小环 A 标
+  \node[zx label] at (28.10, 14.30) {$K$};   % 实测：力矢量 K 标
+  \node[zx label] at (28.15, 11.80) {$C$};   % 实测：辅助交点 C 标
+  \node[zx label] at (27.40, 9.55) {$S$};    % 实测：合力矢量 S 标
+  \node[zx label] at (22.25, 8.20) {$G$};    % 实测：力矢量 G 标
+  \node[zx label] at (25.70, 4.90) {$G$};    % 实测：重物 G 标
+  \node[zx label] at (34.25, 3.20) {$K$};    % 实测：重物 K 标
+\end{tikzpicture}

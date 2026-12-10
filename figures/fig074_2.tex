@@ -1,0 +1,56 @@
+%% 图 74.2　《形形色色的曲线》　扫描 PDF p.139 ／ 原书第 131 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图74.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 29.6 × 25.2 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{4.92}                              % 拟合：环索线极点 O 横坐标（零转角拟合；扫描歪斜 1.04° < 3° 按 0° 画）
+  \def\Oy{8.15}                              % 拟合：环索线极点 O 纵坐标
+  \def\a{14.92}                              % 拟合：等腰三角形腰长 OA = AB = a
+  \def\alp{52.50}                            % 实测：等腰三角形锐角顶角 ∠OAB（度）
+  \def\tmin{-1.44}                           % 实测：环索线右下支截断参数 t
+  \def\tmax{1.58}                            % 实测：环索线右上支截断参数 t
+
+  % ---- 导出量（正文：OA = AB = a，OD ⊥ AB，AE ⊥ OB，H 为垂心，在环索线 ρ = a(1-sinθ)/cosθ 上）----
+  \pgfmathsetmacro{\th}{90 - \alp}                                  % 公式：∠AOH = θ = 90° - α
+  \pgfmathsetmacro{\Ax}{\Ox + \a}                                   % 公式：顶点 A 横坐标
+  \pgfmathsetmacro{\Bx}{\Ax - \a*cos(\alp)}                         % 公式：顶点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy + \a*sin(\alp)}                         % 公式：顶点 B 纵坐标
+  \pgfmathsetmacro{\Ex}{0.5*(\Ox + \Bx)}                            % 公式：高 AE 垂足（OB 中点）E 横坐标
+  \pgfmathsetmacro{\Ey}{0.5*(\Oy + \By)}                            % 公式：高 AE 垂足（OB 中点）E 纵坐标
+  \pgfmathsetmacro{\OD}{\a*cos(\th)}                                % 公式：高长 OD = a cosθ
+  \pgfmathsetmacro{\Dx}{\Ox + \OD*cos(\th)}                         % 公式：高 OD 垂足 D 横坐标
+  \pgfmathsetmacro{\Dy}{\Oy + \OD*sin(\th)}                         % 公式：高 OD 垂足 D 纵坐标
+  \pgfmathsetmacro{\rhoH}{\a*cos(\th)/(1 + sin(\th))}               % 公式：垂心极径 OH = a cosθ/(1+sinθ)
+  \pgfmathsetmacro{\Hx}{\Ox + \rhoH*cos(\th)}                       % 公式：垂心 H 横坐标
+  \pgfmathsetmacro{\Hy}{\Oy + \rhoH*sin(\th)}                       % 公式：垂心 H 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：极点 O
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：顶点 A（OA = a，环索线结点）
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：顶点 B（AB = a）
+  \ZXpt{D}{(\Dx, \Dy)}                       % 公式：高 OD 垂足 D（OD ⊥ AB）
+  \ZXpt{E}{(\Ex, \Ey)}                       % 公式：高 AE 垂足 E（OB 中点，AE ⊥ OB）
+  \ZXpt{H}{(\Hx, \Hy)}                       % 公式：垂心 H（OD 与 AE 交点，在环索线上）
+
+  % ---- 曲线与线段 ----
+  % 1. 环索线（有理参数化 x = a·2t²/(t²+1), y = a·t(t²-1)/(t²+1)）
+  \draw[zx thick, domain=\tmin:\tmax, samples=160, variable=\t]
+    plot ({\Ox + \a*2*\t*\t/(\t*\t+1)}, {\Oy + \a*\t*(\t*\t-1)/(\t*\t+1)}); % 公式：环索线
+  % 2. 等腰三角形 OAB 及两条高 OD、AE
+  \draw[zx main] (O) -- (A) -- (B) -- cycle;                        % 公式：等腰三角形 OAB
+  \draw[zx main] (O) -- (D);                                        % 公式：高 OD（过 H）
+  \draw[zx main] (A) -- (E);                                        % 公式：高 AE（过 H）
+
+  % ---- 关键点记号（原图仅 O、A、H 有实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (H) {};                   % 原图：实心黑点 H
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (3.20, 8.50) {$O$};     % 实测：顶点 O 标
+  \node[zx label] at (10.90, 21.50) {$B$};   % 实测：顶点 B 标
+  \node[zx label] at (10.60, 14.50) {$H$};   % 实测：垂心 H 标
+  \node[zx label] at (19.60, 5.80) {$A$};    % 实测：顶点 A 标
+\end{tikzpicture}

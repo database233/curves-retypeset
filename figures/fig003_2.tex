@@ -1,0 +1,76 @@
+%% 图 3.2　《形形色色的曲线》　扫描 PDF p.12 ／ 原书第 4 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图3.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.384}                             % 拟合：fit --xy --rotate 15 给出椭圆中心 x 坐标
+  \def\Oy{8.520}                              % 拟合：fit --xy --rotate 15 给出椭圆中心 y 坐标
+  \def\a{13.9211}                             % 拟合：fit --xy --rotate 15 给出椭圆半长轴
+  \def\b{7.2273}                              % 拟合：fit --xy --rotate 15 给出椭圆半短轴
+  \def\phiDeg{-1.828}                         % 拟合：原图椭圆倾角（度，J1 照原图方位）
+  \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}   % 公式：焦半距 c = sqrt(a^2 - b^2)
+  \pgfmathsetmacro{\cphi}{cos(\phiDeg)}       % 公式：cos(phi)
+  \pgfmathsetmacro{\sphi}{sin(\phiDeg)}       % 公式：sin(phi)
+  \def\tP{46.5}                               % 实测：点 P 在局部椭圆上的离心角（度）
+  \def\lenTL{13.44}                           % 实测：切线从 P 向左上延伸长度
+  \def\lenTR{12.89}                           % 实测：切线从 P 向右下延伸长度
+  \def\lenNin{11.63}                          % 实测：法线从 P 向左下延伸长度
+  \def\lenNout{3.90}                          % 实测：法线从 P 向右上外延长度
+  \def\rArcL{1.61}                            % 实测：∠F1PN 等角弧半径
+  \def\rArcR{2.04}                            % 实测：∠F2PN 等角弧半径
+
+  % ---- 关键点（全部由旋转椭圆解析公式严格确定）----
+  \ZXpt{O}{(\Ox, \Oy)}                        % 拟合：椭圆中心 O
+  \pgfmathsetmacro{\Fonex}{\Ox-\c*\cphi}      % 公式：F1 的 x 坐标
+  \pgfmathsetmacro{\Foney}{\Oy-\c*\sphi}      % 公式：F1 的 y 坐标
+  \pgfmathsetmacro{\Ftwox}{\Ox+\c*\cphi}      % 公式：F2 的 x 坐标
+  \pgfmathsetmacro{\Ftwoy}{\Oy+\c*\sphi}      % 公式：F2 的 y 坐标
+  \ZXpt{F1}{(\Fonex, \Foney)}                 % 公式：左焦点 F1
+  \ZXpt{F2}{(\Ftwox, \Ftwoy)}                 % 公式：右焦点 F2
+  \pgfmathsetmacro{\Plx}{\a*cos(\tP)}         % 公式：点 P 局部 x 坐标
+  \pgfmathsetmacro{\Ply}{\b*sin(\tP)}         % 公式：点 P 局部 y 坐标
+  \pgfmathsetmacro{\Px}{\Ox+\Plx*\cphi-\Ply*\sphi} % 公式：点 P 的 x 坐标
+  \pgfmathsetmacro{\Py}{\Oy+\Plx*\sphi+\Ply*\cphi} % 公式：点 P 的 y 坐标
+  \ZXpt{P}{(\Px, \Py)}                        % 公式：椭圆上反射点 P
+  % 局部切向量 (-a sin t, b cos t) 旋转 phi 后单位化
+  \pgfmathsetmacro{\tlx}{-\a*sin(\tP)}        % 公式：局部切向量 x
+  \pgfmathsetmacro{\tly}{\b*cos(\tP)}         % 公式：局部切向量 y
+  \pgfmathsetmacro{\tx}{\tlx*\cphi-\tly*\sphi} % 公式：旋转后切向量 x
+  \pgfmathsetmacro{\ty}{\tlx*\sphi+\tly*\cphi} % 公式：旋转后切向量 y
+  \pgfmathsetmacro{\tlen}{sqrt(\tx*\tx+\ty*\ty)} % 公式：切向量模长
+  \pgfmathsetmacro{\uTx}{\tx/\tlen}           % 公式：单位切向量 x（指向左上）
+  \pgfmathsetmacro{\uTy}{\ty/\tlen}           % 公式：单位切向量 y（指向左上）
+  \pgfmathsetmacro{\uNx}{-\uTy}               % 公式：单位内法向量 x（指向左下）
+  \pgfmathsetmacro{\uNy}{\uTx}                % 公式：单位内法向量 y（指向左下）
+  \ZXpt{T}{({\Px+\lenTL*\uTx}, {\Py+\lenTL*\uTy})}     % 公式：切线左上端点 T
+  \ZXpt{TR}{({\Px-\lenTR*\uTx}, {\Py-\lenTR*\uTy})}    % 公式：切线右下端点 TR
+  \ZXpt{N}{({\Px+\lenNin*\uNx}, {\Py+\lenNin*\uNy})}   % 公式：法线左下端点 N
+  \ZXpt{Nout}{({\Px-\lenNout*\uNx}, {\Py-\lenNout*\uNy})} % 公式：法线右上外延端点
+
+  % ---- 线条 ----
+  \draw[zx thick, rotate around={\phiDeg:(O)}] (O) ellipse [x radius=\a, y radius=\b]; % 公式：旋转椭圆
+  \draw[zx main] (T) -- (TR);                 % 公式：切线
+  \draw[zx main] (Nout) -- (N);               % 公式：法线 PN 及外延段
+  % 入射光线 F2->P 与反射光线 P->F1（中段箭头方向按原图与正文）
+  \draw[zx main, postaction={decorate, decoration={markings, mark=at position 0.57 with {\arrow{>}}}}] (F2) -- (P); % 实测：F2P 入射箭头位置 0.57
+  \draw[zx main, postaction={decorate, decoration={markings, mark=at position 0.25 with {\arrow{>}}}}] (P) -- (F1); % 实测：PF1 反射箭头位置 0.25
+
+  % ---- P 处两个等角弧（左 ∠F1PN，右 ∠F2PN）----
+  \pgfmathsetmacro{\angFone}{atan2(\Foney-\Py, \Fonex-\Px)} % 公式：射线 PF1 极角
+  \pgfmathsetmacro{\angFtwo}{atan2(\Ftwoy-\Py, \Ftwox-\Px)} % 公式：射线 PF2 极角
+  \pgfmathsetmacro{\angN}{atan2(\uNy, \uNx)}                % 公式：射线 PN 极角
+  \draw[zx thin] ($(P)+({\angFone}:\rArcL)$) arc ({\angFone}:{\angN}:\rArcL);   % 公式：∠F1PN 角弧
+  \draw[zx thin] ($(P)+({\angN}:\rArcR)$) arc ({\angN}:{\angFtwo}:\rArcR);      % 公式：∠F2PN 角弧
+
+  % ---- 焦点实心点 ----
+  \node[zx dot] at (F1) {};                   % 原图：F1 实心圆点
+  \node[zx dot] at (F2) {};                   % 原图：F2 实心圆点
+
+  % ---- 标注（位置照原图实测字框中心）----
+  \node[zx label] at (18.25, 21.05) {$T$};    % 实测：T 标在切线左上端上方
+  \node[zx label] at (30.01, 14.48) {$P$};    % 实测：P 标在点 P 右上方
+  \node[zx label] at (8.30, 7.50) {$F_1$};    % 实测：F1 标在点 F1 下方偏右（与原图对齐）
+  \node[zx label] at (29.21, 7.41) {$F_2$};   % 实测：F2 标在点 F2 左下方
+  \node[zx label] at (21.84, 4.40) {$N$};     % 实测：N 标在法线端 N 左上方
+\end{tikzpicture}

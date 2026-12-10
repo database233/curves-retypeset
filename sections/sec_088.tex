@@ -18,32 +18,7 @@
 \begin{minipage}[t]{0.42\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
-    \draw[->] (-0.35, 0) -- (2.35, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -0.35) -- (0, 2.25) node[left, font=\footnotesize] {$y$};
-    \node[below left, font=\footnotesize] at (0, 0) {$O$};
-    % 曲线 C 与位似曲线 C1 (位似比 k = 1.65)
-    \draw[very thick, curveblue, name path=curveC]
-      (1.00, 0) .. controls (0.78, 0.34) and (0.76, 0.72) .. (0.98, 1.04);
-    \fill (1.00, 0) circle (1.1pt);
-    \node[font=\footnotesize] at (1.03, 0.25) {$C$};
-    \begin{scope}[scale=1.65]
-      \draw[very thick, curveblue, name path=curveC1]
-        (1.00, 0) .. controls (0.78, 0.34) and (0.76, 0.72) .. (0.98, 1.04);
-      \fill (1.00, 0) circle (0.75pt);
-    \end{scope}
-    \node[font=\footnotesize] at (1.56, 0.62) {$C_1$};
-    % 射线 OB (angle 40 deg)
-    \coordinate (O) at (0, 0);
-    \coordinate (Xaxis) at (1.5, 0);
-    \coordinate (R) at ({2.35*cos(40)}, {2.35*sin(40)});
-    \draw[thin, name path=ray] (O) -- (R);
-    \path[name intersections={of=curveC and ray, by=A}];
-    \coordinate (B) at ($1.65*(A)$);
-    \fill (A) circle (1.3pt) node[above left=-1pt, font=\footnotesize] {$A$};
-    \fill (B) circle (1.3pt) node[above left=-1pt, font=\footnotesize] {$B$};
-    \pic[draw, angle radius=10pt, angle eccentricity=1.45, font=\scriptsize, "$\theta$"] {angle=Xaxis--O--R};
-  \end{tikzpicture}
+  \input{figures/fig088_1.tex}
   \captionof*{figure}{图\ 88.1}
 \end{minipage}
 

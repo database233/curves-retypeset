@@ -1,0 +1,89 @@
+%% 图 9.2　《形形色色的曲线》　扫描 PDF p.19 ／ 原书第 11 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图9.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{17.505}                            % 拟合：fit --xy 给出椭圆中心 x 坐标
+  \def\Oy{16.486}                            % 拟合：fit --xy 给出椭圆中心 y 坐标
+  \def\a{12.8027}                            % 拟合：fit --xy 给出椭圆半长轴（辅助圆半径）
+  \def\b{10.1820}                            % 拟合：fit --xy 给出椭圆半短轴
+  \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}  % 公式：焦半距 c = sqrt(a^2 - b^2)
+  \def\thM{-34.5}                            % 实测：由原图点 M 实测辅圆极角（度）
+  \def\lenMN{18.64}                          % 实测：切线段 MN 从 M 向左下延伸长度
+
+  % ---- 关键点（全部由公式严格确定）----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：辅圆与椭圆中心 O
+  \ZXpt{F}{({\Ox+\c}, \Oy)}                  % 公式：右焦点 F = (Ox+c, Oy)
+  \ZXpt{F1}{({\Ox-\c}, \Oy)}                 % 公式：左焦点 F1 = (Ox-c, Oy)
+  \ZXpt{M}{({\Ox+\a*cos(\thM)}, {\Oy+\a*sin(\thM)})} % 公式：辅圆上动点 M
+  \pgfmathsetmacro{\Mx}{\Ox+\a*cos(\thM)}    % 公式：点 M 的 x 坐标
+  \pgfmathsetmacro{\My}{\Oy+\a*sin(\thM)}    % 公式：点 M 的 y 坐标
+  \pgfmathsetmacro{\Fx}{\Ox+\c}              % 公式：点 F 的 x 坐标
+  \pgfmathsetmacro{\Fy}{\Oy}                 % 公式：点 F 的 y 坐标
+  \pgfmathsetmacro{\Fpx}{\Ox-\c}             % 公式：点 F1 的 x 坐标
+  \pgfmathsetmacro{\Fpy}{\Oy}                % 公式：点 F1 的 y 坐标
+  \pgfmathsetmacro{\Qx}{2*\Mx-\Fx}           % 公式：对称点 Q 的 x 坐标 (MQ=FM)
+  \pgfmathsetmacro{\Qy}{2*\My-\Fy}           % 公式：对称点 Q 的 y 坐标
+  \ZXpt{Q}{(\Qx, \Qy)}                       % 公式：Q = 2M - F
+  % 法向量 n = M - F；P = F1 + s*(Q - F1) 满足 (P - M) . (M - F) = 0
+  \pgfmathsetmacro{\nx}{\Mx-\Fx}             % 公式：法线方向 x 分量
+  \pgfmathsetmacro{\ny}{\My-\Fy}             % 公式：法线方向 y 分量
+  \pgfmathsetmacro{\sP}{((\Mx-\Fpx)*\nx + (\My-\Fpy)*\ny)/((\Qx-\Fpx)*\nx + (\Qy-\Fpy)*\ny)} % 公式：交点参数 s
+  \pgfmathsetmacro{\Px}{\Fpx + \sP*(\Qx-\Fpx)} % 公式：切点 P 的 x 坐标
+  \pgfmathsetmacro{\Py}{\Fpy + \sP*(\Qy-\Fpy)} % 公式：切点 P 的 y 坐标
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：切点 P = F1Q ∩ MN
+  % 切线左下方向单位向量 u = (ny, -nx)/|n|
+  \pgfmathsetmacro{\nlen}{sqrt(\nx*\nx + \ny*\ny)} % 公式：|FM|
+  \pgfmathsetmacro{\ux}{\ny/\nlen}           % 公式：切线方向单位向量 x
+  \pgfmathsetmacro{\uy}{-\nx/\nlen}          % 公式：切线方向单位向量 y
+  \ZXpt{N}{({\Mx+\lenMN*\ux}, {\My+\lenMN*\uy})} % 公式：切线左下端点 N
+
+  % ---- 线条 ----
+  % 辅助虚线圆 O(a) 与粗实线椭圆
+  \draw[zx main, zx dash] (O) circle (\a);   % 公式：辅助圆，半径 \a
+  \draw[zx thick] (O) ellipse [x radius=\a, y radius=\b]; % 公式：椭圆 (a, b)
+  % 长轴水平直径与作图线段
+  \draw[zx main] ({\Ox-\a}, \Oy) -- ({\Ox+\a}, \Oy); % 公式：长轴水平直径
+  \draw[zx main] (O) -- (M);                 % 公式：半径 OM
+  \draw[zx main] (F) -- (Q);                 % 公式：垂线 FQ（含 FM、MQ）
+  \draw[zx main] (F1) -- (Q);                % 公式：直线 F1Q（含 F1P、PQ）
+  \draw[zx main] (F) -- (P);                 % 公式：焦半径 FP
+  \draw[zx main] (M) -- (N);                 % 公式：切线 MN
+
+  % ---- 直角记号（M 处 ∠PMQ）----
+  \def\rtSz{1.15}                            % 实测：M 处直角方框边长
+  \draw[zx thin] ($(M)!\rtSz mm!(N)$) -- ($($(M)!\rtSz mm!(N)$) + ($(M)!\rtSz mm!(Q)$) - (M)$) -- ($(M)!\rtSz mm!(Q)$); % 公式：直角符号 ∠PMQ
+
+  % ---- 等长记号（PF 与 PQ 上的双短斜线）----
+  \def\tkPosF{0.44}                          % 实测：PF 上等长记号沿 F->P 比例
+  \def\tkPosQ{0.60}                          % 实测：PQ 上等长记号沿 P->Q 比例
+  \def\tkHalf{0.55}                          % 实测：短斜线半长（mm）
+  \def\tkGap{0.22}                           % 实测：双短斜线半间距（mm）
+  \coordinate (KF) at ($(F)!\tkPosF!(P)$);   % 公式：PF 上双短斜线中心
+  \coordinate (KQ) at ($(P)!\tkPosQ!(Q)$);   % 公式：PQ 上双短斜线中心
+  \draw[zx thin] ($(KF)+(-0.55,-0.02)+(-0.08,0.20)$) -- ($(KF)+(0.55,0.02)+(-0.08,0.20)$); % 实测：PF 等长斜线 1
+  \draw[zx thin] ($(KF)+(-0.55,-0.02)+(0.08,-0.20)$) -- ($(KF)+(0.55,0.02)+(0.08,-0.20)$); % 实测：PF 等长斜线 2
+  \draw[zx thin] ($(KQ)+(-0.35,-0.45)+(-0.18,0.14)$) -- ($(KQ)+(0.35,0.45)+(-0.18,0.14)$); % 实测：PQ 等长斜线 1
+  \draw[zx thin] ($(KQ)+(-0.35,-0.45)+(0.18,-0.14)$) -- ($(KQ)+(0.35,0.45)+(0.18,-0.14)$); % 实测：PQ 等长斜线 2
+
+  % ---- P 处三个角弧（∠F1PN、∠FPM、∠QPM）----
+  \def\arcL{2.05}                            % 实测：P 左侧 ∠F1PN 角弧半径
+  \def\arcR{2.25}                            % 实测：P 右侧 ∠FPM、∠QPM 角弧半径
+  \pgfmathsetmacro{\angF}{atan2(\Fy-\Py, \Fx-\Px)}     % 公式：射线 PF 极角
+  \pgfmathsetmacro{\angM}{atan2(\My-\Py, \Mx-\Px)}     % 公式：射线 PM 极角
+  \pgfmathsetmacro{\angQ}{atan2(\Qy-\Py, \Qx-\Px)}     % 公式：射线 PQ 极角
+  \pgfmathsetmacro{\angFone}{atan2(\Fpy-\Py, \Fpx-\Px)}% 公式：射线 PF1 极角
+  \pgfmathsetmacro{\angN}{atan2(\My+\lenMN*\uy-\Py, \Mx+\lenMN*\ux-\Px)} % 公式：射线 PN 极角
+  \draw[zx thin] ($(P)+({\angFone}:\arcL)$) arc ({\angFone}:{\angN+360}:\arcL); % 公式：∠F1PN 角弧
+  \draw[zx thin] ($(P)+({\angQ}:\arcR)$) arc ({\angQ}:{\angF}:\arcR);         % 公式：∠FPM 与 ∠QPM 角弧
+
+  % ---- 标注（位置照原图实测中心；无圆点记号）----
+  \node[zx label] at (10.20, 18.33) {$F_1$};     % 实测：F_1 标在 F1 点上方
+  \node[zx label] at (17.57, 18.25) {$O$};       % 实测：O 标在 O 点上方
+  \node[zx label] at (24.93, 18.08) {$F$};       % 实测：F 标在 F 点上方
+  \node[zx label] at (33.11, 8.68) {$M(M')$};    % 实测：M(M') 标在 M 点右方（已对准原图字框）
+  \node[zx label] at (19.35, 8.05) {$P$};        % 实测：P 标在 P 点左上方（避开角弧与 F1Q）
+  \node[zx label] at (32.30, 2.37) {$Q$};        % 实测：Q 标在 Q 点右方（已对准原图字框）
+  \node[zx label] at (9.48, 2.58) {$N$};         % 实测：N 标在 N 端左下方
+\end{tikzpicture}

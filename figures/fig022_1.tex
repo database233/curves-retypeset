@@ -1,0 +1,62 @@
+%% 图 22.1　《形形色色的曲线》　扫描 PDF p.42 ／ 原书第 34 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图22.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 53.9 × 48.8 mm（不含图注），原点在 orig.png 左下角。
+%% 排版提示：1:1 墨迹净宽约 45.05 mm，超出 sec_022.tex 既有 0.42\textwidth (42.84 mm)，待总编裁决版式或缩放，暂未强塞或擅改版式。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{25.82}                             % 实测：定圆圆心与坐标原点 O 横坐标
+  \def\Oy{22.69}                             % 实测：坐标原点 O 纵坐标
+  \def\r{8.58}                               % 实测：动圆半径 r（定圆半径 2r = 17.16 mm）
+  \def\h{2.30}                               % 实测：定长 CN = h (h < r)
+  \def\thDeg{54.55}                          % 实测：圆心角 theta = angle(AOB)（由 B(35.71, 36.58) 实测）
+  \def\radTh{2.45}                           % 实测：O 处 theta 角弧半径（避让字标 theta） (mm)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：定圆圆心与原点 O
+  \ZXpt{A}{({\Ox + 2*\r}, \Oy)}              % 公式：定圆与 x 轴正半轴交点 A(2r, 0)
+  \ZXpt{C}{({\Ox + \r*cos(\thDeg)}, {\Oy + \r*sin(\thDeg)})}       % 公式：动圆圆心 C(r cos theta, r sin theta)
+  \ZXpt{B}{({\Ox + 2*\r*cos(\thDeg)}, {\Oy + 2*\r*sin(\thDeg)})}   % 公式：两圆切点 B(2r cos theta, 2r sin theta)
+  \ZXpt{M}{({\Ox + 2*\r*cos(\thDeg)}, \Oy)}                        % 公式：射线 CN 与动圆交点 M(2r cos theta, 0)
+  \ZXpt{N}{({\Ox + (\r+\h)*cos(\thDeg)}, {\Oy + (\r-\h)*sin(\thDeg)})} % 公式：动圆内部点 N((r+h)cos theta, (r-h)sin theta)
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头）
+  \draw[zx main, ->] (4.40, \Oy) -- (49.45, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.19) -- (\Ox, 45.30);        % 实测：y 轴上下端点
+
+  % 定圆 O（半径 2r）与动圆 C（半径 r）
+  \draw[zx thick] (O) circle ({2*\r});                   % 公式：定圆 O（半径 2r）
+  \draw[zx main] (C) circle (\r);                        % 公式：动圆 C（半径 r）
+
+  % 半径 CB、线段 NM 与三条向径矢量 OC, CN, ON（箭头紧靠实心圆点外缘）
+  \draw[zx thin] (C) -- (B);                             % 公式：动圆半径 CB
+  \draw[zx thin] (N) -- (M);                             % 公式：线段 NM（CM 之余段）
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (C);       % 原图：向量 OC（带箭头）
+  \draw[zx main, -{Stealth[length=1.10mm, width=0.80mm]}, shorten >=0.46mm] (C) -- (N); % 原图：向量 CN（短段配精简箭头使箭杆与箭尖清晰分明）
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (N);       % 原图：向量 ON（带箭头）
+
+  % theta 角弧（从 x 轴正半轴逆时针至 OC，带箭头）
+  \draw[zx thin, ->] ({\Ox + \radTh}, \Oy) arc (0:\thDeg:\radTh); % 公式：theta 角弧
+
+  % ---- 点记号（O, C, N, B 为实心点，C/N 略小以留出 CN 箭头茎干；A 为空心圆圈；M 无点）----
+  \foreach \P in {O, B} {
+    \node[zx dot] at (\P) {};                            % 原图：O, B 为实心圆点
+  }
+  \foreach \P in {C, N} {
+    \node[zx dot, minimum size=0.76mm] at (\P) {};       % 实测：C, N 点适度微调尺寸以显露 CN 清晰箭头
+  }
+  \node[zx odot] at (A) {};                              % 原图：A 为空心小圆圈
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (24.63, 43.91) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (36.47, 38.74) {$B$};               % 实测：切点 B 右上方
+  \node[zx label] at (29.76, 31.67) {$C$};               % 实测：圆心 C 左上方
+  \node[zx label] at (33.97, 28.48) {$N$};               % 实测：动点 N 右上方
+  \node[zx label] at (29.45, 24.02) {$\theta$};          % 实测：theta 角弧外侧白隙中
+  \node[zx label] at (24.09, 21.05) {$O$};               % 实测：原点 O 左下方
+  \node[zx label] at (36.34, 20.92) {$M$};               % 实测：M 点下方
+  \node[zx label] at (44.37, 20.79) {$A$};               % 实测：A 点右下方
+  \node[zx label] at (47.80, 20.91) {$x$};               % 实测：x 轴箭头下方
+\end{tikzpicture}

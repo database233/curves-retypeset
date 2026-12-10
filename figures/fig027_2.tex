@@ -1,0 +1,57 @@
+%% 图 27.2　《形形色色的曲线》　扫描 PDF p.52 ／ 原书第 44 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图27.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 80.9 × 41.2 mm（底端残留原图注“图 27.2”及背面透印作图时剔除），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Oy{25.45}                             % 拟合：左右两子图共用水平中心线纵坐标
+  \def\Oonex{14.45}                          % 拟合：左图 (m=2) 定圆圆心横坐标（联合配准居中）
+  \def\Rone{2.48}                            % 拟合：左图 (m=2) 定圆半径（按 1:1 比例拟合）
+  \def\Otwox{52.45}                          % 拟合：右图 (m=3/5) 定圆圆心横坐标（匹配内圆白心 52.48 mm）
+  \def\Rtwo{5.60}                            % 拟合：右图 (m=3/5) 定圆半径（按 1:1 比例拟合）
+
+  % ---- 关键点 ----
+  \ZXpt{O1}{(\Oonex, \Oy)}                               % 拟合：左图定圆圆心 O1
+  \ZXpt{C1}{({\Oonex + 3*\Rone}, \Oy)}                   % 公式：左图动圆圆心 C1(R+2R, 0)
+  \ZXpt{A1}{({\Oonex + \Rone}, \Oy)}                     % 公式：左图接触尖点 A1(R, 0)
+  \ZXpt{O2}{(\Otwox, \Oy)}                               % 拟合：右图定圆圆心 O2
+  \ZXpt{C2}{({\Otwox + 1.6*\Rtwo}, \Oy)}                 % 公式：右图动圆圆心 C2(R+0.6R, 0)
+  \ZXpt{A2}{({\Otwox + \Rtwo}, \Oy)}                     % 公式：右图右尖点 A2(R, 0)
+
+  % ---- 左图：m = 2（r = 2R）----
+  \draw[zx main] (O1) circle (\Rone);                    % 公式：定圆 O1（半径 R1）
+  \draw[zx thin] (C1) circle ({2*\Rone});                % 公式：动圆 C1（半径 2*R1）
+  % 外摆线 m=2（x = 3R cos(2t) - 2R cos(3t), y = 3R sin(2t) - 2R sin(3t)，t ∈ [0, 360°]）
+  \draw[zx thick]
+    plot[domain=0:360, samples=181, variable=\t]
+      ({\Oonex + \Rone*(3*cos(2*\t) - 2*cos(3*\t))},
+       {\Oy    + \Rone*(3*sin(2*\t) - 2*sin(3*\t))})
+    -- cycle;                                            % 公式：m=2 外摆线（尖点在 t=0/360）
+
+  % ---- 右图：m = 3/5（r = 0.6R）----
+  \draw[zx main] (O2) circle (\Rtwo);                    % 公式：定圆 O2（半径 R2）
+  \draw[zx thin] (C2) circle ({0.6*\Rtwo});              % 公式：动圆 C2（半径 0.6*R2）
+  % 外摆线 m=3/5（分 5 段绘制以保持 5 个尖点锐利：t ∈ [0, 360], [360, 720], ..., [1440, 1800]）
+  \draw[zx thick]
+    plot[domain=0:360, samples=91, variable=\t]
+      ({\Otwox + \Rtwo*(1.6*cos(0.6*\t) - 0.6*cos(1.6*\t))},
+       {\Oy    + \Rtwo*(1.6*sin(0.6*\t) - 0.6*sin(1.6*\t))})
+    -- plot[domain=360:720, samples=91, variable=\t]
+      ({\Otwox + \Rtwo*(1.6*cos(0.6*\t) - 0.6*cos(1.6*\t))},
+       {\Oy    + \Rtwo*(1.6*sin(0.6*\t) - 0.6*sin(1.6*\t))})
+    -- plot[domain=720:1080, samples=91, variable=\t]
+      ({\Otwox + \Rtwo*(1.6*cos(0.6*\t) - 0.6*cos(1.6*\t))},
+       {\Oy    + \Rtwo*(1.6*sin(0.6*\t) - 0.6*sin(1.6*\t))})
+    -- plot[domain=1080:1440, samples=91, variable=\t]
+      ({\Otwox + \Rtwo*(1.6*cos(0.6*\t) - 0.6*cos(1.6*\t))},
+       {\Oy    + \Rtwo*(1.6*sin(0.6*\t) - 0.6*sin(1.6*\t))})
+    -- plot[domain=1440:1800, samples=91, variable=\t]
+      ({\Otwox + \Rtwo*(1.6*cos(0.6*\t) - 0.6*cos(1.6*\t))},
+       {\Oy    + \Rtwo*(1.6*sin(0.6*\t) - 0.6*sin(1.6*\t))})
+    -- cycle;                                            % 公式：m=3/5 外摆线（5 个尖点）
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (32.30, 25.60) {$m=2$};             % 实测：左图右侧“m=2”中心
+  \node[zx label] at (70.50, 25.80) {$m=\dfrac{3}{5}$};  % 实测：右图右侧“m=3/5”中心
+\end{tikzpicture}

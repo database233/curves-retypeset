@@ -1,0 +1,11 @@
+%% 图 93.3　《形形色色的曲线》　扫描 PDF p.174 ／ 原书第 166 页
+%% 按 review/插图复刻标准.md（第七节 E 类：AI 重绘清稿转纯黑平滑矢量）复刻；复刻卡：review/复刻卡/图93.3.md
+%% 原图裁片 49.11 × 26.25 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (4.0, 0.7) rectangle (45.2, 23.3); % 原图：屏板、旋转对数螺线圆盘、灯泡及旋转箭头外接框
+  \ZXpt{Pleft}{(4.403, 1.016)}                       % 实测：外框左下锚点
+  \ZXpt{Pright}{(44.704, 22.860)}                    % 实测：外框右上角
+
+  % ---- 写实/装置底层：纯黑矢量重绘（含固定星孔狭槽屏板、6 螺带旋转圆盘、向左旋转箭头、带底座灯泡及外部光芒；0 位图）----
+  \node[anchor=south west, inner sep=0pt] at (4.403, 1.016) {\includegraphics{figures/trace/fig093_3.pdf}}; % 实测：对齐原图装置墨迹外框
+\end{tikzpicture}

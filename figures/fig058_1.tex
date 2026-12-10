@@ -1,0 +1,59 @@
+%% 图 58.1　《形形色色的曲线》　扫描 PDF p.110 ／ 原书第 102 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图58.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 44.4 × 37.7 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{30.05}                             % 拟合：原点 O 横坐标（fit 中位残差 0.081 mm）
+  \def\Oy{16.36}                             % 拟合：原点 O 纵坐标
+  \def\a{5.52}                               % 拟合：麦克劳林三等分角曲线参数 a（由 fit 5.592 兼顾全图 1:1 比例微调）
+  \def\tParam{0.80}                          % 实测：切点 D 的斜率参数 t = Y_D / (2a)（兼顾原图 D 与 M 位置）
+
+  % ---- 导出量（正文：抛物线 X = -Y^2/(4a) - 3a，过 D 的切线与垂线 OM 交于三等分角曲线上点 M）----
+  \pgfmathsetmacro{\xD}{\Ox - \a*(\tParam*\tParam + 3)}                         % 公式：D 点横坐标
+  \pgfmathsetmacro{\yD}{\Oy + 2*\a*\tParam}                                     % 公式：D 点纵坐标
+  \pgfmathsetmacro{\xM}{\Ox + \a*(\tParam*\tParam - 3)/(\tParam*\tParam + 1)}   % 公式：M 点横坐标
+  \pgfmathsetmacro{\yM}{\Oy + \a*\tParam*(\tParam*\tParam - 3)/(\tParam*\tParam + 1)} % 公式：M 点纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                          % 拟合：原点 O（F 关于准线对称点）
+  \ZXpt{B}{({\Ox - 2*\a}, \Oy)}                                                 % 公式：准线与 x 轴交点 B(-2a, 0)
+  \ZXpt{A}{({\Ox - 3*\a}, \Oy)}                                                 % 公式：抛物线顶点 A(-3a, 0)
+  \ZXpt{F}{({\Ox - 4*\a}, \Oy)}                                                 % 公式：抛物线焦点 F(-4a, 0)
+  \ZXpt{D}{(\xD, \yD)}                                                          % 公式：抛物线上切点 D
+  \ZXpt{M}{(\xM, \yM)}                                                          % 公式：垂足 M（DM ⊥ OM）
+
+  % ---- 线条 ----
+  % 1. 坐标轴 Ox、Oy（实线带箭头）与准线 By'（虚线，上端带箭头）
+  \draw[zx main, ->] (4.35, \Oy) -- (40.35, \Oy);                               % 实测：x 轴
+  \draw[zx main, ->] (\Ox, 1.30) -- (\Ox, 34.40);                               % 实测：y 轴
+  \draw[zx dash, ->] ({\Ox - 2*\a}, 1.25) -- ({\Ox - 2*\a}, 33.60);             % 实测：准线 By'（虚线带顶箭头）
+  % 2. 辅助抛物线 X = -Y^2/(4a) - 3a（虚线）
+  \draw[zx dash, smooth, domain=-11.35:11.15, samples=80, variable=\Y]
+    plot ({\Ox - \Y*\Y/(4*\a) - 3*\a}, {\Oy + \Y});                             % 公式：辅助抛物线
+  % 3. 麦克劳林三等分角曲线 x(x^2+y^2) = a(y^2-3x^2)（粗实线）
+  \draw[zx thick, smooth, domain=-3.38:3.70, samples=180, variable=\t]
+    plot ({\Ox + \a*(\t*\t - 3)/(\t*\t + 1)},
+          {\Oy + \a*\t*(\t*\t - 3)/(\t*\t + 1)});                               % 公式：麦克劳林三等分角曲线
+  % 4. 抛物线切线 DM 与垂线 OM（止于 D、M、O，无直角记号、无 BM）
+  \draw[zx main] (D) -- (M);                                                    % 公式：切线 DM
+  \draw[zx main] (O) -- (M);                                                    % 公式：垂线 OM
+
+  % ---- 关键点记号（原图仅 F、B、D、M 为实心黑点，A、O 无黑点）----
+  \node[zx dot] at (F) {};                                                      % 原图：实心黑点 F
+  \node[zx dot] at (B) {};                                                      % 原图：实心黑点 B
+  \node[zx dot] at (D) {};                                                      % 原图：实心黑点 D
+  \node[zx dot] at (M) {};                                                      % 原图：实心黑点 M
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (16.70, 32.10) {$y'$};                                     % 实测：准线 y' 标
+  \node[zx label] at (28.30, 33.00) {$y$};                                      % 实测：y 轴标
+  \node[zx label] at (12.65, 24.45) {$D$};                                      % 实测：切点 D 标
+  \node[zx label] at (8.00, 14.00) {$F$};                                       % 实测：焦点 F 标
+  \node[zx label] at (11.75, 14.20) {$A$};                                      % 实测：顶点 A 标
+  \node[zx label] at (20.70, 17.65) {$B$};                                      % 实测：准线交点 B 标
+  \node[zx label] at (32.20, 14.60) {$O$};                                      % 实测：原点 O 标
+  \node[zx label] at (38.60, 14.80) {$x$};                                      % 实测：x 轴标
+  \node[zx label] at (23.85, 8.25) {$M$};                                       % 实测：垂足 M 标
+\end{tikzpicture}

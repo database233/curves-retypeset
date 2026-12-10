@@ -7,39 +7,7 @@
 \end{minipage}\hfill
 \begin{minipage}[c]{0.44\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.82, >=Stealth, font=\footnotesize]
-    % 摆线尺度 r_scale = 1.05, theta in [0, pi]
-    \def\rs{1.05}
-    \coordinate (O) at (0, 0);
-    \coordinate (B) at ({\rs*pi}, 0);
-    \coordinate (A) at ({\rs*pi}, {-2*\rs});
-    % 点 M 取 theta = 1.45 rad
-    \coordinate (M) at ({\rs*(1.45 - sin(1.45 r))}, {-\rs*(1 - cos(1.45 r))});
-    \coordinate (N) at (0, {-\rs*(1 - cos(1.45 r))});
-
-    % 坐标轴（x 向右，y 向下）
-    \draw[->] (-0.3, 0) -- ({\rs*pi + 0.6}, 0) node[above left] {$x$};
-    \draw[->] (0, 0.3) -- (0, {-2*\rs - 0.4}) node[left] {$y$};
-    \node[above left] at (O) {$O$};
-
-    % 辅助虚线
-    \draw[dashed, mutedgray] (B) -- (A) node[midway, right, black] {$2r$};
-    \draw[dashed, mutedgray] (N) -- (M);
-
-    % 普通滑梯 OA（斜线）
-    \draw[thick] (O) -- (A);
-
-    % 摆线滑梯 OMA（参数方程精确绘制）
-    \draw[very thick, curveblue, smooth, domain=0:pi, samples=80]
-      plot ({\rs*(\x - sin(\x r))}, {-\rs*(1 - cos(\x r))});
-
-    % 点与标签
-    \fill (A) circle (1.4pt) node[below] {$A$};
-    \fill (B) circle (1.4pt) node[above] {$B$};
-    \fill (M) circle (1.4pt) node[below left, inner sep=1.5pt] {$M$};
-    \node[left] at (N) {$N$};
-    \node[below] at ($(O)!0.5!(B)$) {$\pi r$};
-  \end{tikzpicture}
+  \input{figures/fig013_1.tex}
   \captionof*{figure}{图 13.1}
 \end{minipage}
 

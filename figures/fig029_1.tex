@@ -1,0 +1,55 @@
+%% 图 29.1　《形形色色的曲线》　扫描 PDF p.55 ／ 原书第 47 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图29.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 43.3 × 34.2 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{7.75}                              % 拟合：极点（尖点）O 横坐标（fit 与圆心 C 左界联合取）
+  \def\Oy{16.00}                             % 拟合：极点（尖点）O 纵坐标（fit 与极轴平均纵坐标取）
+  \def\R{11.35}                              % 拟合：辅助圆 C 半径 R=2r（fit 与圆 C 直径实测联合取）
+  \def\th{47.2}                              % 实测：动径 OM 极角（度，由 M, N 空心圆心位置反求）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                               % 拟合：极点与尖点 O
+  \ZXpt{C}{({\Ox + \R}, \Oy)}                                                        % 公式：辅助圆圆心 C(R, 0)
+  \ZXpt{B}{({\Ox + \R*cos(\th)*cos(\th)}, {\Oy + \R*cos(\th)*sin(\th)})}             % 公式：C 在 OM 上垂足 B
+  \ZXpt{M}{({\Ox + \R*(1+cos(\th))*cos(\th)}, {\Oy + \R*(1+cos(\th))*sin(\th)})}     % 公式：三角板直角顶点（心脏线上点）M
+  \ZXpt{N}{({\Ox + \R*(1+cos(\th))}, {\Oy + \R*sin(\th)})}                           % 公式：矩形第 4 顶点（切点）N
+
+  % ---- 线条 ----
+  % 极轴（自尖点 O 起向右，带箭头，无刻度）
+  \draw[zx main, ->] (O) -- (38.27, \Oy);                % 实测：极轴起点 O 与箭头终点 38.27 mm
+
+  % 辅助圆 C（半径 R = 2r）
+  \draw[zx main] (C) circle (\R);                        % 公式：辅助圆 C
+
+  % 构造线段：OM、垂线 CB、切线 MN 与半径 CN（无直角记号）
+  \draw[zx thin] (O) -- (M);                             % 公式：射线 OM
+  \draw[zx thin] (C) -- (B);                             % 公式：垂线 CB
+  \draw[zx thin] (M) -- (N);                             % 公式：切线 MN
+  \draw[zx thin] (C) -- (N);                             % 公式：半径 CN
+
+  % 心脏线 rho = R(1 + cos theta)（在 t=180 尖点 O 处加密分段）
+  \draw[zx thick]
+    plot[domain=0:160, samples=91, variable=\t]
+      ({\Ox + \R*(1+cos(\t))*cos(\t)}, {\Oy + \R*(1+cos(\t))*sin(\t)})
+    -- plot[domain=160:180, samples=31, variable=\t]
+      ({\Ox + \R*(1+cos(\t))*cos(\t)}, {\Oy + \R*(1+cos(\t))*sin(\t)})
+    -- plot[domain=180:200, samples=31, variable=\t]
+      ({\Ox + \R*(1+cos(\t))*cos(\t)}, {\Oy + \R*(1+cos(\t))*sin(\t)})
+    -- plot[domain=200:360, samples=91, variable=\t]
+      ({\Ox + \R*(1+cos(\t))*cos(\t)}, {\Oy + \R*(1+cos(\t))*sin(\t)})
+    -- cycle;                                            % 公式：心脏线极坐标方程
+
+  % ---- 点记号（仅 M, N 为空心小圆圈；O, B, C 无点）----
+  \node[zx odot, minimum size=0.72mm] at (M) {};         % 原图：点 M 为空心小圆圈
+  \node[zx odot, minimum size=0.72mm] at (N) {};         % 原图：切点 N 为空心小圆圈
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (21.75, 32.01) {$M$};               % 实测：点 M 右上方
+  \node[zx label] at (12.00, 22.75) {$B$};               % 实测：垂足 B 左上方
+  \node[zx label] at (27.05, 22.18) {$N$};               % 实测：切点 N 下方
+  \node[zx label] at (6.55, 14.40) {$O$};                % 实测：尖点 O 左下方（原图 O 墨迹中心）
+  \node[zx label] at (18.74, 14.28) {$C$};               % 实测：圆心 C 下方
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+%% 图 74.3　《形形色色的曲线》　扫描 PDF p.139 ／ 原书第 131 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图74.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 28.5 × 26.8 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{3.50}                              % 拟合：环索线极点 O 横坐标（零转角拟合；扫描歪斜 0.69° < 3° 按 0° 画）
+  \def\Oy{8.52}                              % 拟合：环索线极点 O 纵坐标
+  \def\a{14.35}                              % 拟合：等腰直角三角形直角边 OA = AB = a
+  \def\tmin{-1.45}                           % 实测：环索线右下支截断参数 t
+  \def\tmax{1.74}                            % 实测：环索线右上支截断参数 t
+
+  % ---- 导出量（正文：顶角 ∠OAB = 90°，OA = AB = a，AE ⊥ OB，垂心 H 与直角顶点 A 重合）----
+  \pgfmathsetmacro{\Ax}{\Ox + \a}                                   % 公式：顶点 A（即垂心 H）横坐标
+  \pgfmathsetmacro{\By}{\Oy + \a}                                   % 公式：顶点 B 纵坐标
+  \pgfmathsetmacro{\Ex}{0.5*(\Ox + \Ax)}                            % 公式：高 AE 垂足（OB 中点）E 横坐标
+  \pgfmathsetmacro{\Ey}{0.5*(\Oy + \By)}                            % 公式：高 AE 垂足（OB 中点）E 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：极点 O
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：顶点 A（OA = a，环索线结点，与垂心 H 重合）
+  \ZXpt{H}{(\Ax, \Oy)}                       % 公式：垂心 H（顶角为直角时与 A 重合）
+  \ZXpt{B}{(\Ax, \By)}                       % 公式：顶点 B（AB = a，AB ⊥ OA）
+  \ZXpt{E}{(\Ex, \Ey)}                       % 公式：高 AE 垂足 E（OB 中点，AE ⊥ OB）
+
+  % ---- 曲线与线段 ----
+  % 1. 环索线（有理参数化 x = a·2t²/(t²+1), y = a·t(t²-1)/(t²+1)）
+  \draw[zx thick, domain=\tmin:\tmax, samples=160, variable=\t]
+    plot ({\Ox + \a*2*\t*\t/(\t*\t+1)}, {\Oy + \a*\t*(\t*\t-1)/(\t*\t+1)}); % 公式：环索线
+  % 2. 等腰直角三角形 OAB 及底边上的高 AE
+  \draw[zx main] (O) -- (A) -- (B) -- cycle;                        % 公式：等腰直角三角形 OAB
+  \draw[zx main] (A) -- (E);                                        % 公式：高 AE（恰与环索线上环在 A 处相切）
+
+  % ---- 关键点记号（原图仅 O、A 两处有实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A（即 H）
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (1.80, 8.00) {$O$};     % 实测：顶点 O 标
+  \node[zx label] at (18.00, 24.70) {$B$};   % 实测：顶点 B 标
+  \node[zx label] at (20.10, 8.60) {$A$};    % 实测：顶点 A 标
+  \node[zx label] at (17.85, 5.00) {$(H)$};  % 实测：垂心 (H) 标
+\end{tikzpicture}

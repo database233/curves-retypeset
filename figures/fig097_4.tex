@@ -1,0 +1,73 @@
+%% 图 97.4　《形形色色的曲线》　扫描 PDF p.181 ／ 原书第 173 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图97.4.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 35.6 × 32.8 mm（已切掉底部图注 4.49 mm），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{20.60}                             % 拟合：三角形顶点 A 横坐标（靠近点心 20.66）
+  \def\Ay{24.76}                             % 拟合：三角形顶点 A 纵坐标（靠近点心，兼顾 1:1 比例与六圆弧外廓）
+  \def\Bx{8.70}                              % 拟合：三角形底边左顶点 B 横坐标
+  \def\By{12.20}                             % 拟合：三角形底边左顶点 B 纵坐标
+  \def\Cx{22.85}                             % 拟合：三角形底边右顶点 C 横坐标
+  \def\Cy{12.00}                             % 拟合：三角形底边右顶点 C 纵坐标
+  \def\CDlen{8.55}                           % 拟合：延长段 CD 长度（满足 BC+CD=22.70>AB 与 AC+CD=21.55>AB，定宽 26.87 mm）
+
+  % ---- 导出量（第 97 节：依次以 B, A, C, B, A, C 为圆心作 6 条相接圆弧）----
+  \pgfmathsetmacro{\lenBC}{veclen(\Cx - \Bx, \Cy - \By)}   % 公式：边 BC 长
+  \pgfmathsetmacro{\lenAB}{veclen(\Ax - \Bx, \Ay - \By)}   % 公式：边 AB 长
+  \pgfmathsetmacro{\lenAC}{veclen(\Ax - \Cx, \Ay - \Cy)}   % 公式：边 AC 长
+  \pgfmathsetmacro{\thBC}{atan2(\Cy - \By, \Cx - \Bx)}     % 公式：射线 BC 方向角（度）
+  \pgfmathsetmacro{\thCB}{\thBC + 180}                     % 公式：射线 CB 方向角（度）
+  \pgfmathsetmacro{\thBA}{atan2(\Ay - \By, \Ax - \Bx)}     % 公式：射线 BA 方向角（度）
+  \pgfmathsetmacro{\thCA}{atan2(\Ay - \Cy, \Ax - \Cx)}     % 公式：射线 CA 方向角（度）
+  \pgfmathsetmacro{\thAB}{\thBA + 180}                     % 公式：射线 AB 延长方向角（度）
+  \pgfmathsetmacro{\thAC}{\thCA + 180}                     % 公式：射线 AC 延长方向角（度）
+  \pgfmathsetmacro{\Rone}{\lenBC + \CDlen}                 % 公式：圆弧 DE 半径 BD = BC + CD
+  \pgfmathsetmacro{\Rtwo}{\Rone - \lenAB}                  % 公式：圆弧 EF 半径 AE = BD - AB
+  \pgfmathsetmacro{\Rthree}{\lenAC + \Rtwo}                % 公式：圆弧 FG 半径 CF = AC + AE
+  \pgfmathsetmacro{\Rfour}{\Rthree - \lenBC}               % 公式：圆弧 GH 半径 BG = CF - BC
+  \pgfmathsetmacro{\Rfive}{\lenAB + \Rfour}                % 公式：圆弧 HK 半径 AH = AB + BG
+  \pgfmathsetmacro{\Rsix}{\Rfive - \lenAC}                 % 公式：圆弧 KD 半径 CK = AH - AC（等于 CD）
+
+  % ---- 关键点 ----
+  \ZXpt{A}{(\Ax, \Ay)}                                     % 拟合：顶点 A
+  \ZXpt{B}{(\Bx, \By)}                                     % 拟合：顶点 B
+  \ZXpt{C}{(\Cx, \Cy)}                                     % 拟合：顶点 C
+  \ZXpt{D}{({\Cx + \CDlen*cos(\thBC)}, {\Cy + \CDlen*sin(\thBC)})}    % 公式：BC 延长线上起点 D
+  \ZXpt{E}{({\Bx + \Rone*cos(\thBA)}, {\By + \Rone*sin(\thBA)})}     % 公式：圆弧 DE 与 BA 延长线交点
+  \ZXpt{F}{({\Ax + \Rtwo*cos(\thCA)}, {\Ay + \Rtwo*sin(\thCA)})}     % 公式：圆弧 EF 与 CA 延长线交点
+  \ZXpt{G}{({\Cx + \Rthree*cos(\thCB)}, {\Cy + \Rthree*sin(\thCB)})}  % 公式：圆弧 FG 与 CB 延长线交点
+  \ZXpt{H}{({\Bx + \Rfour*cos(\thAB)}, {\By + \Rfour*sin(\thAB)})}   % 公式：圆弧 GH 与 AB 延长线交点
+  \ZXpt{K}{({\Ax + \Rfive*cos(\thAC)}, {\Ay + \Rfive*sin(\thAC)})}   % 公式：圆弧 HK 与 AC 延长线交点
+
+  % ---- 三条直线延伸线（中实线，无箭头）----
+  \draw[zx main] (H) -- (E);                               % 公式：直线 AB 延至 H、E
+  \draw[zx main] (G) -- (D);                               % 公式：直线 BC 延至 G、D
+  \draw[zx main] (F) -- (K);                               % 公式：直线 AC 延至 F、K
+
+  % ---- 六段依次相接的圆弧组成定宽闭合曲线（粗实线）----
+  \draw[zx thick]
+    (D) arc[start angle=\thBC, end angle=\thBA, radius=\Rone]       % 公式：以 B 为心、BD 为半径弧 DE
+        arc[start angle=\thBA, end angle=\thCA, radius=\Rtwo]       % 公式：以 A 为心、AE 为半径弧 EF
+        arc[start angle=\thCA, end angle=\thCB, radius=\Rthree]     % 公式：以 C 为心、CF 为半径弧 FG
+        arc[start angle=\thCB, end angle=\thAB, radius=\Rfour]      % 公式：以 B 为心、BG 为半径弧 GH
+        arc[start angle=\thAB, end angle=\thAC, radius=\Rfive]      % 公式：以 A 为心、AH 为半径弧 HK
+        arc[start angle=\thAC, end angle=\thBC+360, radius=\Rsix];  % 公式：以 C 为心、CK 为半径弧 KD
+
+  % ---- 关键点实心点（原图 A, B, C 3 处）----
+  \node[zx dot] at (A) {};
+  \node[zx dot] at (B) {};
+  \node[zx dot] at (C) {};
+
+  % ---- 标注（共 9 处，位置照原图实测中心）----
+  \node[zx label] at (20.35, 31.35) {$F$};                 % 实测
+  \node[zx label] at (25.10, 30.00) {$E$};                 % 实测
+  \node[zx label] at (19.70, 22.95) {$A$};                 % 实测
+  \node[zx label] at (3.45, 12.10) {$G$};                  % 实测
+  \node[zx label] at (10.05, 10.75) {$B$};                 % 实测
+  \node[zx label] at (24.55, 13.70) {$C$};                 % 实测
+  \node[zx label] at (32.58, 12.00) {$D$};                 % 实测
+  \node[zx label] at (4.35, 8.45) {$H$};                   % 实测
+  \node[zx label] at (24.95, 2.35) {$K$};                  % 实测
+\end{tikzpicture}

@@ -1,0 +1,63 @@
+%% 图 46.2　《形形色色的曲线》　扫描 PDF p.88 ／ 原书第 80 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图46.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 48.4 × 32.4 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{28.95}                             % 实测：第一段圆弧圆心 A 横坐标
+  \def\Ay{4.20}                              % 实测：圆心 A 纵坐标
+  \def\hAB{9.55}                             % 实测：AB 竖直间距
+  \def\wBC{5.10}                             % 实测：BC 水平间距
+  \def\hCD{4.70}                             % 实测：CD 竖直间距（与 r4 = wBC 配合使 P4 落在 AB 线上）
+  \def\rOne{24.45}                           % 实测：第一段圆弧半径（圆心 A）
+  \def\rFive{3.35}                           % 实测：第五段内卷收尾小圆弧半径（圆心为无标黑点 E）
+  \def\angEnd{116.0}                         % 实测：第五段小圆弧收尾极角（度）
+
+  % ---- 导出量（各段 90° 圆弧光滑相切递推）----
+  \pgfmathsetmacro{\By}{\Ay+\hAB}            % 公式：圆心 B 纵坐标
+  \pgfmathsetmacro{\Cx}{\Ax+\wBC}            % 公式：圆心 C 横坐标
+  \pgfmathsetmacro{\Dy}{\By-\hCD}            % 公式：圆心 D 纵坐标
+  \pgfmathsetmacro{\rTwo}{\rOne-\hAB}        % 公式：第二段圆弧半径 r2 = r1 - AB = 14.90
+  \pgfmathsetmacro{\rThree}{\rTwo-\wBC}      % 公式：第三段圆弧半径 r3 = r2 - BC = 9.80
+  \pgfmathsetmacro{\rFour}{\rThree-\hCD}     % 公式：第四段圆弧半径 r4 = r3 - CD = 5.10
+  \pgfmathsetmacro{\Ex}{\Cx-\rFour+\rFive}   % 公式：第五段圆弧圆心 E 横坐标（E 在 DP4 上）
+
+  % ---- 关键点 ----
+  \ZXpt{A}{(\Ax, \Ay)}                       % 实测：圆心 A
+  \ZXpt{B}{(\Ax, \By)}                       % 公式：圆心 B
+  \ZXpt{C}{(\Cx, \By)}                       % 公式：圆心 C
+  \ZXpt{D}{(\Cx, \Dy)}                       % 公式：圆心 D
+  \ZXpt{E}{(\Ex, \Dy)}                       % 公式：第五段圆弧圆心（原图无标黑点）
+  \ZXpt{P0}{({\Ax-\rOne}, \Ay)}              % 公式：第一段弧起点（距 A 为 r1）
+  \ZXpt{P1}{(\Ax, {\Ay+\rOne})}              % 公式：第一、二段弧衔接点
+  \ZXpt{P2}{({\Ax+\rTwo}, \By)}              % 公式：第二、三段弧衔接点
+  \ZXpt{P3}{(\Cx, {\By-\rThree})}            % 公式：第三、四段弧衔接点
+  \ZXpt{P4}{({\Cx-\rFour}, \Dy)}             % 公式：第四、五段弧衔接点
+
+  % ---- 线条 ----
+  % 1. 五条衔接半径辅助虚线（全为虚线）
+  \draw[zx dash] (P0) -- (A);                % 公式：水平底虚线 P0A
+  \draw[zx dash] (A) -- (P1);                % 公式：竖直虚线 AP1（过 B）
+  \draw[zx dash] (B) -- (P2);                % 公式：水平虚线 BP2（过 C）
+  \draw[zx dash] (C) -- (P3);                % 公式：竖直虚线 CP3（过 D）
+  \draw[zx dash] (D) -- (P4);                % 公式：水平虚线 DP4（过 E）
+  % 2. 光滑连接的五段圆弧螺旋（圆心顺次为 A, B, C, D, E）
+  \draw[zx thick]
+    (P0) arc[start angle=180, end angle=90, radius=\rOne]
+         arc[start angle=90, end angle=0, radius=\rTwo]
+         arc[start angle=0, end angle=-90, radius=\rThree]
+         arc[start angle=-90, end angle=-180, radius=\rFour]
+         arc[start angle=180, end angle=\angEnd, radius=\rFive]; % 公式：五段光滑圆弧
+
+  % ---- 关键点记号（5 个实心黑点：A, B, C, D 及第 5 个无标圆心 E）----
+  \foreach \pt in {A, B, C, D, E} {
+    \node[zx dot] at (\pt) {};               % 原图：5 个圆心皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (28.50, 2.20) {$A$};    % 实测：点 A 下方
+  \node[zx label] at (27.30, 14.00) {$B$};   % 实测：点 B 左侧
+  \node[zx label] at (34.00, 15.60) {$C$};   % 实测：点 C 上方
+  \node[zx label] at (35.50, 9.30) {$D$};    % 实测：点 D 右侧
+\end{tikzpicture}

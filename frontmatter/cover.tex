@@ -20,45 +20,74 @@
   \begin{scope}[shift={(current page.south west)}, x=1cm, y=1cm]
     \clip (0, 0) rectangle (13.0, 18.4);
 
-    % 2. 巨型亮草绿鹦鹉螺对数螺线（单条主螺线略粗 + 单向 C 形气室隔壁）
-    \coordinate (naut) at (10.10, 16.05);
-    \begin{scope}[shift={(naut)}]
-      % 单条外延主螺线：r(t) = 0.0685 * exp(0.1685 * t)，顺时针角度 t
-      \draw[line width=2.85pt, origcovergreen, line cap=round, smooth, domain=1.0:28.9, samples=440]
-        plot ({0.0685 * exp(0.1685*\x) * cos(\x r)}, {-0.0685 * exp(0.1685*\x) * sin(\x r)});
+    % 2. 书名下的两条深色细线（先画，鹦鹉螺压在上面，与原书相同）
+    \draw[line width=0.9pt, origcoverdark] (0.52, 12.45) -- (6.86, 12.45);
+    \draw[line width=0.9pt, origcoverdark] (0.51, 10.4) -- (6.92, 10.4);
 
-      % 均匀密集的 C 形弧形气室隔壁：起于内圈单螺线、顺时针微弓后平滑扫掠接至外圈单螺线
-      \foreach \k in {0,...,49} {
-        \pgfmathsetmacro{\th}{10.2 + \k * 0.345}
-        \pgfmathsetmacro{\rOut}{0.0685 * exp(0.1685*\th)}
-        \pgfmathsetmacro{\rIn}{0.0685 * exp(0.1685*(\th - 2*pi))}
-        \pgfmathsetmacro{\thIn}{\th}
-        \pgfmathsetmacro{\thMid}{\th + 0.22}
-        \pgfmathsetmacro{\thOut}{\th - 0.04}
-        \pgfmathsetmacro{\rMid}{0.42*\rOut + 0.58*\rIn}
-        \pgfmathsetmacro{\xIn}{\rIn * cos(\thIn r)}
-        \pgfmathsetmacro{\yIn}{-\rIn * sin(\thIn r)}
-        \pgfmathsetmacro{\xMid}{\rMid * cos(\thMid r)}
-        \pgfmathsetmacro{\yMid}{-\rMid * sin(\thMid r)}
-        \pgfmathsetmacro{\xOut}{\rOut * cos(\thOut r)}
-        \pgfmathsetmacro{\yOut}{-\rOut * sin(\thOut r)}
-        \draw[line width=1.55pt, origcovergreen, line cap=round]
-          (\xIn, \yIn) .. controls (\xMid, \yMid) .. (\xOut, \yOut);
-      }
+    % 3. 鹦鹉螺：主螺线为分段对数螺线 r = a e^{b t}（顺时针，t 为弧度），
+    %    内、中、外三段各按原书封面拟合，相邻两段之间以 smoothstep 平滑过渡；
+    %    隔壁线（螺纹）34 条按原书封面逐条描出后拟合为光滑的三次贝塞尔曲线，两端顺切向接在主螺线上。
+    \begin{scope}[origcovergreen, line cap=round, line join=round]
+      \draw[line width=3.1pt, domain=3.0:13.5, samples=315, smooth] plot ({10.0530+0.01501*exp(0.2715*\x)*cos((\x-0.1152) r)}, {15.9911-0.01501*exp(0.2715*\x)*sin((\x-0.1152) r)});
+      \draw[line width=3.1pt, domain=13.5:15.5, samples=60, smooth] plot ({(1-((\x-13.5)/2.0)^2*(3-2*(\x-13.5)/2.0))*(10.0530+0.01501*exp(0.2715*\x)*cos((\x-0.1152) r))+((\x-13.5)/2.0)^2*(3-2*(\x-13.5)/2.0)*(10.0408+0.07528*exp(0.1658*\x)*cos((\x+0.1827) r))}, {(1-((\x-13.5)/2.0)^2*(3-2*(\x-13.5)/2.0))*(15.9911-0.01501*exp(0.2715*\x)*sin((\x-0.1152) r))+((\x-13.5)/2.0)^2*(3-2*(\x-13.5)/2.0)*(15.9871-0.07528*exp(0.1658*\x)*sin((\x+0.1827) r))});
+      \draw[line width=3.1pt, domain=15.5:20.5, samples=150, smooth] plot ({10.0408+0.07528*exp(0.1658*\x)*cos((\x+0.1827) r)}, {15.9871-0.07528*exp(0.1658*\x)*sin((\x+0.1827) r)});
+      \draw[line width=3.1pt, domain=20.5:22.5, samples=60, smooth] plot ({(1-((\x-20.5)/2.0)^2*(3-2*(\x-20.5)/2.0))*(10.0408+0.07528*exp(0.1658*\x)*cos((\x+0.1827) r))+((\x-20.5)/2.0)^2*(3-2*(\x-20.5)/2.0)*(9.8841+0.05947*exp(0.1745*\x)*cos((\x+0.2106) r))}, {(1-((\x-20.5)/2.0)^2*(3-2*(\x-20.5)/2.0))*(15.9871-0.07528*exp(0.1658*\x)*sin((\x+0.1827) r))+((\x-20.5)/2.0)^2*(3-2*(\x-20.5)/2.0)*(16.0141-0.05947*exp(0.1745*\x)*sin((\x+0.2106) r))});
+      \draw[line width=3.1pt, domain=22.5:28.9, samples=191, smooth] plot ({9.8841+0.05947*exp(0.1745*\x)*cos((\x+0.2106) r)}, {16.0141-0.05947*exp(0.1745*\x)*sin((\x+0.2106) r)});
+      \begin{scope}[line width=2.15pt]
+        \draw (11.267,18.398) .. controls (10.869,17.950) and (10.641,17.849) .. (10.713,17.208);
+        \draw (8.512,18.328) .. controls (8.537,17.715) and (8.822,17.223) .. (9.360,16.920);
+        \draw (9.328,18.328) .. controls (9.351,17.849) and (9.422,17.526) .. (9.788,17.200);
+        \draw (10.135,18.315) .. controls (10.022,17.909) and (10.069,17.659) .. (10.222,17.287);
+        \draw (7.849,18.334) .. controls (7.877,17.943) and (7.797,17.878) .. (7.976,17.471) .. controls (8.198,16.966) and (8.570,16.593) .. (9.149,16.621);
+        \draw (12.993,17.865) .. controls (12.898,17.992) and (12.337,17.876) .. (12.206,17.837) .. controls (11.678,17.679) and (11.480,17.326) .. (11.244,16.877);
+        \draw (7.351,17.446) .. controls (7.536,16.850) and (7.552,16.826) .. (8.038,16.405) .. controls (8.421,16.073) and (8.573,16.115) .. (9.044,16.255);
+        \draw (10.780,17.183) .. controls (10.255,17.060) and (9.905,16.937) .. (10.123,16.309);
+        \draw (10.085,17.276) .. controls (9.698,16.867) and (9.644,16.749) .. (9.966,16.259);
+        \draw (12.993,16.885) .. controls (12.490,17.010) and (11.909,16.746) .. (11.609,16.331);
+        \draw (11.164,16.950) .. controls (10.687,16.818) and (10.364,16.915) .. (10.260,16.288);
+        \draw (9.464,17.014) .. controls (9.464,16.551) and (9.447,16.412) .. (9.853,16.106);
+        \draw (11.529,16.501) .. controls (11.065,16.651) and (10.675,16.685) .. (10.406,16.194);
+        \draw (9.209,16.729) .. controls (9.253,16.140) and (9.148,15.977) .. (9.856,15.980);
+        \draw (11.712,15.940) .. controls (11.180,16.306) and (11.096,16.314) .. (10.503,16.048);
+        \draw (7.187,16.418) .. controls (7.438,16.162) and (7.410,16.004) .. (7.800,15.820) .. controls (8.237,15.614) and (8.669,15.608) .. (9.082,15.863);
+        \draw (12.993,15.891) .. controls (12.784,16.014) and (12.301,15.935) .. (12.094,15.850) .. controls (11.867,15.757) and (11.888,15.630) .. (11.708,15.449);
+        \draw (10.539,15.833) .. controls (11.072,15.934) and (11.340,15.653) .. (11.682,15.310);
+        \draw (9.925,15.885) .. controls (9.508,15.627) and (9.451,15.729) .. (9.072,15.896);
+        \draw (10.505,15.669) .. controls (11.096,15.384) and (11.170,15.185) .. (11.354,14.610);
+        \draw (9.162,15.674) .. controls (8.763,14.983) and (8.071,15.101) .. (7.439,15.327);
+        \draw (10.358,15.443) .. controls (10.784,15.014) and (10.874,14.729) .. (10.856,14.145);
+        \draw (9.321,15.471) .. controls (9.206,14.690) and (8.680,14.451) .. (7.958,14.562);
+        \draw (10.134,15.298) .. controls (10.475,14.657) and (10.566,14.434) .. (10.100,13.839);
+        \draw (9.654,15.279) .. controls (9.645,14.534) and (9.369,14.274) .. (8.705,14.021);
+        \draw (9.907,15.249) .. controls (10.181,14.394) and (10.047,14.409) .. (9.467,13.808);
+        \draw (11.404,14.679) .. controls (11.808,14.923) and (11.916,15.009) .. (12.411,14.951) .. controls (12.658,14.922) and (12.804,14.788) .. (12.991,14.775);
+        \draw (10.756,14.083) .. controls (11.274,14.075) and (11.306,14.434) .. (11.915,14.109) .. controls (12.862,13.604) and (12.984,12.114) .. (12.636,11.219);
+        \draw (10.244,13.872) .. controls (11.576,13.514) and (11.890,12.424) .. (11.331,11.245) .. controls (11.107,10.774) and (10.924,10.562) .. (10.661,10.148);
+        \draw (8.721,14.014) .. controls (8.775,13.810) and (8.964,13.741) .. (9.043,13.542) .. controls (9.356,12.752) and (9.310,12.253) .. (8.792,11.549);
+        \draw (9.601,13.800) .. controls (9.740,13.568) and (9.859,13.582) .. (10.042,13.310) .. controls (11.002,11.885) and (9.683,10.744) .. (8.683,9.868);
+        \draw (7.488,10.784) .. controls (6.998,10.519) and (6.655,10.501) .. (6.130,10.446);
+        \draw (10.045,16.295) .. controls (10.070,16.207) and (10.414,16.127) .. (10.383,16.026) .. controls (10.360,15.949) and (10.197,15.987) .. (10.141,15.975);
+        \draw (10.093,15.879) .. controls (10.217,15.344) and (9.644,15.423) .. (9.316,15.475);
+      \end{scope}
     \end{scope}
 
-    % 3. 左侧书名、双细线与出版社（位于螺线大弧上方）
-    \draw[line width=0.8pt, origcoverdark] (0.45, 12.66) -- (7.72, 12.66);
-    \draw[line width=0.8pt, origcoverdark] (0.45, 10.65) -- (7.38, 10.65);
+    % 4. 书名（白色粗黑体，扁宽）与出版社（深色黑体），逐字按原书封面实测位置放置
+    \node[inner sep=0pt, text=white] at (1.165, 13.534) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 形}};
+    \node[inner sep=0pt, text=white] at (2.860, 13.524) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 形}};
+    \node[inner sep=0pt, text=white] at (4.465, 13.552) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 色}};
+    \node[inner sep=0pt, text=white] at (6.135, 13.581) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 色}};
+    \node[inner sep=0pt, text=white] at (1.175, 11.450) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 的}};
+    \node[inner sep=0pt, text=white] at (2.890, 11.502) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 曲}};
+    \node[inner sep=0pt, text=white] at (4.574, 11.535) {\scalebox{1.474}[1.000]{\heiti\bfseries\fontsize{26.16pt}{26.16pt}\selectfont 线}};
+    \node[inner sep=0pt, text=origcoverdark] at (0.770, 9.571) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 上}};
+    \node[inner sep=0pt, text=origcoverdark] at (1.400, 9.590) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 海}};
+    \node[inner sep=0pt, text=origcoverdark] at (2.070, 9.585) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 教}};
+    \node[inner sep=0pt, text=origcoverdark] at (2.685, 9.561) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 育}};
+    \node[inner sep=0pt, text=origcoverdark] at (3.385, 9.590) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 出}};
+    \node[inner sep=0pt, text=origcoverdark] at (4.055, 9.571) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 版}};
+    \node[inner sep=0pt, text=origcoverdark] at (4.715, 9.566) {\scalebox{0.962}[1.000]{\heiti\fontsize{10.68pt}{10.68pt}\selectfont 社}};
 
-    \node[anchor=west, inner sep=0pt, text=white] at (0.46, 13.38)
-      {\scalebox{1.20}[0.89]{\songti\bfseries\fontsize{25.5}{27}\selectfont 形\hspace{0.23em}形\hspace{0.23em}色\hspace{0.23em}色}};
-    \node[anchor=west, inner sep=0pt, text=white] at (0.46, 11.42)
-      {\scalebox{1.20}[0.89]{\songti\bfseries\fontsize{25.5}{27}\selectfont 的\hspace{0.23em}曲\hspace{0.23em}线}};
-    \node[anchor=west, inner sep=0pt, text=origcoverdark] at (0.50, 9.75)
-      {\songti\fontsize{10.0}{11}\selectfont 上\hspace{0.44em}海\hspace{0.44em}教\hspace{0.44em}育\hspace{0.44em}出\hspace{0.44em}版\hspace{0.44em}社};
-
-    % 4. 中下部白色伪球面（对应第 79 节《曳物线与伪球面》：半支曳物线旋转曲面及其上的罗氏几何测地线）
+    % 5. 中下部白色伪球面（对应第 79 节《曳物线与伪球面》：半支曳物线旋转曲面及其上的罗氏几何测地线）
     \begin{scope}
       % 4.1 底部承托弧碗（圆润下探至 y=0.80，精确匹配 600dpi 原封面轮廓）
       \def\bowlPath{

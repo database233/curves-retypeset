@@ -12,38 +12,7 @@
 \begin{minipage}[t]{0.43\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
-    % 坐标系
-    \draw[->] (-1.35, 0) -- (1.45, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -0.25) -- (0, 1.85) node[left, font=\footnotesize] {$y$};
-    \node[below left, font=\footnotesize] at (0, 0) {$O$};
-    % 悬链线 y = 0.50 * cosh(x / 0.65)
-    \draw[very thick, curveblue, domain=-1.05:1.05, samples=60]
-      plot (\x, {0.50 * cosh(\x / 0.65)});
-    % 点 A(0, 0.50) 及水平向左拉力 AC
-    \coordinate (A) at (0, 0.50);
-    \coordinate (C) at (-0.65, 0.50);
-    \fill (A) circle (1.2pt) node[below left, font=\footnotesize] {$A$};
-    \draw[->, thick] (A) -- (C) node[below, font=\footnotesize] {$C$};
-    % 点 M(0.65, 0.50*cosh(1)=0.7715), 斜率 dy/dx = (0.50/0.65)*sinh(1) = 0.9040 => angle = 42.11 deg
-    \pgfmathsetmacro{\mx}{0.65}
-    \pgfmathsetmacro{\my}{0.50 * cosh(1.0)}
-    \pgfmathsetmacro{\slope}{(0.50/0.65) * sinh(1.0)}
-    \pgfmathsetmacro{\dx}{0.72}
-    \pgfmathsetmacro{\dy}{\slope * \dx}
-    \coordinate (M) at (\mx, \my);
-    \coordinate (D) at ({\mx + \dx}, \my);
-    \coordinate (E) at (\mx, {\my + \dy});
-    \coordinate (T) at ({\mx + \dx}, {\my + \dy});
-    \fill (M) circle (1.2pt) node[below, font=\footnotesize] {$M$};
-    % 向量 MD, ME, MT 及虚线框
-    \draw[->, thick] (M) -- (D) node[below, font=\footnotesize] {$D$};
-    \draw[->, thick] (M) -- (E) node[above, font=\footnotesize] {$E$};
-    \draw[->, thick] (M) -- (T) node[above right, font=\footnotesize] {$T$};
-    \draw[dashed, thin] (E) -- (T) -- (D);
-    % 角度 alpha
-    \pic[draw, angle radius=11pt, angle eccentricity=1.48, font=\scriptsize, "$\alpha$"] {angle=D--M--T};
-  \end{tikzpicture}
+  \input{figures/fig082_1.tex}
   \captionof*{figure}{图\ 82.1}
 \end{minipage}
 

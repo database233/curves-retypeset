@@ -1,0 +1,69 @@
+%% 图 2.2　《形形色色的曲线》　扫描 PDF p.11 ／ 原书第 3 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图2.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.937}                            % 拟合：圆心 O 的 x 坐标
+  \def\Oy{16.555}                            % 拟合：圆心 O 的 y 坐标
+  \def\R{15.350}                             % 拟合：圆纸片半径 R
+  \def\Fx{8.739}                             % 实测：焦点 F 的 x 坐标
+  \def\Fy{16.520}                            % 拟合：焦点 F 的 y 坐标
+  \pgfmathsetmacro{\Cx}{0.5*(\Ox+\Fx)}       % 公式：椭圆中心 C 的 x 坐标
+  \pgfmathsetmacro{\Cy}{0.5*(\Oy+\Fy)}       % 公式：椭圆中心 C 的 y 坐标
+  \pgfmathsetmacro{\a}{0.5*\R}               % 公式：椭圆半长轴 a = R/2 = 7.675
+  \pgfmathsetmacro{\c}{0.5*sqrt((\Ox-\Fx)*(\Ox-\Fx)+(\Oy-\Fy)*(\Oy-\Fy))} % 公式：半焦距 c = |OF|/2
+  \pgfmathsetmacro{\b}{sqrt(\a*\a-\c*\c)}    % 公式：椭圆半短轴 b = sqrt(a^2 - c^2)
+  \pgfmathsetmacro{\phiEll}{atan2(\Oy-\Fy, \Ox-\Fx)} % 公式：长轴倾角（度）
+
+  % ---- 关键点（供数学校验）----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：圆心（右焦点）O
+  \ZXpt{F}{(\Fx, \Fy)}                       % 拟合：左焦点 F
+  \ZXpt{C}{(\Cx, \Cy)}                       % 公式：椭圆中心 C
+  % 校验用两条代表折痕（th1=53.75°, th2=233.5°）的圆周点、中点与椭圆切点
+  \def\thOne{53.75}                          % 拟合：代表折痕 1 对应圆周点极角
+  \def\thTwo{233.50}                         % 拟合：代表折痕 2 对应圆周点极角
+  \pgfmathsetmacro{\Mox}{\Ox+\R*cos(\thOne)} % 公式：M1 的 x 坐标
+  \pgfmathsetmacro{\Moy}{\Oy+\R*sin(\thOne)} % 公式：M1 的 y 坐标
+  \ZXpt{M1}{(\Mox, \Moy)}                    % 公式：圆周点 M1
+  \pgfmathsetmacro{\Kox}{0.5*(\Mox+\Fx)}     % 公式：FM1 中点 K1 的 x 坐标
+  \pgfmathsetmacro{\Koy}{0.5*(\Moy+\Fy)}     % 公式：FM1 中点 K1 的 y 坐标
+  \ZXpt{K1}{(\Kox, \Koy)}                    % 公式：FM1 中点 K1
+  \pgfmathsetmacro{\sPone}{((\Kox-\Ox)*(\Mox-\Fx)+(\Koy-\Oy)*(\Moy-\Fy))/((\Mox-\Ox)*(\Mox-\Fx)+(\Moy-\Oy)*(\Moy-\Fy))} % 公式：切点 P1 参数
+  \ZXpt{P1}{({\Ox+\sPone*(\Mox-\Ox)}, {\Oy+\sPone*(\Moy-\Oy)})} % 公式：切点 P1 = OM1 ∩ l1
+  \pgfmathsetmacro{\Mtx}{\Ox+\R*cos(\thTwo)} % 公式：M2 的 x 坐标
+  \pgfmathsetmacro{\Mty}{\Oy+\R*sin(\thTwo)} % 公式：M2 的 y 坐标
+  \ZXpt{M2}{(\Mtx, \Mty)}                    % 公式：圆周点 M2
+  \pgfmathsetmacro{\Ktx}{0.5*(\Mtx+\Fx)}     % 公式：FM2 中点 K2 的 x 坐标
+  \pgfmathsetmacro{\Kty}{0.5*(\Mty+\Fy)}     % 公式：FM2 中点 K2 的 y 坐标
+  \ZXpt{K2}{(\Ktx, \Kty)}                    % 公式：FM2 中点 K2
+  \pgfmathsetmacro{\sPtwo}{((\Ktx-\Ox)*(\Mtx-\Fx)+(\Kty-\Oy)*(\Mty-\Fy))/((\Mtx-\Ox)*(\Mtx-\Fx)+(\Mty-\Oy)*(\Mty-\Fy))} % 公式：切点 P2 参数
+  \ZXpt{P2}{({\Ox+\sPtwo*(\Mtx-\Ox)}, {\Oy+\sPtwo*(\Mty-\Oy)})} % 公式：切点 P2 = OM2 ∩ l2
+
+  % ---- 外圆周 ----
+  \draw[zx main] (O) circle (\R);            % 拟合：圆形纸片外框
+
+  % ---- 22 条折痕弦（全部按 M_i F 垂直平分线截于圆 O 内的弦精确计算）----
+  \foreach \ang in {5.0, 29.5, 53.75, 78.75, 106.5, 130.5, 139.75, 152.0, 162.5, 170.25, 175.25, 180.75, 186.75, 190.75, 194.25, 199.25, 208.0, 217.75, 233.5, 251.25, 279.5, 308.25} { % 拟合：22 条折痕弦对应的圆周极角（度）
+    \pgfmathsetmacro{\mx}{\Ox+\R*cos(\ang)}  % 公式：圆周点 M_i 的 x 坐标
+    \pgfmathsetmacro{\my}{\Oy+\R*sin(\ang)}  % 公式：圆周点 M_i 的 y 坐标
+    \pgfmathsetmacro{\kx}{0.5*(\mx+\Fx)}     % 公式：FM_i 中点 x
+    \pgfmathsetmacro{\ky}{0.5*(\my+\Fy)}     % 公式：FM_i 中点 y
+    \pgfmathsetmacro{\mlen}{sqrt((\mx-\Fx)*(\mx-\Fx)+(\my-\Fy)*(\my-\Fy))} % 公式：|M_i F|
+    \pgfmathsetmacro{\nx}{(\mx-\Fx)/\mlen}   % 公式：单位法向量 n_x
+    \pgfmathsetmacro{\ny}{(\my-\Fy)/\mlen}   % 公式：单位法向量 n_y
+    \pgfmathsetmacro{\hh}{(\kx-\Ox)*\nx+(\ky-\Oy)*\ny} % 公式：弦心距 h
+    \pgfmathsetmacro{\half}{sqrt(\R*\R-\hh*\hh)} % 公式：半弦长
+    \pgfmathsetmacro{\hx}{\Ox+\hh*\nx}       % 公式：弦中点 x
+    \pgfmathsetmacro{\hy}{\Oy+\hh*\ny}       % 公式：弦中点 y
+    \draw[zx main] ({\hx-\half*\ny}, {\hy+\half*\nx}) -- ({\hx+\half*\ny}, {\hy-\half*\nx}); % 公式：折痕弦 l_i
+  }
+
+  % ---- 内包络椭圆（经 4 倍放大原图核实原书绘有光滑椭圆轮廓，纯黑）----
+  \draw[zx main, rotate around={\phiEll:(C)}] (C) ellipse [x radius=\a, y radius=\b]; % 公式：内包络椭圆 (a, b)
+
+  % ---- 点记号与标注 ----
+  \node[zx odot] at (F) {};                  % 原图：焦点 F 空心小圆圈
+  \node[zx odot] at (O) {};                  % 原图：圆心 O 空心小圆圈
+  \node[zx label] at (9.61, 14.52) {$F$};    % 实测：焦点标注 F
+  \node[zx label] at (19.05, 14.52) {$O$};   % 实测：圆心标注 O
+\end{tikzpicture}

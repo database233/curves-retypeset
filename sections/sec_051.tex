@@ -6,27 +6,7 @@
 \noindent
 \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.88, line cap=round, line join=round]
-    \coordinate (M) at (0, 0);
-    \coordinate (P) at (2.4, 0);
-    \coordinate (N) at (2.4, 1.7);
-
-    \draw[thick] (M) -- (P) -- (N);
-    \draw[very thick, curveblue] (M) -- (N);
-
-    % 直角标记
-    \draw ($(P)+(-0.16,0)$) -- ($(P)+(-0.16,0.16)$) -- ($(P)+(0,0.16)$);
-    % 夹角 alpha
-    \pic[draw, angle radius=0.45cm, angle eccentricity=1.38, "\scriptsize$\alpha$"] {angle=P--M--N};
-
-    % 顶点与边标注
-    \node[below left=-1pt, font=\scriptsize] at (M) {$M$};
-    \node[below right=-1pt, font=\scriptsize] at (P) {$P$};
-    \node[above right=-1pt, font=\scriptsize] at (N) {$N$};
-    \node[below, font=\scriptsize] at ($(M)!0.5!(P)$) {$dx$};
-    \node[right, font=\scriptsize] at ($(P)!0.5!(N)$) {$dy$};
-    \node[above left=-1pt, font=\scriptsize] at ($(M)!0.5!(N)$) {$ds$};
-  \end{tikzpicture}
+  \input{figures/fig051_1}
   \captionof*{figure}{图\ 51.1}
 \end{minipage}%
 \hfill
@@ -90,42 +70,7 @@
 \hfill
 \begin{minipage}[c]{0.45\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
-    \coordinate (O) at (0, 0);
-    \coordinate (T) at (1.5, 0);
-    \coordinate (M) at (2.1, 1.05);
-
-    % 坐标轴
-    \draw[->] (-0.4, 0) -- (3.1, 0) node[below, font=\scriptsize] {$x$};
-    \draw[->] (0, -0.45) -- (0, 1.9) node[left, font=\scriptsize] {$y$};
-    \node[below left=-1pt, font=\scriptsize] at (O) {$O$};
-
-    % 曲线（经 M 点，切线斜率为 1.75）
-    \draw[very thick, curveblue, domain=0.65:2.35, samples=60]
-      plot (\x, {0.55*(\x-1.2)^2 + 0.65*(\x-1.2) + 0.02});
-
-    % 极半径及其延长线
-    \draw[thick] (O) -- ($(O)!1.38!(M)$);
-    % 切线 MT 及其延长线
-    \draw[thick] (1.33, -0.3) -- (2.52, 1.785);
-
-    % 角度标注 theta, alpha, psi
-    \draw (0.45, 0) arc (0:26.565:0.45);
-    \node[font=\scriptsize] at (13.3:0.63) {$\theta$};
-
-    \draw (1.80, 0) arc (0:60.255:0.30);
-    \node[font=\scriptsize] at ($(T)+(30:0.45)$) {$\alpha$};
-
-    \draw ($(M)+(26.565:0.32)$) arc (26.565:60.255:0.32);
-    \node[font=\scriptsize] at ($(M)+(43:0.50)$) {$\psi$};
-
-    \draw ($(M)+(206.565:0.32)$) arc (206.565:240.255:0.32);
-    \node[font=\scriptsize] at ($(M)+(228:0.53)$) {$\psi$};
-
-    % 标点
-    \fill (M) circle (1.3pt) node[right=1pt, font=\scriptsize] {$M$};
-    \node[below right=-1pt, font=\scriptsize] at (T) {$T$};
-  \end{tikzpicture}
+  \input{figures/fig051_2}
   \captionof*{figure}{图\ 51.2}
 \end{minipage}
 
@@ -154,55 +99,7 @@
 \noindent
 \begin{minipage}[c]{0.39\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.86, line cap=round, line join=round]
-    \def\r{2.25}
-    \def\dr{1.35}
-    \def\angM{38}
-    \def\angN{86}
-    \coordinate (O) at (0, 0);
-    \coordinate (M) at (\angM:\r);
-    \coordinate (P) at (\angN:\r);
-    \coordinate (N) at (\angN:{\r+\dr});
-
-    % 射线 OM 及其延长线、ON
-    \draw[thick] (O) -- (\angM:{\r+0.82});
-    \draw[thick] (O) -- (N);
-
-    % 弧 MP 与弧 MN（含切线延长）
-    \draw[thick] (M) arc (\angM:\angN:\r);
-    \draw[very thick, curveblue] (M) .. controls ($(M)+(82:0.85)$) and (0.95, 3.15) .. (N);
-    \draw[thin] (M) -- ($(M)+(82:1.10)$);
-    \draw[thin, densely dashed] (M) -- (P);
-
-    \draw[thin, densely dotted] (M) -- ($(M)+(128:0.78)$);
-
-    % 直角符号
-    \coordinate (P1) at ($(P)+(\angN:0.14)$);
-    \coordinate (P2) at ($(P)+({\angN-90}:0.14)$);
-    \draw (P1) -- ($(P1)+({\angN-90}:0.14)$) -- (P2);
-
-    % 角度标注 dtheta, psi, pi/2 - psi
-    \draw (\angM:0.52) arc (\angM:\angN:0.52);
-    \node[font=\tiny] at (62:0.76) {$d\theta$};
-
-    \draw ($(M)+(\angM:0.34)$) arc (\angM:82:0.34);
-    \node[font=\tiny] at ($(M)+(60:0.52)$) {$\psi$};
-
-    \draw ($(M)+(82:0.40)$) arc (82:128:0.40);
-    \node[font=\tiny, fill=white, inner sep=0.3pt] at ($(M)+(108:0.68)$) {$\scriptscriptstyle\frac{\pi}{2}\!-\!\psi$};
-
-    % 点与标签
-    \fill (O) circle (1.2pt) node[below, font=\scriptsize] {$O$};
-    \fill (M) circle (1.2pt) node[below right=-1pt, font=\scriptsize] {$M$};
-    \fill (P) circle (1.2pt) node[left, font=\scriptsize] {$P$};
-    \fill (N) circle (1.2pt) node[above, font=\scriptsize] {$N$};
-
-    \node[left=-1pt, font=\scriptsize] at ($(O)!0.52!(P)$) {$\rho$};
-    \node[left=-1pt, font=\scriptsize] at ($(P)!0.5!(N)$) {$d\rho$};
-    \node[right=1pt, font=\scriptsize] at ($(O)!0.52!(M)$) {$\rho$};
-    \node[below, font=\scriptsize] at (62:{\r-0.24}) {$\rho\dd\theta$};
-    \node[above right=-1pt, font=\scriptsize] at (1.10, 2.95) {$ds$};
-  \end{tikzpicture}
+  \input{figures/fig051_3}
   \captionof*{figure}{图\ 51.3}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.58\textwidth}

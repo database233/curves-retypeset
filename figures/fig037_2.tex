@@ -1,0 +1,72 @@
+%% 图 37.2　《形形色色的曲线》　扫描 PDF p.69 ／ 原书第 61 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图37.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 45.0 × 39.8 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{23.23}                             % 实测：定圆圆心（原点）O 横坐标（圆周拟合）
+  \def\Oy{24.06}                             % 实测：定圆圆心（原点）O 纵坐标（坐标轴与点中心实测）
+  \def\R{5.58}                               % 实测：定圆 O 半径 R（圆周拟合）
+  \def\mR{13.15}                             % 实测：动圆 C 半径 mR（圆周拟合，中位残差 0.032 mm）
+  \def\mt{66.80}                             % 实测：接触角 ∠AON = mt（度，由 CO 方向实测）
+  \def\h{19.16}                              % 实测：动点距离 h = CM（由点 C、M 实测距离）
+  \def\axL{4.40}                             % 实测：x 轴左端点 x
+  \def\axR{40.47}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.02}                             % 实测：y 轴下端点 y
+  \def\ayT{36.32}                            % 实测：y 轴上端箭头尖端 y
+  \def\cHorizLen{7.15}                       % 实测：过 C 水平向右参考实线长度
+  \def\rAlpArc{1.65}                         % 实测：角 alpha 弧半径
+  \def\rBetaArc{4.50}                        % 实测：角 beta 弧半径
+
+  % ---- 导出角度 ----
+  \pgfmathsetmacro{\mval}{\mR/\R}            % 公式：半径比 m = (mR)/R > 1
+  \pgfmathsetmacro{\tdeg}{\mt/\mval}         % 公式：无滑动滚动角 t = ∠NCB = (mt)/m
+  \pgfmathsetmacro{\alp}{\mt-180}            % 公式：向量 OC 幅角 alpha = mt - 180
+  \pgfmathsetmacro{\bet}{\mt-\tdeg}          % 公式：向量 CM 幅角 beta = mt - t
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 实测：原点 O
+  \ZXpt{A}{({\Ox+\R}, \Oy)}                                                  % 公式：定圆与 +x 轴交点 A
+  \ZXpt{N}{({\Ox+\R*cos(\mt)}, {\Oy+\R*sin(\mt)})}                           % 公式：两圆内切点 N
+  \ZXpt{C}{({\Ox+(\mR-\R)*cos(\alp)}, {\Oy+(\mR-\R)*sin(\alp)})}             % 公式：动圆圆心 C
+  \ZXpt{B}{({\Ox+(\mR-\R)*cos(\alp)+\mR*cos(\bet)}, {\Oy+(\mR-\R)*sin(\alp)+\mR*sin(\bet)})} % 公式：动圆周上点 B
+  \ZXpt{M}{({\Ox+(\mR-\R)*cos(\alp)+\h*cos(\bet)}, {\Oy+(\mR-\R)*sin(\alp)+\h*sin(\bet)})}   % 公式：动点 M
+  \ZXpt{Ch}{({\Ox+(\mR-\R)*cos(\alp)+\cHorizLen}, {\Oy+(\mR-\R)*sin(\alp)})} % 实测：过 C 水平向右参考线端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                             % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                             % 实测：y 轴
+  % 2. 定圆 O 与 动圆 C（实线）
+  \draw[zx main] (O) circle (\R);                                            % 公式：定圆 O
+  \draw[zx main] (C) circle (\mR);                                           % 公式：动圆 C
+  % 3. 线段 ON，向量 OC、CM（过 B）、OM 及过 C 水平向右参考线
+  \draw[zx main] (O) -- (N);                                                 % 公式：半径 ON
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (C);                           % 公式：向量 OC
+  \draw[zx main, ->, shorten >=0.48mm] (C) -- (M);                           % 公式：向量 CM（过圆周点 B）
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (M);                           % 公式：向量 OM
+  \draw[zx main] (C) -- (Ch);                                                % 实测：过 C 水平向右参考实线
+  % 4. 角弧 alpha（由 +x 轴顺时针至 OC，带箭头）与 角弧 beta（由 Ch 逆时针至 CM，带箭头）
+  \draw[zx thin, ->, >={Stealth[length=1.05mm, width=0.6mm]}]
+    ($(O) + (0:\rAlpArc)$) arc[start angle=0, end angle=\alp, radius=\rAlpArc]; % 实测：角 alpha 弧
+  \draw[zx thin, ->, >={Stealth[length=1.05mm, width=0.6mm]}]
+    ($(C) + (0:\rBetaArc)$) arc[start angle=0, end angle=\bet, radius=\rBetaArc]; % 实测：角 beta 弧
+
+  % ---- 关键点记号（6 个实心黑点：O, A, N, C, B, M）----
+  \foreach \pt in {O, A, N, C, B, M} {
+    \node[zx dot] at (\pt) {};                                               % 原图：6 个点皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (21.50, 35.10) {$y$};                                   % 实测：y 轴顶端左侧
+  \node[zx label] at (39.10, 22.40) {$x$};                                   % 实测：x 轴右端下方
+  \node[zx label] at (21.90, 25.50) {$O$};                                   % 实测：原点 O 左上方
+  \node[zx label] at (25.90, 31.10) {$N$};                                   % 实测：切点 N 上方
+  \node[zx label] at (26.40, 22.50) {$A$};                                   % 实测：点 A 左下方
+  \node[zx label] at (33.80, 25.30) {$B$};                                   % 实测：点 B 右侧
+  \node[zx label] at (37.70, 28.40) {$M$};                                   % 实测：点 M 右侧
+  \node[zx label] at (19.70, 15.10) {$C$};                                   % 实测：点 C 下方
+  \node[zx label] at (24.20, 21.50) {$\alpha$};                              % 实测：角 alpha 弧右下方
+  \node[zx label] at (25.90, 18.90) {$\beta$};                               % 实测：角 beta 弧右侧
+\end{tikzpicture}

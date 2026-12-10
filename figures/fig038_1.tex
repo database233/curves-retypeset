@@ -1,0 +1,61 @@
+%% 图 38.1　《形形色色的曲线》　扫描 PDF p.70 ／ 原书第 62 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图38.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 92.6 × 27.8 mm（不含底部“图 38.1”图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\OxOne{12.44}                          % 拟合：(1) 三叶玫瑰线极点 O1 横坐标（fit 12.444）
+  \def\OyOne{16.77}                          % 拟合：(1) 三叶玫瑰线极点 O1 纵坐标（fit 16.771）
+  \def\aOne{9.28}                            % 拟合：(1) b=3 极径 a1（fit 9.2779）
+
+  \def\OxTwo{34.70}                          % 拟合：(2) 四叶玫瑰线极点 O2 横坐标（fit 34.702）
+  \def\OyTwo{16.23}                          % 拟合：(2) 四叶玫瑰线极点 O2 纵坐标（fit 16.229）
+  \def\aTwo{9.09}                            % 拟合：(2) b=2 极径 a2（fit 9.0866）
+
+  \def\OxThree{56.54}                        % 拟合：(3) 五叶玫瑰线极点 O3 横坐标（fit 56.544）
+  \def\OyThree{15.71}                        % 拟合：(3) 五叶玫瑰线极点 O3 纵坐标（fit 15.708）
+  \def\aThree{8.91}                          % 拟合：(3) b=5/3 极径 a3（fit 8.9058）
+
+  \def\OxFour{78.90}                         % 拟合：(4) 八叶玫瑰线极点 O4 横坐标（待 Q31-09 裁决，裁决前照原图轮廓拟合）
+  \def\OyFour{15.20}                         % 拟合：(4) 八叶玫瑰线极点 O4 纵坐标（同上）
+  \def\aFour{9.00}                           % 拟合：(4) 极径 a4（原图八叶等长瓣实测拟合）
+  \def\kFour{2.45}                           % 拟合：(4) 原图单瓣角宽系数 k（单瓣 ρ=a4*cos(k*u)，待 Q31-09 裁决）
+
+  % ---- 关键点（四幅曲线的极点与一瓣顶端）----
+  \ZXpt{O1}{(\OxOne, \OyOne)}                                                % 拟合：(1) 极点
+  \ZXpt{P1}{(\OxOne, {\OyOne-\aOne})}                                        % 公式：(1) 竖直下瓣顶端（θ=270°）
+  \ZXpt{O2}{(\OxTwo, \OyTwo)}                                                % 拟合：(2) 极点
+  \ZXpt{P2}{({\OxTwo+\aTwo*cos(45)}, {\OyTwo+\aTwo*sin(45)})}                % 公式：(2) 右上瓣顶端（θ=45°）
+  \ZXpt{O3}{(\OxThree, \OyThree)}                                            % 拟合：(3) 极点
+  \ZXpt{P3}{(\OxThree, {\OyThree-\aThree})}                                  % 公式：(3) 竖直下瓣顶端（θ=270°）
+  \ZXpt{O4}{(\OxFour, \OyFour)}                                              % 拟合：(4) 极点
+  \ZXpt{P4}{({\OxFour+\aFour}, \OyFour)}                                     % 公式：(4) 右水平瓣顶端（θ=0°）
+
+  % ---- 曲线（均用中粗线 zx thick）----
+  % (1) b = 3 三叶玫瑰线：ρ = a1 * sin(3θ), θ ∈ [0, 180°]
+  \draw[zx thick] plot[domain=0:180, samples=181, smooth]                    % 公式：b = 3
+    ({\OxOne + \aOne*sin(3*\x)*cos(\x)}, {\OyOne + \aOne*sin(3*\x)*sin(\x)});
+
+  % (2) b = 2 四叶玫瑰线：ρ = a2 * sin(2θ), θ ∈ [0, 360°]
+  \draw[zx thick] plot[domain=0:360, samples=241, smooth]                    % 公式：b = 2
+    ({\OxTwo + \aTwo*sin(2*\x)*cos(\x)}, {\OyTwo + \aTwo*sin(2*\x)*sin(\x)});
+
+  % (3) b = 5/3 五叶玫瑰线：ρ = a3 * sin(5θ/3), θ ∈ [0, 540°]
+  \draw[zx thick] plot[domain=0:540, samples=361, smooth]                    % 公式：b = 5/3
+    ({\OxThree + \aThree*sin(5*\x/3)*cos(\x)}, {\OyThree + \aThree*sin(5*\x/3)*sin(\x)});
+
+  % (4) 八叶玫瑰线（Q31-09 待裁决，按标准第六节三级先照原图八瓣窄叶轮廓绘制）
+  \pgfmathsetmacro{\uLim}{90/\kFour}                                         % 公式：单瓣半角宽 90/k 度
+  \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {                    % 原图：8 瓣均布 45°
+    \draw[zx thick] plot[domain=-\uLim:\uLim, samples=41, smooth]            % 拟合：原图单瓣轮廓
+      ({\OxFour + \aFour*cos(\kFour*\x)*cos(\x+\ang)},
+       {\OyFour + \aFour*cos(\kFour*\x)*sin(\x+\ang)});
+  }
+
+  % ---- 子图标注（位置照原图实测）----
+  \node[zx label] at (15.58, 2.41) {(1)};                                    % 实测：子图 (1) 标号
+  \node[zx label] at (33.57, 2.46) {(2)};                                    % 实测：子图 (2) 标号
+  \node[zx label] at (54.39, 2.58) {(3)};                                    % 实测：子图 (3) 标号
+  \node[zx label] at (78.02, 2.70) {(4)};                                    % 实测：子图 (4) 标号
+\end{tikzpicture}

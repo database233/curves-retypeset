@@ -1,0 +1,85 @@
+%% 图 8.2　《形形色色的曲线》　扫描 PDF p.18 ／ 原书第 10 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图8.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{23.107}                             % 拟合：fit --xy 给出抛物线顶点 x 坐标
+  \def\Ay{7.159}                              % 拟合：fit --xy 给出抛物线顶点 y 坐标
+  \def\f{3.0601}                              % 拟合：fit --xy 给出焦距 f = FA = AB
+  \def\Gx{12.30}                              % 实测：竖直线 GP 的 x 坐标
+  \def\tLeft{-18.0}                           % 实测：抛物线左支顶端点参数 t
+  \def\tRight{17.8}                           % 实测：抛物线右支顶端点参数 t
+  \def\lLeft{9.57}                            % 实测：准线 l 左端 x 坐标
+  \def\lRight{40.80}                          % 实测：准线 l 右端 x 坐标
+  \def\aLeft{7.80}                            % 实测：虚线 a 左端 x 坐标
+  \def\aRight{40.40}                          % 实测：虚线 a 右端 x 坐标
+  \def\bfTop{34.63}                           % 实测：对称轴 BF 上端 y 坐标
+  \def\gpTop{32.26}                           % 实测：竖直线 GP 上端 y 坐标
+  \def\extN{2.40}                             % 实测：切线从 M 沿 MP 方向延伸至 N 的倍数
+
+  % ---- 关键点（全部由公式严格确定）----
+  \pgfmathsetmacro{\Fy}{\Ay+\f}               % 公式：焦点 F 的 y 坐标
+  \pgfmathsetmacro{\By}{\Ay-\f}               % 公式：准线足 B 的 y 坐标
+  \pgfmathsetmacro{\dP}{\Gx-\Ax}              % 公式：点 P 相对顶点的横距
+  \pgfmathsetmacro{\Py}{\Ay+\dP*\dP/(4*\f)}   % 公式：抛物线上切点 P 的 y 坐标
+  \pgfmathsetmacro{\Mx}{\Ax+\dP/2}            % 公式：直线 a 上中点 M 的 x 坐标
+  \pgfmathsetmacro{\Nx}{\Mx+\extN*(\Gx-\Mx)}  % 公式：切线左上端点 N 的 x 坐标
+  \pgfmathsetmacro{\Ny}{\Ay+\extN*(\Py-\Ay)}  % 公式：切线左上端点 N 的 y 坐标
+
+  \ZXpt{A}{(\Ax, \Ay)}                        % 拟合：抛物线顶点 A
+  \ZXpt{F}{(\Ax, \Fy)}                        % 公式：焦点 F
+  \ZXpt{B}{(\Ax, \By)}                        % 公式：准线足 B
+  \ZXpt{G}{(\Gx, \By)}                        % 公式：垂足 G 在准线 l 上
+  \ZXpt{P}{(\Gx, \Py)}                        % 公式：切点 P 在抛物线上且 GP 垂直 l
+  \ZXpt{M}{(\Mx, \Ay)}                        % 公式：交点 M 为 FG 中点且在直线 a 上
+  \ZXpt{N}{(\Nx, \Ny)}                        % 公式：切线左上端点 N
+
+  % ---- 准线 l、虚线 a、对称轴 BF、竖直线 GP ----
+  \draw[zx main] (\lLeft, \By) -- (\lRight, \By);   % 实测：水平准线 l
+  \draw[zx main, zx dash] (\aLeft, \Ay) -- (\aRight, \Ay); % 实测：水平虚线 a
+  \draw[zx main] (B) -- (\Ax, \bfTop);        % 公式：对称轴 BF 向上延伸
+  \draw[zx main] (G) -- (\Gx, \gpTop);        % 公式：竖直线 GP 向上延伸
+
+  % ---- 抛物线 ----
+  \draw[zx thick] plot[domain=\tLeft:\tRight, samples=160, variable=\t]
+    ({\Ax+\t}, {\Ay+\t*\t/(4*\f)});           % 公式：抛物线 y - Ay = (x - Ax)^2 / (4f)
+
+  % ---- 几何作图线段 ----
+  \draw[zx main] (F) -- (G);                  % 公式：连线 FMG
+  \draw[zx main] (P) -- (F);                  % 公式：焦半径 PF
+  \draw[zx main] (M) -- (N);                  % 公式：切线 MPN
+
+  % ---- P 处等角弧（∠GPM = ∠MPF）----
+  \def\arcR{2.85}                             % 实测：P 处等角弧半径
+  \pgfmathsetmacro{\angF}{atan2(\Fy-\Py, \Ax-\Gx)} % 公式：射线 PF 极角
+  \draw[zx thin] ($(P)+(-90:\arcR)$) arc (-90:\angF:\arcR); % 公式：∠GPM 与 ∠MPF 等角弧
+
+  % ---- PG 与 PF 中点处的等长双短线标记（2026-12-06 按总编审校钉点返修）----
+  \pgfmathsetmacro{\pgMx}{\Gx}                 % 公式：PG 中点 x
+  \pgfmathsetmacro{\pgMy}{(\Py+\By)/2}         % 公式：PG 中点 y
+  \draw[zx main] ({\pgMx-0.90}, {\pgMy+0.32}) -- ({\pgMx+0.90}, {\pgMy+0.32}); % 版式：PG 等长双短线（上）
+  \draw[zx main] ({\pgMx-0.90}, {\pgMy-0.32}) -- ({\pgMx+0.90}, {\pgMy-0.32}); % 版式：PG 等长双短线（下）
+  \pgfmathsetmacro{\pfMx}{(\Gx+\Ax)/2}         % 公式：PF 中点 x
+  \pgfmathsetmacro{\pfMy}{(\Py+\Fy)/2}         % 公式：PF 中点 y
+  \pgfmathsetmacro{\pfL}{veclen(\Ax-\Gx, \Fy-\Py)} % 公式：PF 长度
+  \pgfmathsetmacro{\pfUx}{(\Ax-\Gx)/\pfL}      % 公式：PF 单位切向量 x
+  \pgfmathsetmacro{\pfUy}{(\Fy-\Py)/\pfL}      % 公式：PF 单位切向量 y
+  \pgfmathsetmacro{\pfNx}{-\pfUy}              % 公式：PF 单位法向量 x
+  \pgfmathsetmacro{\pfNy}{\pfUx}               % 公式：PF 单位法向量 y
+  \draw[zx main] ({\pfMx+0.32*\pfUx-0.90*\pfNx}, {\pfMy+0.32*\pfUy-0.90*\pfNy})
+              -- ({\pfMx+0.32*\pfUx+0.90*\pfNx}, {\pfMy+0.32*\pfUy+0.90*\pfNy}); % 版式：PF 等长双短线（1）
+  \draw[zx main] ({\pfMx-0.32*\pfUx-0.90*\pfNx}, {\pfMy-0.32*\pfUy-0.90*\pfNy})
+              -- ({\pfMx-0.32*\pfUx+0.90*\pfNx}, {\pfMy-0.32*\pfUy+0.90*\pfNy}); % 版式：PF 等长双短线（2）
+
+  % ---- 标注（位置照原图实测字框中心）----
+  \node[zx label] at (3.83, 31.23) {$N$};     % 实测：N 标在切线端 N 左上方
+  \node[zx label] at (10.72, 15.39) {$P$};    % 实测：P 标在点 P 左下方
+  \node[zx label] at (24.53, 10.53) {$F$};    % 实测：F 标在焦点 F 右方
+  \node[zx label] at (19.25, 5.65) {$M(M')$}; % 实测：M(M') 标在 M 右下方（略左移避开竖轴 BF）
+  \node[zx label] at (24.82, 5.50) {$A$};     % 实测：A 标在顶点 A 右下方
+  \node[zx label] at (12.47, 2.17) {$G$};     % 实测：G 标在点 G 正下方
+  \node[zx label] at (23.23, 2.46) {$B$};     % 实测：B 标在点 B 正下方
+  \node[zx label] at (38.71, 8.81) {$a$};     % 实测：a 标在虚线 a 右端上方
+  \node[zx label] at (38.74, 2.46) {$l$};     % 实测：l 标在准线 l 右端下方
+\end{tikzpicture}

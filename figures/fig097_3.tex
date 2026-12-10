@@ -1,0 +1,69 @@
+%% 图 97.3　《形形色色的曲线》　扫描 PDF p.181 ／ 原书第 173 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图97.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 38.7 × 26.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\cx{18.00}                             % 拟合：斜椭圆 C 中心横坐标
+  \def\cy{13.45}                             % 拟合：斜椭圆 C 中心纵坐标
+  \def\Aell{9.35}                            % 拟合：椭圆长半轴
+  \def\Bell{5.22}                            % 拟合：椭圆短半轴
+  \def\phiDeg{41.0}                          % 拟合：椭圆长轴倾角（度）
+  \def\yL{4.45}                              % 实测：投影直线 l 纵坐标
+  \def\xLmin{4.50}                           % 实测：直线 l 左端
+  \def\xLmax{32.95}                          % 实测：直线 l 右端
+  \def\yTopLine{23.30}                       % 实测：左右两条正射影垂线顶端
+
+  % ---- 导出量（正射影 A, B 为曲线 C 的左右铅垂切点在 l 上的投影）----
+  \pgfmathsetmacro{\ax}{\Aell*cos(\phiDeg)}                  % 公式：水平投影分量 ax
+  \pgfmathsetmacro{\bx}{\Bell*sin(\phiDeg)}                  % 公式：水平投影分量 bx
+  \pgfmathsetmacro{\dxMax}{veclen(\ax, \bx)}                 % 公式：曲线 C 水平半宽
+  \pgfmathsetmacro{\deltaDeg}{atan2(\bx, \ax)}               % 公式：水平极值相位偏移（度）
+  \pgfmathsetmacro{\xA}{\cx - \dxMax}                        % 公式：左投影点 A 横坐标
+  \pgfmathsetmacro{\xB}{\cx + \dxMax}                        % 公式：右投影点 B 横坐标
+  \pgfmathsetmacro{\yTanL}{\cy + \Aell*sin(\phiDeg)*cos(180-\deltaDeg) + \Bell*cos(\phiDeg)*sin(180-\deltaDeg)} % 公式：左切点 y
+  \pgfmathsetmacro{\yTanR}{\cy + \Aell*sin(\phiDeg)*cos(-\deltaDeg) + \Bell*cos(\phiDeg)*sin(-\deltaDeg)}       % 公式：右切点 y
+
+  % ---- 关键点 ----
+  \ZXpt{L0}{(\xLmin, \yL)}                                   % 实测：直线 l 左端
+  \ZXpt{L1}{(\xLmax, \yL)}                                   % 实测：直线 l 右端
+  \ZXpt{A}{(\xA, \yL)}                                       % 公式：左投影点 A
+  \ZXpt{B}{(\xB, \yL)}                                       % 公式：右投影点 B
+  \ZXpt{TA}{(\xA, \yTanL)}                                   % 公式：左垂线与 C 切点
+  \ZXpt{TB}{(\xB, \yTanR)}                                   % 公式：右垂线与 C 切点
+  \ZXpt{ATop}{(\xA, \yTopLine)}                              % 实测：左垂线上端
+  \ZXpt{BTop}{(\xB, \yTopLine)}                              % 实测：右垂线上端
+
+  % ---- 直线 l 与两条正射影垂线（中实线，无箭头）----
+  \draw[zx main] (L0) -- (L1);                               % 实测：投影直线 l
+  \draw[zx main] (A) -- (ATop);                              % 公式：过切点 TA 垂直于 l
+  \draw[zx main] (B) -- (BTop);                              % 公式：过切点 TB 垂直于 l
+
+  % ---- 交替竖向投影排线（6 条贯通至 C 上缘，6 条止于 C 下缘，均起自 l）----
+  \foreach \xv in {12.25, 14.55, 16.75, 18.95, 21.25, 23.45} {
+    \pgfmathsetmacro{\alf}{acos((\xv - \cx)/\dxMax)}         % 公式：椭圆对应参数角
+    \pgfmathsetmacro{\yTop}{\cy + \Aell*sin(\phiDeg)*cos(\alf-\deltaDeg) + \Bell*cos(\phiDeg)*sin(\alf-\deltaDeg)} % 公式：上缘 y
+    \draw[zx thin] (\xv, \yL) -- (\xv, \yTop);               % 实测/公式：贯通至 C 上缘竖线
+  }
+  \foreach \xv in {13.35, 15.60, 17.85, 20.05, 22.35, 24.70} {
+    \pgfmathsetmacro{\alf}{acos((\xv - \cx)/\dxMax)}         % 公式：椭圆对应参数角
+    \pgfmathsetmacro{\yBot}{\cy + \Aell*sin(\phiDeg)*cos(-\alf-\deltaDeg) + \Bell*cos(\phiDeg)*sin(-\alf-\deltaDeg)} % 公式：下缘 y
+    \draw[zx thin] (\xv, \yL) -- (\xv, \yBot);               % 实测/公式：止于 C 下缘竖线
+  }
+
+  % ---- 闭合曲线 C（粗实线斜椭圆）----
+  \draw[zx thick] plot[domain=0:360, samples=181, variable=\t]
+    ({\cx + \Aell*cos(\t)*cos(\phiDeg) - \Bell*sin(\t)*sin(\phiDeg)},
+     {\cy + \Aell*cos(\t)*sin(\phiDeg) + \Bell*sin(\t)*cos(\phiDeg)}); % 拟合：曲线 C
+
+  % ---- 关键点实心点（A、B）----
+  \node[zx dot] at (A) {};
+  \node[zx dot] at (B) {};
+
+  % ---- 标注（共 4 处，位置照原图实测中心）----
+  \node[zx label] at (16.21, 20.45) {$C$};                   % 实测（按 check 微调）
+  \node[zx label] at (9.75, 2.50) {$A$};                     % 实测
+  \node[zx label] at (25.45, 2.65) {$B$};                    % 实测
+  \node[zx label] at (33.85, 4.70) {$l$};                    % 实测
+\end{tikzpicture}

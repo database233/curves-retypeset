@@ -1,0 +1,71 @@
+%% 图 2.1　《形形色色的曲线》　扫描 PDF p.11 ／ 原书第 3 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图2.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.981}                            % 拟合：圆心 O 的 x 坐标
+  \def\Oy{16.612}                            % 拟合：圆心 O 的 y 坐标
+  \def\R{15.319}                             % 拟合：圆纸片半径 R
+  \def\Fx{10.781}                            % 拟合：焦点 F 的 x 坐标
+  \def\Fy{16.612}                            % 拟合：焦点 F 的 y 坐标
+  \def\thM{153.60}                           % 拟合：圆周折点 M 的极角（度）
+
+  % ---- 关键点（全部由公式严格确定）----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：圆心 O
+  \ZXpt{F}{(\Fx, \Fy)}                       % 拟合：圆内定点 F
+  \pgfmathsetmacro{\Mx}{\Ox+\R*cos(\thM)}    % 公式：点 M 的 x 坐标
+  \pgfmathsetmacro{\My}{\Oy+\R*sin(\thM)}    % 公式：点 M 的 y 坐标
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：圆周上点 M
+  % 折痕 l 为 MF 的垂直平分线：过中点 K，单位法向量 n = (M - F)/|M - F|
+  \pgfmathsetmacro{\Kx}{0.5*(\Mx+\Fx)}       % 公式：MF 中点 K 的 x 坐标
+  \pgfmathsetmacro{\Ky}{0.5*(\My+\Fy)}       % 公式：MF 中点 K 的 y 坐标
+  \ZXpt{K}{(\Kx, \Ky)}                       % 公式：MF 中点 K
+  \pgfmathsetmacro{\mfLen}{sqrt((\Mx-\Fx)*(\Mx-\Fx)+(\My-\Fy)*(\My-\Fy))} % 公式：|MF|
+  \pgfmathsetmacro{\nx}{(\Mx-\Fx)/\mfLen}    % 公式：法线单位向量 n_x
+  \pgfmathsetmacro{\ny}{(\My-\Fy)/\mfLen}    % 公式：法线单位向量 n_y
+  % 弦方向单位向量 d = (ny, -nx) 指向右上（由 A 指向 B）
+  \pgfmathsetmacro{\dx}{\ny}                 % 公式：弦方向单位向量 d_x
+  \pgfmathsetmacro{\dy}{-\nx}                % 公式：弦方向单位向量 d_y
+  % 圆心 O 到弦的代数距离 h = (K - O) . n，弦中点 H = O + h*n
+  \pgfmathsetmacro{\h}{(\Kx-\Ox)*\nx+(\Ky-\Oy)*\ny} % 公式：弦心距 h
+  \pgfmathsetmacro{\halfC}{sqrt(\R*\R-\h*\h)}% 公式：半弦长 sqrt(R^2 - h^2)
+  \pgfmathsetmacro{\Hx}{\Ox+\h*\nx}          % 公式：弦中点 H 的 x 坐标
+  \pgfmathsetmacro{\Hy}{\Oy+\h*\ny}          % 公式：弦中点 H 的 y 坐标
+  \pgfmathsetmacro{\Ax}{\Hx-\halfC*\dx}      % 公式：弦左端点 A 的 x 坐标
+  \pgfmathsetmacro{\Ay}{\Hy-\halfC*\dy}      % 公式：弦左端点 A 的 y 坐标
+  \pgfmathsetmacro{\Bx}{\Hx+\halfC*\dx}      % 公式：弦右端点 B 的 x 坐标
+  \pgfmathsetmacro{\By}{\Hy+\halfC*\dy}      % 公式：弦右端点 B 的 y 坐标
+  \ZXpt{A}{(\Ax, \Ay)}                       % 公式：折痕弦左端点 A
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：折痕弦右上端点 B
+  % 对称圆心 O' = O + 2*h*n（折起弧 AFB 所在圆之圆心）
+  \pgfmathsetmacro{\Opx}{\Ox+2*\h*\nx}       % 公式：对称圆心 O' 的 x 坐标
+  \pgfmathsetmacro{\Opy}{\Oy+2*\h*\ny}       % 公式：对称圆心 O' 的 y 坐标
+  \ZXpt{Op}{(\Opx, \Opy)}                    % 公式：对称圆心 O'
+  % 计算外圆弧与翻折弧的起止极角
+  \pgfmathsetmacro{\angA}{atan2(\Ay-\Oy, \Ax-\Ox)}    % 公式：A 相对 O 的极角
+  \pgfmathsetmacro{\angB}{atan2(\By-\Oy, \Bx-\Ox)}    % 公式：B 相对 O 的极角
+  \pgfmathsetmacro{\angAp}{atan2(\Ay-\Opy, \Ax-\Opx)} % 公式：A 相对 O' 的极角
+  \pgfmathsetmacro{\angBp}{atan2(\By-\Opy, \Bx-\Opx)} % 公式：B 相对 O' 的极角
+
+  % ---- 线条（纯黑，无灰底填充）----
+  % 保留的右下大弧（从 A 逆时针经底部到 B）
+  \draw[zx main] (A) arc[start angle=\angA, end angle={\angB+360}, radius=\R]; % 公式：未折圆周实弧
+  % 被翻折走的左上弧（从 B 逆时针经 M 到 A）
+  \draw[zx main, zx dash] (B) arc[start angle=\angB, end angle=\angA, radius=\R]; % 公式：原左上圆周虚弧
+  % 折痕弦 AB 与翻折后的实线圆弧 AFB
+  \draw[zx main] (A) -- (B);                 % 公式：折痕弦 l
+  \draw[zx main] (A) arc[start angle=\angAp, end angle=\angBp, radius=\R]; % 公式：翻折圆弧 AFB（纯黑无填充）
+  % 对称连线 MF
+  \draw[zx main, zx dash] (M) -- (F);        % 公式：对称虚线 MF
+
+  % ---- 点记号（4 倍放大核实：M 实心点，O 与 F 均为空心小圆圈）----
+  \node[zx dot] at (M) {};                   % 原图：圆周点 M 实心圆点
+  \node[zx odot] at (F) {};                  % 原图：焦点 F 空心小圆圈
+  \node[zx odot] at (O) {};                  % 原图：圆心 O 空心小圆圈
+
+  % ---- 标注（原图字框中心实测）----
+  \node[zx label] at (5.50, 25.44) {$M$};    % 实测：点标注 M
+  \node[zx label] at (19.64, 28.83) {$l$};   % 实测：折痕标注 l
+  \node[zx label] at (10.67, 14.48) {$F$};   % 实测：焦点标注 F
+  \node[zx label] at (19.94, 14.44) {$O$};   % 实测：圆心标注 O
+\end{tikzpicture}

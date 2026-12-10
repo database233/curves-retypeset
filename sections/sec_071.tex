@@ -7,41 +7,7 @@
 \begin{minipage}[t]{0.38\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=1.02, >=Stealth, line cap=round, line join=round]
-    \def\p{1.15}
-    \def\ym{0.42}
-    \pgfmathsetmacro{\xa}{\p/2}
-    \pgfmathsetmacro{\xp}{\p/2 - 2*\ym*\ym/\p}
-    \pgfmathsetmacro{\yp}{2*\ym}
-
-    % 极轴与直线 b
-    \draw[->] (-0.65, 0) -- (1.15, 0) node[below, font=\scriptsize] {$x$};
-    \draw (\xa, -1.35) -- (\xa, 1.35);
-    \node[left=1pt, font=\scriptsize] at (\xa, -1.25) {$b$};
-
-    % 抛物线 y^2 = 2p(p/2 - x) => x = p/2 - y^2/(2p)
-    \draw[very thick, curveblue, domain=-1.18:1.18, samples=120, variable=\y]
-      plot ({\p/2 - \y*\y/(2*\p)}, {\y});
-
-    % 焦点 F, 顶点 A, 动点 M, 切点 P
-    \coordinate (F) at (0,0);
-    \coordinate (A) at (\xa, 0);
-    \coordinate (M) at (\xa, \ym);
-    \coordinate (P) at (\xp, \yp);
-
-    % 线段 FM 与切线 MP
-    \draw (F) -- (M);
-    \draw ($(M)!-0.45!(P)$) -- ($(M)!1.65!(P)$);
-
-    % 直角标记
-    \draw ($(M)!0.13!(F)$) -- ($($(M)!0.13!(F)$) + ($(M)!0.13!(P)$) - (M)$) -- ($(M)!0.13!(P)$);
-
-    % 节点标注
-    \fill (F) circle (1.2pt) node[below left=0pt, font=\scriptsize] {$F$};
-    \fill (A) circle (1.2pt) node[below right=0pt, font=\scriptsize] {$A$};
-    \fill (M) circle (1.2pt) node[right=1pt, font=\scriptsize] {$M$};
-    \fill (P) circle (1.2pt) node[above right=0pt, font=\scriptsize] {$P$};
-  \end{tikzpicture}
+  \input{figures/fig071_1.tex}
   \captionof*{figure}{图\ 71.1}
 \end{minipage}
 \hfill
@@ -62,74 +28,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
-    % 增大抛物线顶点横坐标 xa=0.40 与比例 scale=0.95，彻底拉开 P、F、A、M 的空间
-    % 心脏线参数 r=1.20 => B=(2.40,0), G=(1.20,0), 抛物线顶点 A=(0.40,0), p=2*xa=0.80, R^2 = r*p = 0.96
-    \def\r{1.20}
-    \def\xa{0.40}
-    \def\tzero{40}
-
-    \pgfmathsetmacro{\p}{2*\xa}
-    \pgfmathsetmacro{\Rsq}{\r*\p}
-    \pgfmathsetmacro{\fm}{\xa/cos(\tzero)}
-    \pgfmathsetmacro{\fn}{2*\r*cos(\tzero)}
-    \pgfmathsetmacro{\tq}{2*\tzero}
-    \pgfmathsetmacro{\rq}{\r*(1+cos(\tq))}
-    \pgfmathsetmacro{\rp}{\Rsq/\rq}
-
-    \coordinate (F) at (0,0);
-    \coordinate (A) at (\xa, 0);
-    \coordinate (B) at (2*\r, 0);
-    \coordinate (G) at (\r, 0);
-    \coordinate (M) at ({\fm*cos(\tzero)}, {\fm*sin(\tzero)});
-    \coordinate (N) at ({\fn*cos(\tzero)}, {\fn*sin(\tzero)});
-    \coordinate (H) at ({0.5*\fn*cos(\tzero)}, {0.5*\fn*sin(\tzero)});
-    \coordinate (Q) at ({\rq*cos(\tq)}, {\rq*sin(\tq)});
-    \coordinate (P) at ({\rp*cos(\tq)}, {\rp*sin(\tq)});
-
-    % 极轴
-    \draw[->] (-0.78, 0) -- (2.68, 0) node[below, font=\scriptsize] {$x$};
-
-    % 直线 b (虚线)
-    \draw[densely dashed] (\xa, -1.55) -- (\xa, 1.55);
-    \node[left=1pt, font=\scriptsize] at (\xa, -1.42) {$b$};
-
-    % 抛物线 (虚线)
-    \draw[densely dashed, domain=-1.28:1.28, samples=110, variable=\y]
-      plot ({\xa - \y*\y/(2*\p)}, {\y});
-
-    % 定圆 FBN (圆心 G, 半径 r)
-    \draw (G) circle (\r);
-
-    % 辅助定圆 (以 FG 为直径, 虚线)
-    \draw[densely dashed] (0.5*\r, 0) circle (0.5*\r);
-
-    % 圆 FNQ (圆心 H, 半径 fn/2)
-    \draw (H) circle (0.5*\fn);
-
-    % 心脏线 rho = r(1+cos t)
-    \draw[very thick, curveblue, domain=0:360, samples=220, variable=\t]
-      plot ({\r*(1+cos(\t))*cos(\t)}, {\r*(1+cos(\t))*sin(\t)});
-
-    % 切线 MP (虚线) 与射线 FN, FQ, 弦 BN, 中位线 GH
-    \draw[densely dashed] ($(M)!-0.45!(P)$) -- ($(M)!1.45!(P)$);
-    \draw (F) -- (N) -- (B);
-    \draw[densely dashed] (G) -- (H);
-    \draw (F) -- (Q);
-
-    % 标注点（F 置于尖点正左开口纯空白 pocket 内，G 略向右下避开虚线小圆，N 移至蓝线外侧）
-    \fill (F) circle (1.2pt);
-    \node[font=\scriptsize] at (-0.18, 0.14) {$F$};
-    \fill (A) circle (1.2pt) node[below right=1pt, font=\scriptsize] {$A$};
-    \fill (B) circle (1.2pt) node[below left=1pt, font=\scriptsize] {$B$};
-    \fill (G) circle (1.2pt) node[below right=1pt, font=\scriptsize] {$G$};
-    \fill (H) circle (1.2pt);
-    \node[font=\scriptsize] at ($(H)+(115:0.20)$) {$H$};
-    \fill (M) circle (1.2pt) node[right=1.5pt, yshift=-2pt, font=\scriptsize] {$M$};
-    \fill (N) circle (1.2pt) node[below right=1.5pt, font=\scriptsize] {$N$};
-    \fill (P) circle (1.2pt) node[above=2pt, xshift=-3pt, fill=white, inner sep=0.4pt, font=\scriptsize] {$P$};
-    \fill (Q) circle (1.2pt) node[above left=0.5pt, font=\scriptsize] {$Q$};
-  \end{tikzpicture}
+  \input{figures/fig071_2.tex}
   \captionof*{figure}{图\ 71.2}
 \end{minipage}
 \[

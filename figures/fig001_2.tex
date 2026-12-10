@@ -1,0 +1,49 @@
+%% 图 1.2　《形形色色的曲线》　扫描 PDF p.9 ／ 原书第 1 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图1.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\xL{5.235}                             % 实测：矩形左边 x 坐标
+  \def\xR{31.506}                            % 实测：矩形右边 x 坐标
+  \def\yB{3.590}                             % 实测：矩形底边（准线 a）y 坐标
+  \def\yT{22.236}                            % 实测：矩形顶边 y 坐标
+  \def\Fx{18.965}                            % 实测：焦点 F 的 x 坐标
+  \def\Fy{9.200}                             % 拟合：焦点 F 的 y 坐标（兼顾空心圆与 12 条折痕）
+  \pgfmathsetmacro{\p}{\Fy-\yB}              % 公式：焦准距 p = Fy - yB = 5.610
+  \pgfmathsetmacro{\yV}{0.5*(\Fy+\yB)}       % 公式：抛物线顶点 y 坐标（水平折痕高度）
+
+  % ---- 关键点（供数学校验）----
+  \ZXpt{O0}{(\xL, \yB)}                      % 实测：矩形左下角
+  \ZXpt{C}{(\xR, \yB)}                       % 实测：矩形右下角
+  \ZXpt{F}{(\Fx, \Fy)}                       % 拟合：焦点 F
+  \ZXpt{F0}{(\Fx, \yB)}                      % 公式：F 在准线 a 上的垂足
+  \ZXpt{V}{(\Fx, \yV)}                       % 公式：抛物线顶点（水平折痕切点）
+  % 校验用两条代表折痕（m1=13.040, m2=22.040）的中点与抛物线切点
+  \def\mOne{13.040}                          % 拟合：左倾代表折痕对应准线点 x 坐标
+  \def\mTwo{22.040}                          % 拟合：右倾代表折痕对应准线点 x 坐标
+  \ZXpt{M1}{(\mOne, \yB)}                    % 拟合：准线点 M1
+  \ZXpt{K1}{({0.5*(\Fx+\mOne)}, \yV)}        % 公式：FM1 中点 K1
+  \ZXpt{P1}{(\mOne, {\yV+(\mOne-\Fx)*(\mOne-\Fx)/(2*\p)})} % 公式：折痕 1 与抛物线切点 P1
+  \ZXpt{M2}{(\mTwo, \yB)}                    % 拟合：准线点 M2
+  \ZXpt{K2}{({0.5*(\Fx+\mTwo)}, \yV)}        % 公式：FM2 中点 K2
+  \ZXpt{P2}{(\mTwo, {\yV+(\mTwo-\Fx)*(\mTwo-\Fx)/(2*\p)})} % 公式：折痕 2 与抛物线切点 P2
+
+  % ---- 矩形外框 ----
+  \draw[zx main] (\xL, \yB) rectangle (\xR, \yT); % 实测：矩形纸片外框
+
+  % ---- 12 条折痕（全部按 FM_i 垂直平分线精确公式生成，裁剪于矩形内）----
+  \begin{scope}
+    \clip (\xL, \yB) rectangle (\xR, \yT);   % 实测：裁剪到矩形纸片内
+    % 逐条绘制原图 12 条折痕（无额外叠画抛物线曲线）
+    \foreach \m in {5.062, 9.300, 13.040, 14.656, 16.185, 17.453, 18.965, 20.185, 22.040, 23.840, 27.300, 32.000} { % 拟合：12 条折痕对应的准线点 m_i
+      \pgfmathsetmacro{\ya}{((\m-\Fx)/\p)*(\xL - 0.5*(\m+\Fx)) + \yV} % 公式：折痕在 x=xL 处 y 值
+      \pgfmathsetmacro{\yb}{((\m-\Fx)/\p)*(\xR - 0.5*(\m+\Fx)) + \yV} % 公式：折痕在 x=xR 处 y 值
+      \draw[zx main] (\xL, \ya) -- (\xR, \yb); % 公式：FM_i 的垂直平分线折痕
+    }
+  \end{scope}
+
+  % ---- 点记号与标注 ----
+  \node[zx odot] at (F) {};                  % 原图：焦点 F 空心小圆圈
+  \node[zx label] at (7.66, 1.86) {$a$};     % 实测：准线标注 a
+  \node[zx label] at (19.18, 11.52) {$F$};   % 实测：焦点标注 F
+\end{tikzpicture}

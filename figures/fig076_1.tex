@@ -1,0 +1,64 @@
+%% 图 76.1　《形形色色的曲线》　扫描 PDF p.141 ／ 原书第 133 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图76.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 47.8 × 25.1 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{22.25}                             % 实测：坐标原点 O 横坐标（与拟合 22.14 mm 一致）
+  \def\Oy{11.20}                             % 实测：坐标原点 O 纵坐标（与拟合 11.16 mm 一致）
+  \def\a{7.35}                               % 实测：渐近线距与动圆半径 a（y = ±a 实测 18.60/3.85 mm，动圆直径 14.70 mm）
+  \def\th{47.62}                             % 实测：切线极角 ∠COM = θ（由实测 OC = 9.95 mm 得 arcsin(a/OC)）
+  \def\rTh{1.25}                             % 实测：角弧 θ 半径
+  \def\tRmin{20.0}                           % 实测：右支截断角（度，x 达 41.4 mm）
+  \def\tLmin{23.8}                           % 实测：左支截断角（度，x 达 6.9 mm）
+
+  % ---- 导出量（正文：卡帕曲线 ρ = a ctgθ，动圆圆心 C 在 x 轴、半径 a，OM 切圆 C 于 M）----
+  \pgfmathsetmacro{\OC}{\a/sin(\th)}                                % 公式：圆心距 OC = a / sinθ
+  \pgfmathsetmacro{\Cx}{\Ox + \OC}                                  % 公式：动圆圆心 C 横坐标
+  \pgfmathsetmacro{\rhoM}{\a*cos(\th)/sin(\th)}                     % 公式：切线长 ρ = OM = a ctgθ
+  \pgfmathsetmacro{\Mx}{\Ox + \rhoM*cos(\th)}                       % 公式：切点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \rhoM*sin(\th)}                       % 公式：切点 M 纵坐标
+  \pgfmathsetmacro{\tRmax}{180 - \tRmin}                            % 公式：右支下对称截断角
+  \pgfmathsetmacro{\tLmax}{180 - \tLmin}                            % 公式：左支下对称截断角
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：坐标原点 O
+  \ZXpt{C}{(\Cx, \Oy)}                       % 公式：动圆圆心 C（在 x 轴上，OC = a/sinθ）
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：切点 M（OM ⊥ CM，CM = a，在卡帕曲线上）
+
+  % ---- 坐标轴、渐近线、动圆与辅助线 ----
+  % 1. 坐标轴（2 个箭头：x 轴右端、y 轴上端）
+  \draw[zx main, ->] (4.50, \Oy) -- (43.30, \Oy);                   % 实测：x 轴起止端与右端箭头
+  \draw[zx main, ->] (\Ox, 1.20) -- (\Ox, 21.80);                   % 实测：y 轴起止端与上端箭头
+  % 2. 两条水平渐近线 y = ±a（虚线）
+  \draw[zx main, zx dash] (6.80, \Oy + \a) -- (41.70, \Oy + \a);    % 实测：上渐近线 y = +a 起止端
+  \draw[zx main, zx dash] (7.00, \Oy - \a) -- (41.70, \Oy - \a);    % 实测：下渐近线 y = -a 起止端
+  % 3. 动圆 C、切线 OM、半径 CM（原图均为虚线）
+  \draw[zx main, zx dash] (C) circle (\a);                          % 公式：半径为 a 的动圆 C（虚线）
+  \draw[zx main, zx dash] (O) -- (M);                               % 公式：切线段 OM（虚线）
+  \draw[zx main, zx dash] (C) -- (M);                               % 公式：半径 CM（虚线）
+  % 4. 角弧 θ（无箭头）
+  \draw[zx thin] ($(O)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 θ
+
+  % ---- 卡帕曲线（粗实线，左右两支关于 y 轴对称）----
+  \draw[zx thick, domain=\tRmin:\tRmax, samples=160, variable=\t]
+    plot ({\Ox + \a*cos(\t)*cos(\t)/sin(\t)}, {\Oy + \a*cos(\t)});  % 公式：卡帕曲线右支 ρ = a ctgθ
+  \draw[zx thick, domain=\tLmin:\tLmax, samples=160, variable=\t]
+    plot ({\Ox - \a*cos(\t)*cos(\t)/sin(\t)}, {\Oy + \a*cos(\t)});  % 公式：卡帕曲线左支（y 轴对称）
+
+  % ---- 关键点记号（原图 O、M、C 共 3 个实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (C) {};                   % 原图：实心黑点 C
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (20.90, 20.60) {$y$};   % 实测：y 轴标
+  \node[zx label] at (42.00, 9.70) {$x$};    % 实测：x 轴标
+  \node[zx label] at (20.90, 9.80) {$O$};    % 实测：原点 O 标
+  \node[zx label] at (25.30, 17.20) {$M$};   % 实测：切点 M 标
+  \node[zx label] at (32.00, 9.50) {$C$};    % 实测：圆心 C 标
+  \node[zx label] at (30.00, 14.30) {$a$};   % 实测：半径 a 标
+  \node[zx label] at (23.70, 13.70) {$\rho$}; % 实测：极径 ρ 标
+  \node[zx label] at (24.30, 12.20) {$\theta$}; % 实测：极角 θ 标
+\end{tikzpicture}

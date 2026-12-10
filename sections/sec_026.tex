@@ -9,26 +9,7 @@
 \hfill
 \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
-    \def\a{1.25}
-    \def\ang{26}
-    \coordinate (O) at (0,0);
-    \coordinate (A) at ({\a*cos(\ang)}, {\a*sin(\ang)});
-    \coordinate (B) at ({2*\a*cos(\ang)}, 0);
-    \coordinate (C) at (0, {2*\a*sin(\ang)});
-
-    \draw[->] (-0.35, 0) -- (2.65, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -0.35) -- (0, 1.55) node[left, font=\footnotesize] {$y$};
-
-    \draw[thick, curveblue] (O) -- (A) node[midway, above left=-1pt, font=\scriptsize, text=black] {$a$}
-                           -- (B) node[midway, above right=-1pt, font=\scriptsize, text=black] {$a$};
-    \draw[dashed] (A) -- (C);
-
-    \fill[white] (O) circle (1.4pt); \draw (O) circle (1.4pt) node[below left, font=\footnotesize] {$O$};
-    \fill[white] (A) circle (1.4pt); \draw (A) circle (1.4pt) node[above, font=\footnotesize] {$A$};
-    \fill[white] (B) circle (1.4pt); \draw (B) circle (1.4pt) node[below, font=\footnotesize] {$B$};
-    \fill[white] (C) circle (1.4pt); \draw (C) circle (1.4pt) node[left, font=\footnotesize] {$C$};
-  \end{tikzpicture}
+  \input{figures/fig026_1}
   \captionof*{figure}{图\ 26.1}
 \end{minipage}
 
@@ -50,32 +31,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[scale=1.1, >=Stealth, line cap=round, line join=round]
-    \def\a{1.25}
-    \coordinate (O) at (0,0);
-    \coordinate (M) at (0, \a);
-    \coordinate (N) at ({0.7071*\a}, {0.7071*\a});
-    \coordinate (Q) at ({0.7071*\a}, 0);
-    \coordinate (P) at ({2*\a}, 0);
-
-    \draw[->] (-0.35, 0) -- (2.85, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -0.35) -- (0, 1.75) node[left, font=\footnotesize] {$y$};
-
-    % 圆弧 MN 与星形线弧 NP
-    \draw[thick, curveblue] (M) arc (90:45:\a);
-    \draw[thick, curveblue, domain=45:0, samples=80, variable=\u]
-      plot ({2*\a*(cos(\u))^3}, {2*\a*(sin(\u))^3});
-
-    % 辅助线 ON, NQ
-    \draw (O) -- (N) node[midway, above left=-1pt, font=\scriptsize] {$a$};
-    \draw (N) -- (Q);
-
-    \fill[white] (O) circle (1.4pt); \draw (O) circle (1.4pt) node[below left, font=\footnotesize] {$O$};
-    \fill[white] (M) circle (1.4pt); \draw (M) circle (1.4pt) node[left, font=\footnotesize] {$M$};
-    \fill[white] (N) circle (1.4pt); \draw (N) circle (1.4pt) node[above right, font=\footnotesize] {$N$};
-    \fill[white] (Q) circle (1.4pt); \draw (Q) circle (1.4pt) node[below, font=\footnotesize] {$Q$};
-    \fill[white] (P) circle (1.4pt); \draw (P) circle (1.4pt) node[below, font=\footnotesize] {$P$};
-  \end{tikzpicture}
+  \input{figures/fig026_2}
   \caption*{图\ 26.2}
 \end{figure}
 

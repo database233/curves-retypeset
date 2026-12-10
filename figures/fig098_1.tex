@@ -1,0 +1,54 @@
+%% 图 98.1　《形形色色的曲线》　扫描 PDF p.182 ／ 原书第 174 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图98.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 45.3 × 23.8 mm（已切掉底部图注 6.1 mm），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{22.60}                             % 实测：坐标原点 O 横坐标（y 轴位置）
+  \def\Oy{4.04}                              % 实测：坐标原点 O 纵坐标（x 轴位置）
+  \def\aDiam{13.04}                          % 实测：辅助圆直径 a = OC（直线 y = a 位于 y = 17.08 mm）
+  \def\xMrel{8.39}                           % 实测：点 E 与 M 相对 y 轴的横坐标偏移（x = 30.99 mm）
+  \def\xMinRel{-16.65}                       % 实测：箕舌线左端相对 y 轴偏移（至 x = 5.95 mm）
+  \def\xMaxRel{16.55}                        % 实测：箕舌线右端相对 y 轴偏移（至 x = 39.15 mm）
+
+  % ---- 导出量（第 98 节第 2 段：y = a^3/(x^2 + a^2)，圆 x^2 + y^2 = ay）----
+  \pgfmathsetmacro{\rad}{\aDiam / 2}                                 % 公式：圆半径 a/2
+  \pgfmathsetmacro{\yMrel}{\aDiam / (1 + (\xMrel/\aDiam)^2)}         % 公式：M 相对原点纵坐标 y = a^3/(x^2 + a^2)
+  \pgfmathsetmacro{\xDrel}{(\xMrel * \yMrel) / \aDiam}               % 公式：D 相对原点横坐标（由 OD/OE = y_D/a）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                               % 实测：坐标原点 O
+  \ZXpt{CC}{(\Ox, {\Oy + \rad})}                                     % 公式：辅助圆圆心 (0, a/2)
+  \ZXpt{C}{(\Ox, {\Oy + \aDiam})}                                    % 公式：圆最高点 (0, a)
+  \ZXpt{B}{(\Ox, {\Oy + \yMrel})}                                    % 公式：M 在 y 轴上垂足 (0, y)
+  \ZXpt{D}{({\Ox + \xDrel}, {\Oy + \yMrel})}                         % 公式：射线 OE 与圆的交点 D
+  \ZXpt{E}{({\Ox + \xMrel}, {\Oy + \aDiam})}                         % 公式：射线 OE 与直线 y = a 的交点 E
+  \ZXpt{M}{({\Ox + \xMrel}, {\Oy + \yMrel})}                         % 公式：箕舌线上的对应点 M(x, y)
+
+  % ---- 坐标轴、辅助直线与构造线段（中实线；OE 止于 E，不越界）----
+  \draw[zx main, ->] (4.35, \Oy) -- (41.05, \Oy);                    % 实测：x 轴（右端带箭头）
+  \draw[zx main, ->] (\Ox, 1.20) -- (\Ox, 20.30);                    % 实测：y 轴（上端带箭头）
+  \draw[zx main] (8.00, {\Oy + \aDiam}) -- (39.30, {\Oy + \aDiam});  % 实测：切线 y = a 左右端点
+  \draw[zx main] (CC) circle[radius=\rad];                           % 公式：辅助圆 x^2 + y^2 = ay
+  \draw[zx main] (O) -- (E);                                         % 公式：射线 OE（Q31-38 确认止于 E）
+  \draw[zx main] (B) -- (M);                                         % 公式：水平构造线段 BDM
+  \draw[zx main] (E) -- (M);                                         % 公式：竖直构造线段 EM
+
+  % ---- 主曲线：箕舌线 y = a^3/(x^2 + a^2)（粗实线）----
+  \draw[zx thick] plot[domain=\xMinRel:\xMaxRel, samples=161, variable=\t]
+    ({\Ox + \t}, {\Oy + \aDiam / (1 + (\t/\aDiam)*(\t/\aDiam))});    % 公式：箕舌线精确方程
+
+  % ---- 实心点（原图仅点 M 有 1 处实心点）----
+  \node[zx dot] at (M) {};
+
+  % ---- 标注（共 8 处，位置照原图实测中心）----
+  \node[zx label] at (21.45, 19.35) {$y$};                           % 实测
+  \node[zx label] at (23.85, 18.40) {$C$};                           % 实测
+  \node[zx label] at (31.05, 18.60) {$E$};                           % 实测
+  \node[zx label] at (21.40, 13.15) {$B$};                           % 实测
+  \node[zx label] at (27.00, 14.30) {$D$};                           % 实测
+  \node[zx label] at (32.65, 14.00) {$M$};                           % 实测
+  \node[zx label] at (21.45, 2.55) {$O$};                            % 实测
+  \node[zx label] at (39.70, 2.55) {$x$};                            % 实测
+\end{tikzpicture}

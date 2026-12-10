@@ -19,30 +19,7 @@
 \begin{minipage}[t]{0.42\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
-    \def\r{0.52}
-    \def\arose{0.46}
-
-    % 坐标轴
-    \draw[->] (-1.65, 0) -- (1.65, 0) node[below, font=\scriptsize] {$x$};
-    \draw[->] (0, -1.65) -- (0, 1.65) node[left, font=\scriptsize] {$y$};
-
-    % 四条渐近线 x = ±r, y = ±r
-    \draw[densely dashed] (\r, -1.55) -- (\r, 1.55);
-    \draw[densely dashed] (-\r, -1.55) -- (-\r, 1.55);
-    \draw[densely dashed] (-1.55, \r) -- (1.55, \r);
-    \draw[densely dashed] (-1.55, -\r) -- (1.55, -\r);
-
-    % 中心四叶玫瑰线 rho = a sin(2*theta)
-    \draw[thick, domain=0:360, samples=180, variable=\t]
-      plot ({\arose*sin(2*\t)*cos(\t)}, {\arose*sin(2*\t)*sin(\t)});
-
-    % 四支十字线 (r/cos t, r/sin t)
-    \foreach \ta/\tb in {19.6/70.4, 109.6/160.4, 199.6/250.4, 289.6/340.4} {
-      \draw[very thick, curveblue, domain=\ta:\tb, samples=50, variable=\t]
-        plot ({\r/cos(\t)}, {\r/sin(\t)});
-    }
-  \end{tikzpicture}
+  \input{figures/fig068_1.tex}
   \captionof*{figure}{图\ 68.1}
 \end{minipage}
 \hfill

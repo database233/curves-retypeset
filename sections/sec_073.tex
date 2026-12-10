@@ -5,43 +5,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[scale=0.82, >=Stealth, line cap=round, line join=round]
-    \def\a{1.05}
-    \def\th{35}
-    \coordinate (A) at (-\a, 0);
-    \coordinate (O) at (0, 0);
-    \coordinate (B) at (0, {\a*tan(\th)});
-    \pgfmathsetmacro{\rhoM}{\a*(1+sin(\th))/cos(\th)}
-    \pgfmathsetmacro{\rhoN}{\a*(1-sin(\th))/cos(\th)}
-    \coordinate (M) at ({-\a + \rhoM*cos(\th)}, {\rhoM*sin(\th)});
-    \coordinate (N) at ({-\a + \rhoN*cos(\th)}, {\rhoN*sin(\th)});
-
-    % 坐标轴与定直线 l
-    \draw[->] (-1.35, 0) -- (0.75, 0) node[below, font=\scriptsize] {$x$};
-    \draw (0, -1.15) -- (0, 1.35);
-    \node[right, font=\scriptsize] at (0, -1.02) {$l$};
-
-    % 环索线 rho = a(1 +/- sin t)/cos t 以 A(-a,0) 为极点
-    \draw[very thick, curveblue, domain=-89.5:52, samples=180, variable=\t]
-      plot ({-\a + \a*(1+sin(\t))}, {\a*(1+sin(\t))*tan(\t)});
-    \draw[very thick, curveblue, domain=-52:89.5, samples=180, variable=\t]
-      plot ({-\a + \a*(1-sin(\t))}, {\a*(1-sin(\t))*tan(\t)});
-
-    % 射线 ABM
-    \draw (A) -- ($(A)!1.18!(M)$);
-
-    % 角度 theta 与直角符号
-    \draw ($(A)+(0:0.38)$) arc (0:\th:0.38);
-    \node[font=\scriptsize] at ($(A)+({0.5*\th}:0.52)$) {$\theta$};
-    \draw (-0.12, 0) -- (-0.12, 0.12) -- (0, 0.12);
-
-    % 标注点
-    \fill (A) circle (1.2pt) node[below left=-1pt, font=\scriptsize] {$A$};
-    \fill (O) circle (1.2pt) node[below right=1pt, font=\scriptsize] {$O$};
-    \fill (B) circle (1.2pt) node[left, font=\scriptsize] {$B$};
-    \fill (M) circle (1.2pt) node[right, font=\scriptsize] {$M$};
-    \fill (N) circle (1.2pt) node[above left=-1pt, font=\scriptsize] {$N$};
-  \end{tikzpicture}
+  \input{figures/fig073_1.tex}
   \caption*{图\ 73.1}
 \end{figure}
 

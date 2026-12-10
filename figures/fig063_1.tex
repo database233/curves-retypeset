@@ -1,0 +1,69 @@
+%% 图 63.1　《形形色色的曲线》　扫描 PDF p.119 ／ 原书第 111 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图63.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{24.150}                            % 拟合：抛物线与蔓叶线公共顶点 O 的 x 坐标
+  \def\Oy{24.660}                            % 拟合：抛物线对称轴与顶点 O 的 y 坐标
+  \def\p{14.20}                              % 拟合：焦准距 p（联合拟合抛物线、蔓叶线、OA 圆及 F、A 点位）
+  \pgfmathsetmacro{\a}{0.5*\p}               % 公式：半焦准距 a = p/2（渐近线位置与定圆直径）
+  \def\YP{-17.00}                            % 实测：由原图切点 P 量得纵坐标 Y_P
+  \def\Ymin{-21.25}                          % 实测：原图抛物线下端截止纵坐标
+  \def\Ymax{21.60}                           % 实测：原图抛物线上端截止纵坐标（使左端与原图齐平）
+  \def\tmin{-3.00}                           % 实测：原图蔓叶线下端截止参数（y ≈ -20.26 mm）
+  \def\tmax{3.08}                            % 实测：原图蔓叶线上端截止参数（y ≈ +20.81 mm）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：原点（抛物线顶点、蔓叶线尖点）
+  \ZXpt{F}{({\Ox-\a}, \Oy)}                  % 公式：抛物线焦点 F(-p/2, 0)
+  \ZXpt{A}{({\Ox+\a}, \Oy)}                  % 公式：准线 l 与 x 轴交点 A(p/2, 0)
+  \ZXpt{C_oa}{({\Ox+0.5*\a}, \Oy)}           % 公式：第 61 节定义圆（直径 OA）圆心
+  \pgfmathsetmacro{\PX}{\Ox - (\YP*\YP)/(2*\p)} % 公式：切点 P 横坐标
+  \pgfmathsetmacro{\PY}{\Oy + \YP}              % 公式：切点 P 纵坐标
+  \ZXpt{P}{(\PX, \PY)}                          % 公式：抛物线上切点 P
+  \pgfmathsetmacro{\MX}{\Ox + (\p*\YP*\YP)/(2*(\p*\p+\YP*\YP))} % 公式：垂足 M 横坐标
+  \pgfmathsetmacro{\MY}{\Oy + (\YP*\YP*\YP)/(2*(\p*\p+\YP*\YP))} % 公式：垂足 M 纵坐标
+  \ZXpt{M}{(\MX, \MY)}                          % 公式：切线垂足 M（在蔓叶线上）
+
+  % ---- 线条 ----
+  % 坐标轴与渐近线 l
+  \draw[zx main, ->] (4.40, \Oy) -- (37.68, \Oy);           % 实测：x 轴左右端点（带箭头）
+  \draw[zx main, ->] (\Ox, 1.52) -- (\Ox, 48.85);           % 实测：y 轴上下端点（带箭头）
+  \draw[zx main, zx dash] ({\Ox+\a}, 3.64) -- ({\Ox+\a}, 45.55); % 实测：渐近线（准线）l 上下端点
+
+  % 以 OA 为直径的辅助定圆（第 61 节蔓叶线定义圆）
+  \draw[zx thin] (C_oa) circle ({0.5*\a});                  % 公式：圆心 C_oa、半径 p/4
+
+  % 抛物线 Y^2 = -2pX
+  \draw[zx thick]
+    plot[domain=\Ymin:\Ymax, samples=121, variable=\Y]
+      ({\Ox - (\Y*\Y)/(2*\p)}, {\Oy + \Y});                 % 公式：抛物线方程
+
+  % 蔓叶线 y^2 = x^3/(a - x)，按 t=0（尖点 O）分成上下两段确保尖点锐利
+  \draw[zx thick]
+    plot[domain=\tmin:0, samples=75, variable=\t]
+      ({\Ox + \a*\t*\t/(1+\t*\t)}, {\Oy + \a*\t*\t*\t/(1+\t*\t)})
+    -- plot[domain=0:\tmax, samples=75, variable=\t]
+      ({\Ox + \a*\t*\t/(1+\t*\t)}, {\Oy + \a*\t*\t*\t/(1+\t*\t)}); % 公式：蔓叶线参数方程
+
+  % 垂线 OM 与切线 PM（原图 PM 过 P 向左下延伸约 0.36*|PM|）
+  \draw[zx thin] (O) -- (M);                                % 公式：垂线 OM
+  \draw[zx thin] (M) -- ($(M)!1.36!(P)$);                   % 实测：切线 PM 向左下延伸比例 1.36
+
+  % ---- 关键点记号（F, O, M, P 为实心点；A 无点）----
+  \node[zx dot] at (F) {};
+  \node[zx dot] at (O) {};
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (P) {};
+
+  % ---- 标注（位置照原图实测中心；避让轴线字框）----
+  \node[zx label] at (22.31, 47.41) {$y$};   % 实测：y 轴箭头左侧
+  \node[zx label] at (36.06, 22.74) {$x$};   % 实测：x 轴箭头下方（字框上缘避开箭头）
+  \node[zx label] at (16.85, 22.76) {$F$};   % 实测：点 F 下方
+  \node[zx label] at (22.44, 23.07) {$O$};   % 实测：点 O 左下方
+  \node[zx label] at (32.64, 22.72) {$A$};   % 实测：点 A 右下方（位于 l 右侧且避开 x 轴）
+  \node[zx label] at (27.47, 16.77) {$M$};   % 实测：点 M 左下方（避开切线 PM）
+  \node[zx label] at (14.18, 5.84) {$P$};    % 实测：点 P 右下方
+  \node[zx label] at (31.96, 5.50) {$l$};    % 实测：渐近线 l 下端右侧
+\end{tikzpicture}

@@ -1,0 +1,68 @@
+%% 图 74.1　《形形色色的曲线》　扫描 PDF p.138 ／ 原书第 130 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图74.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 37.7 × 23.4 mm（已裁净底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{4.95}                              % 实测：极点 O 横坐标
+  \def\Oy{4.60}                              % 实测：极轴 OA 纵坐标（原图扫偏 -2.2° < 3° 按 0° 画）
+  \def\a{23.85}                              % 实测：等腰三角形腰长 OA = AB = a
+  \def\alp{37.50}                            % 实测：等腰三角形顶角 ∠OAB（度）
+  \def\rTh{2.65}                             % 实测：角弧 θ 半径
+  \def\rEqDot{4.85}                          % 实测：顶点 A 处两等角圆点距 A 距离
+  \def\eqDotR{0.22}                          % 实测：等角圆点半径
+
+  % ---- 导出量（正文：OA = AB = a，OD ⊥ AB，AE ⊥ OB，H 为垂心，OH = ρ = a cosθ/(1+sinθ)，∠DAH = ∠HAO）----
+  \pgfmathsetmacro{\th}{90 - \alp}                                  % 公式：∠AOH = θ = 90° - α
+  \pgfmathsetmacro{\Ax}{\Ox + \a}                                   % 公式：顶点 A 横坐标
+  \pgfmathsetmacro{\Bx}{\Ax - \a*cos(\alp)}                         % 公式：顶点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy + \a*sin(\alp)}                         % 公式：顶点 B 纵坐标
+  \pgfmathsetmacro{\Ex}{0.5*(\Ox + \Bx)}                            % 公式：高 AE 垂足（OB 中点）E 横坐标
+  \pgfmathsetmacro{\Ey}{0.5*(\Oy + \By)}                            % 公式：高 AE 垂足（OB 中点）E 纵坐标
+  \pgfmathsetmacro{\OD}{\a*cos(\th)}                                % 公式：OD = a cosθ
+  \pgfmathsetmacro{\Dx}{\Ox + \OD*cos(\th)}                         % 公式：高 OD 垂足 D 横坐标
+  \pgfmathsetmacro{\Dy}{\Oy + \OD*sin(\th)}                         % 公式：高 OD 垂足 D 纵坐标
+  \pgfmathsetmacro{\rhoH}{\a*cos(\th)/(1 + sin(\th))}               % 公式：垂心极径 OH = ρ = a cosθ/(1+sinθ)
+  \pgfmathsetmacro{\Hx}{\Ox + \rhoH*cos(\th)}                       % 公式：垂心 H 横坐标
+  \pgfmathsetmacro{\Hy}{\Oy + \rhoH*sin(\th)}                       % 公式：垂心 H 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：极点 O
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：顶点 A（OA = a）
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：顶点 B（AB = a）
+  \ZXpt{D}{(\Dx, \Dy)}                       % 公式：高 OD 垂足 D（OD ⊥ AB）
+  \ZXpt{E}{(\Ex, \Ey)}                       % 公式：高 AE 垂足 E（OB 中点，AE ⊥ OB）
+  \ZXpt{H}{(\Hx, \Hy)}                       % 公式：垂心 H（OD 与 AE 交点）
+
+  % ---- 线条 ----
+  % 1. 极轴 OA 及其右端延伸（右端 1 个箭头）
+  \draw[zx main, ->] (O) -- (33.25, \Oy);                           % 实测：极轴 OA 右端箭头
+  % 2. 等腰三角形两腰与底边（OA 已在极轴上）及两条高 OD、AE
+  \draw[zx main] (O) -- (B) -- (A);                                 % 公式：底边 OB 与腰 AB
+  \draw[zx main] (O) -- (D);                                        % 公式：高 OD（过 H）
+  \draw[zx main] (A) -- (E);                                        % 公式：高 AE（过 H）
+  % 3. 角弧 θ（无箭头）
+  \draw[zx thin] ($(O)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 θ
+
+  % ---- 关键点记号（原图 O、A、B、D、E、H 共 6 个实心黑点，及 A 处 ∠DAH = ∠HAO 两等角小圆点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (D) {};                   % 原图：实心黑点 D
+  \node[zx dot] at (E) {};                   % 原图：实心黑点 E
+  \node[zx dot] at (H) {};                   % 原图：实心黑点 H
+  \fill ($(A)+(180-0.25*\alp:\rEqDot)$) circle (\eqDotR);           % 实测/公式：∠HAO 等角记号小点
+  \fill ($(A)+(180-0.75*\alp:\rEqDot)$) circle (\eqDotR);           % 实测/公式：∠DAH 等角记号小点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (9.60, 21.45) {$B$};    % 实测：顶点 B 标
+  \node[zx label] at (14.70, 17.95) {$D$};   % 实测：垂足 D 标
+  \node[zx label] at (5.40, 12.15) {$E$};    % 实测：垂足 E 标
+  \node[zx label] at (8.05, 9.85) {$\rho$};  % 实测：极径 ρ 标
+  \node[zx label] at (10.15, 8.75) {$H$};    % 实测：垂心 H 标
+  \node[zx label] at (8.75, 6.40) {$\theta$}; % 实测：角 θ 标
+  \node[zx label] at (4.25, 3.15) {$O$};     % 实测：极点 O 标
+  \node[zx label] at (16.70, 3.30) {$a$};    % 实测：腰长 a 标（Q31-40 扫读倾向 a）
+  \node[zx label] at (28.35, 2.30) {$A$};    % 实测：顶点 A 标
+\end{tikzpicture}

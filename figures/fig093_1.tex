@@ -1,0 +1,53 @@
+%% 图 93.1　《形形色色的曲线》　扫描 PDF p.173 ／ 原书第 165 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图93.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 56.9 × 54.4 mm（已切掉底部图注 8.3 mm），采用原图坐标系（左下角为原点，单位毫米）。
+%% 注（见 Q31-48）：原图四条黑螺带局部斜率由外向内渐增，裁决前依 Q07-13 先例照原图拟合螺带轮廓复刻。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{29.97}                             % 拟合：螺旋中心横坐标
+  \def\Oy{26.40}                             % 拟合：螺旋中心纵坐标
+  \def\ClipX{29.85}                          % 实测：外圆裁切中心横坐标
+  \def\ClipY{26.90}                          % 实测：外圆裁切中心纵坐标
+  \def\RxClip{26.45}                         % 实测：外轮廓横向半轴
+  \def\RyClip{25.80}                         % 实测：外轮廓纵向半轴
+  \def\yScale{0.980}                         % 拟合：纵横轻微压缩比（对应原图横宽 51.1 / 纵高 49.6 mm）
+  \def\phiZero{-0.1222}                      % 拟合：初相位 -7°（弧度）
+  \def\hwZero{0.520}                         % 拟合：外端螺带半角宽（弧度）
+  \def\hwSlope{0.003}                        % 拟合：螺带半角宽随转角的变化系数
+  % 对数半径拟合系数 ln ρ(t) = k0 + k1·s + k2·s^2 + k3·s^3（s = t/10，避免 TeX 立方溢出）
+  \def\kZero{3.2146}                         % 拟合：常数项
+  \def\kOne{0.7303}                          % 拟合：一次项系数（10·c1）
+  \def\kTwo{0.0919}                          % 拟合：二次项系数（100·c2）
+  \def\kThree{0.0580}                        % 拟合：三次项系数（1000·c3）
+  \def\rHole{1.15}                           % 实测：中心白色小圆孔半径
+
+  % ---- 关键点（过中心 O 的正交四向螺带基准点，供数学校验）----
+  \ZXpt{O}{(\Ox, \Oy)}                                           % 拟合：四条螺带公共中心
+  \ZXpt{PXp}{({\Ox + 24.88}, \Oy)}                               % 拟合：0° 方向最外螺带中线参考点
+  \ZXpt{PYp}{(\Ox, {\Oy + \yScale*24.88})}                       % 拟合：90° 方向螺带对称参考点
+  \ZXpt{PXm}{({\Ox - 24.88}, \Oy)}                               % 拟合：180° 方向螺带对称参考点
+  \ZXpt{PYm}{(\Ox, {\Oy - \yScale*24.88})}                       % 拟合：270° 方向螺带对称参考点
+
+  % ---- 四条纯黑对数型螺带（外廓按原图椭圆裁切，中心留出白孔）----
+  \begin{scope}
+    \clip (\ClipX, \ClipY) ellipse [x radius=\RxClip, y radius=\RyClip]; % 实测：外轮廓椭圆裁切
+    \foreach \k in {0, 1, 2, 3} {
+      \fill[black]
+        plot[domain=-30.5:2.2, samples=260, variable=\t]
+          ({\Ox + exp(\kZero + \kOne*(\t/10) + \kTwo*(\t/10)*(\t/10) + \kThree*(\t/10)*(\t/10)*(\t/10))
+            * cos(deg(\phiZero + \k*pi/2 - \t + \hwZero + \hwSlope*\t))},
+           {\Oy + \yScale * exp(\kZero + \kOne*(\t/10) + \kTwo*(\t/10)*(\t/10) + \kThree*(\t/10)*(\t/10)*(\t/10))
+            * sin(deg(\phiZero + \k*pi/2 - \t + \hwZero + \hwSlope*\t))})
+        --
+        plot[domain=2.2:-30.5, samples=260, variable=\t]
+          ({\Ox + exp(\kZero + \kOne*(\t/10) + \kTwo*(\t/10)*(\t/10) + \kThree*(\t/10)*(\t/10)*(\t/10))
+            * cos(deg(\phiZero + \k*pi/2 - \t - (\hwZero + \hwSlope*\t)))},
+           {\Oy + \yScale * exp(\kZero + \kOne*(\t/10) + \kTwo*(\t/10)*(\t/10) + \kThree*(\t/10)*(\t/10)*(\t/10))
+            * sin(deg(\phiZero + \k*pi/2 - \t - (\hwZero + \hwSlope*\t)))})
+        -- cycle; % 公式/拟合：4 条旋转对称螺带纯黑填充
+    }
+  \end{scope}
+  \fill[white] (\Ox, \Oy) circle [radius=\rHole]; % 实测：中心白色小圆孔（同 zx odot 留白）
+\end{tikzpicture}

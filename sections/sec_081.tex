@@ -21,37 +21,13 @@
 \begin{center}
   \begin{minipage}[b]{0.47\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
-      \draw[->] (-1.3, 0) -- (1.3, 0) node[below, font=\footnotesize] {$x$};
-      \draw[->] (0, -0.25) -- (0, 2.05) node[left, font=\footnotesize] {$y$};
-      \node[below left, font=\footnotesize] at (0, 0) {$O$};
-      \draw[very thick, curveblue, domain=-0.95:0.95, samples=60]
-        plot (\x, {0.55 * cosh(\x / 0.55)});
-    \end{tikzpicture}
+    \input{figures/fig081_1.tex}
     \captionof*{figure}{图\ 81.1}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.47\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
-      \draw[->] (-1.3, 0) -- (1.3, 0) node[below, font=\footnotesize] {$x$};
-      \draw[->] (0, -0.25) -- (0, 2.25) node[left, font=\footnotesize] {$y$};
-      \node[below left, font=\footnotesize] at (0, 0) {$O$};
-      % 悬链线 y = 0.45 * ch(x/0.45)，x0 = 0.95 => y0 = 1.8832
-      \draw[very thick, curveblue, domain=-0.95:0.95, samples=60]
-        plot (\x, {0.45 * cosh(\x / 0.45)});
-      % 抛物线 y = 0.45 + ((1.8832 - 0.45)/0.95^2) * x^2
-      \draw[thick, dashed, domain=-0.95:0.95, samples=60]
-        plot (\x, {0.45 + 1.5880 * \x * \x});
-      % 两端重合点小空心圆
-      \filldraw[fill=white, draw=black, thick] (-0.95, 1.8832) circle (1.3pt);
-      \filldraw[fill=white, draw=black, thick] (0.95, 1.8832) circle (1.3pt);
-      % 标注
-      \node[font=\scriptsize] at (0.43, 1.72) {抛物线};
-      \draw[thin] (0.63, 1.63) -- (0.79, 1.48);
-      \node[font=\scriptsize, right] at (0.72, 0.72) {悬链线};
-      \draw[thin] (0.73, 0.72) -- (0.48, 0.73);
-    \end{tikzpicture}
+    \input{figures/fig081_2.tex}
     \captionof*{figure}{图\ 81.2}
   \end{minipage}
 \end{center}

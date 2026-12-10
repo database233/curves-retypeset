@@ -6,41 +6,7 @@
 \noindent
 \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.80, >=Stealth, line cap=round, line join=round]
-    % 圆 C 半径 2r = 1.0, O=(0,0), C=(1.0, 0), theta = 52 deg
-    \def\rr{1.0}
-    \def\th{52}
-    \coordinate (O) at (0,0);
-    \coordinate (C) at (\rr, 0);
-    \coordinate (B) at ({\rr*cos(\th)*cos(\th)}, {\rr*cos(\th)*sin(\th)});
-    \coordinate (M) at ({\rr*(1+cos(\th))*cos(\th)}, {\rr*(1+cos(\th))*sin(\th)});
-    \coordinate (N) at ({\rr*(1+cos(\th))}, {\rr*sin(\th)});
-
-    % 极轴
-    \draw[->] (O) -- (2.55, 0);
-
-    % 辅助圆 C 与心脏线
-    \draw (C) circle (\rr);
-    \draw[very thick, curveblue, domain=0:360, samples=200, variable=\t]
-      plot ({\rr*(1+cos(\t))*cos(\t)}, {\rr*(1+cos(\t))*sin(\t)});
-
-    % 矩形 CBMN 与线段 OM
-    \draw (O) -- (M);
-    \draw (C) -- (B);
-    \draw (M) -- (N);
-    \draw (C) -- (N);
-
-    % 直角记号 (直角顶点 M 与垂足 B)
-    \draw ($(M)+({\th-180}:0.14)$) -- ($(M)+({\th-180}:0.14)+({\th-90}:0.14)$) -- ($(M)+({\th-90}:0.14)$);
-    \draw ($(B)+(\th:0.12)$) -- ($(B)+(\th:0.12)+({\th-90}:0.12)$) -- ($(B)+({\th-90}:0.12)$);
-
-    % 关键点与标签
-    \fill (O) circle (1.3pt) node[below right=1pt, font=\footnotesize] {$O$};
-    \fill (C) circle (1.3pt) node[below, font=\footnotesize] {$C$};
-    \fill (B) circle (1.3pt) node[above left=-1pt, font=\footnotesize] {$B$};
-    \fill (M) circle (1.3pt) node[above, font=\footnotesize] {$M$};
-    \fill[white] (N) circle (1.4pt); \draw (N) circle (1.4pt) node[right, font=\footnotesize] {$N$};
-  \end{tikzpicture}
+  \input{figures/fig029_1}
   \captionof*{figure}{图\ 29.1}
 \end{minipage}
 \hfill

@@ -1,0 +1,61 @@
+%% 图 51.3　《形形色色的曲线》　扫描 PDF p.98 ／ 原书第 90 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图51.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 27.9 × 45.3 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{5.20}                              % 实测：极点 O 横坐标
+  \def\Oy{4.25}                              % 实测：极点 O 纵坐标
+  \def\rhoLen{29.16}                         % 实测：极半径 ρ = OM = OP
+  \def\drho{7.70}                            % 实测：径向增量 dρ = PN
+  \def\thN{89.00}                            % 实测：射线 ON 方位角（度，无坐标轴图照原图方位 J1）
+  \def\thM{61.33}                            % 实测：射线 OM 方位角（度）
+  \def\extOM{8.20}                           % 实测：射线 OM 超过 M 的延长长
+  \def\rDth{5.95}                            % 实测：O 处角 dθ 弧半径
+  \def\rPsiIn{2.55}                          % 实测：M 处角 ψ 双弧内半径
+  \def\rPsiOut{3.15}                         % 实测：M 处角 ψ 双弧外半径
+  \def\rSub{2.85}                            % 实测：M 处角 π/2 - ψ 单弧半径
+  \def\angCut{127.0}                         % 实测：M 处角弧与曲线弧 MN 交角（度）
+  \def\angMp{156.0}                          % 实测：M 处角弧与圆弧 MP 交角（度）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：极点 O
+  \ZXpt{M}{({\Ox+\rhoLen*cos(\thM)}, {\Oy+\rhoLen*sin(\thM)})}             % 公式：点 M(ρ, θ)
+  \ZXpt{P}{({\Ox+\rhoLen*cos(\thN)}, {\Oy+\rhoLen*sin(\thN)})}             % 公式：圆弧交点 P(ρ, θ+dθ)
+  \ZXpt{N}{({\Ox+(\rhoLen+\drho)*cos(\thN)}, {\Oy+(\rhoLen+\drho)*sin(\thN)})} % 公式：邻近点 N(ρ+dρ, θ+dθ)
+  \ZXpt{Mext}{({\Ox+(\rhoLen+\extOM)*cos(\thM)}, {\Oy+(\rhoLen+\extOM)*sin(\thM)})} % 实测：OM 延长线端点
+
+  % ---- 线条 ----
+  % 1. 射线 ON 与 OM（含延长段）
+  \draw[zx main] (O) -- (N);                 % 公式：极径 ON（含 OP=ρ, PN=dρ）
+  \draw[zx main] (O) -- (Mext);              % 公式：极径 OM 及其延长线
+  % 2. 以 O 为圆心、半径 ρ 的圆弧 MP
+  \draw[zx main] (M) arc[start angle=\thM, end angle=\thN, radius=\rhoLen]; % 公式：圆弧 MP（长 ρ dθ）
+  % 3. 曲线弧 MN（ds，微向上凸）
+  \draw[zx thick] (M) .. controls (15.70, 34.65) and (11.20, 38.45) .. (N); % 实测：曲线弧 MN
+  % 4. 角弧：O 处 dθ 单弧、M 处 ψ 双弧、M 处 π/2 - ψ 单弧（均无箭头）
+  \draw[zx thin] ($(O)+(\thM:\rDth)$) arc[start angle=\thM, end angle=\thN, radius=\rDth]; % 实测：角 dθ 弧
+  \draw[zx thin] ($(M)+(\thM:\rPsiIn)$) arc[start angle=\thM, end angle=\angCut, radius=\rPsiIn]; % 实测：角 ψ 内弧
+  \draw[zx thin] ($(M)+(\thM:\rPsiOut)$) arc[start angle=\thM, end angle=\angCut, radius=\rPsiOut]; % 实测：角 ψ 外弧
+  \draw[zx thin] ($(M)+(\angCut:\rSub)$) arc[start angle=\angCut, end angle=\angMp, radius=\rSub]; % 实测：角 π/2-ψ 弧
+
+  % ---- 关键点记号（4 个实心黑点：O, P, N, M）----
+  \foreach \pt in {O, P, N, M} {
+    \node[zx dot] at (\pt) {};               % 原图：O, P, N, M 为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (4.95, 2.00) {$O$};     % 实测：极点 O 下方
+  \node[zx label] at (6.85, 11.45) {$d\theta$}; % 实测：角 dθ 弧上方
+  \node[zx label] at (3.85, 18.80) {$\rho$}; % 实测：OP 左侧
+  \node[zx label] at (14.00, 17.50) {$\rho$}; % 实测：OM 右侧
+  \node[zx label] at (3.75, 33.40) {$P$};    % 实测：点 P 左侧
+  \node[zx label] at (3.55, 38.00) {$d\rho$}; % 实测：PN 左侧
+  \node[zx label] at (5.75, 43.30) {$N$};    % 实测：点 N 上方
+  \node[zx label] at (13.40, 38.80) {$ds$};  % 实测：曲线弧 MN 上方
+  \node[zx label] at (11.35, 31.05) {$\rho\,d\theta$}; % 实测：圆弧 MP 下方
+  \node[zx label, rotate=-32] at (12.65, 34.05) {$\frac{\pi}{2}-\psi$}; % 实测：角 π/2-ψ 标注（沿角内斜排，不压曲线弧）
+  \node[zx label] at (19.45, 34.75) {$\psi$}; % 实测：角 ψ 双弧上方
+  \node[zx label] at (21.05, 29.15) {$M$};   % 实测：点 M 右下方
+\end{tikzpicture}

@@ -9,32 +9,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=1.0, rotate=-8, line cap=round, line join=round]
-    \coordinate (O) at (0,0);
-    \coordinate (C) at (1.72, 0.48);
-    \coordinate (D) at (1.72, -0.48);
-    \coordinate (A) at (1.14, 0);
-    \coordinate (B) at (2.30, 0);
-
-    % 六根连杆（双线杆件风格）
-    \foreach \p/\q in {O/C, O/D, A/C, A/D, B/C, B/D} {
-      \draw[line width=2.2pt] (\p) -- (\q);
-      \draw[line width=1.0pt, white] (\p) -- (\q);
-    }
-
-    % 铰链圆点
-    \foreach \p in {O, A, B, C, D} {
-      \fill[white] (\p) circle (1.8pt);
-      \draw[thick] (\p) circle (1.8pt);
-    }
-    \fill (O) circle (0.7pt);
-
-    \node[left=2pt, font=\scriptsize] at (O) {$O$};
-    \node[left=2pt, font=\scriptsize] at (A) {$A$};
-    \node[right=2pt, font=\scriptsize] at (B) {$B$};
-    \node[above=2pt, font=\scriptsize] at (C) {$C$};
-    \node[below=2pt, font=\scriptsize] at (D) {$D$};
-  \end{tikzpicture}
+  \input{figures/fig069_1.tex}
   \captionof*{figure}{图\ 69.1}
 \end{minipage}
 
@@ -44,27 +19,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
-    \coordinate (O) at (0,0);
-    \coordinate (C) at (1.72, 0.56);
-    \coordinate (D) at (1.72, -0.56);
-    \coordinate (M) at (1.72, 0);
-    \coordinate (A) at (1.10, 0);
-    \coordinate (B) at (2.34, 0);
-
-    \draw[thick] (O) -- (C) -- (B) -- (D) -- cycle;
-    \draw[thick] (A) -- (C);
-    \draw[thick] (A) -- (D);
-    \draw (O) -- (B);
-    \draw (C) -- (D);
-
-    \fill (O) circle (1.1pt) node[left, font=\scriptsize] {$O$};
-    \fill (A) circle (1.1pt) node[below left=-1pt, font=\scriptsize] {$A$};
-    \fill (B) circle (1.1pt) node[right, font=\scriptsize] {$B$};
-    \fill (C) circle (1.1pt) node[above, font=\scriptsize] {$C$};
-    \fill (D) circle (1.1pt) node[below, font=\scriptsize] {$D$};
-    \fill (M) circle (1.1pt) node[above right=-1pt, font=\scriptsize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig069_2.tex}
   \captionof*{figure}{图\ 69.2}
 \end{minipage}
 \hfill

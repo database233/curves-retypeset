@@ -14,47 +14,7 @@
 \begin{minipage}[t]{0.47\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=0.82, >=Stealth, line cap=round, line join=round]
-    \def\a{0.92}
-    \def\th{35}
-    \pgfmathsetmacro{\xc}{\a/sin(\th)}
-    \pgfmathsetmacro{\xm}{\a*cos(\th)/sin(\th)*cos(\th)}
-    \pgfmathsetmacro{\ym}{\a*cos(\th)}
-
-    % 坐标轴 (右端足够长，避开虚线圆)
-    \draw[->] (-2.15, 0) -- (2.82, 0);
-    \node[below=1.5pt, font=\scriptsize] at (2.74, 0) {$x$};
-    \draw[->] (0, -1.25) -- (0, 1.38) node[left, font=\scriptsize] {$y$};
-
-    % 渐近线 y = +/- a
-    \draw[densely dashed] (-2.08, \a) -- (2.48, \a);
-    \draw[densely dashed] (-2.08, -\a) -- (2.48, -\a);
-
-    % 动圆 C (虚线)
-    \draw[densely dashed] (\xc, 0) circle (\a);
-
-    % 卡帕曲线四条分支 (左右上下对称延伸至渐近线附近)
-    \draw[very thick, curveblue, domain=22:158, samples=160, variable=\t]
-      plot ({\a*cos(\t)*cos(\t)/sin(\t)}, {\a*cos(\t)});
-    \draw[very thick, curveblue, domain=202:338, samples=160, variable=\t]
-      plot ({\a*cos(\t)*cos(\t)/sin(\t)}, {\a*cos(\t)});
-
-    % 切线 OM 与半径 CM，切点直角记号
-    \coordinate (O) at (0,0);
-    \coordinate (C) at (\xc, 0);
-    \coordinate (M) at (\xm, \ym);
-    \draw (O) -- ($(O)!1.25!(M)$);
-    \draw (C) -- (M) node[midway, above right=-1pt, font=\scriptsize] {$a$};
-    \draw ($(M)+(\th+180:0.14)$) -- ++(\th-90:0.14) -- ($(M)+(\th-90:0.14)$);
-
-    % 标注角 theta
-    \draw (0.36, 0) arc (0:\th:0.36);
-    \node[font=\scriptsize] at (17:0.50) {$\theta$};
-
-    \node[below left=-1pt, font=\scriptsize] at (O) {$O$};
-    \fill (C) circle (1.2pt) node[below=1pt, font=\scriptsize] {$C$};
-    \fill (M) circle (1.2pt) node[above=2.5pt, font=\scriptsize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig076_1.tex}
   \captionof*{figure}{图\ 76.1}
 \end{minipage}
 

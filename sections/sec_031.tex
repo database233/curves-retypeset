@@ -10,49 +10,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.80, >=Stealth, line cap=round, line join=round]
-    % 2r = 1.38, l = 0.82, theta = 32 deg
-    \def\twoR{1.38}
-    \def\l{0.82}
-    \def\th{32}
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\twoR, 0);
-    \coordinate (N) at ({\twoR*cos(\th)*cos(\th)}, {\twoR*cos(\th)*sin(\th)});
-    \coordinate (M) at ({(\twoR*cos(\th)+\l)*cos(\th)}, {(\twoR*cos(\th)+\l)*sin(\th)});
-    \coordinate (M1) at ({(\twoR*cos(\th)-\l)*cos(\th)}, {(\twoR*cos(\th)-\l)*sin(\th)});
-    \coordinate (D) at ({\twoR + \l*cos(\th)}, {\l*sin(\th)});
-    \coordinate (D1) at ({\twoR - \l*cos(\th)}, {-\l*sin(\th)});
-
-    % 极轴射线（从 O 点向右）
-    \draw[->] (O) -- (2.72, 0);
-
-    % 辅助圆 A (半径 l)
-    \draw (A) circle (\l);
-
-    % 帕斯卡蜗线 rho = 2r cos theta + l
-    \draw[very thick, curveblue, domain=0:360, samples=220, variable=\t]
-      plot ({(\twoR*cos(\t)+\l)*cos(\t)}, {(\twoR*cos(\t)+\l)*sin(\t)});
-
-    % 辅助连线：OM, AN, D1-A-D, MD, M1D1
-    \draw (O) -- (M);
-    \draw (A) -- (N);
-    \draw (D1) -- (D);
-    \draw (M) -- (D);
-    \draw (M1) -- (D1);
-
-    % 直角记号 (AN perp OM, MD perp AD)
-    \draw ($(N)!0.12!(O)$) -- ($($(N)!0.12!(O)$) + ($(N)!0.12!(A)$) - (N)$) -- ($(N)!0.12!(A)$);
-    \draw ($(D)!0.12!(M)$) -- ($($(D)!0.12!(M)$) + ($(D)!0.12!(A)$) - (D)$) -- ($(D)!0.12!(A)$);
-
-    % 关键点与标签
-    \fill (O) circle (1.3pt) node[left=1pt, font=\footnotesize] {$O$};
-    \fill (A) circle (1.3pt) node[below, font=\footnotesize] {$A$};
-    \fill (N) circle (1.3pt) node[above left=-1pt, font=\footnotesize] {$N$};
-    \fill (M) circle (1.4pt) node[above right=-1pt, font=\footnotesize] {$M$};
-    \fill (M1) circle (1.4pt) node[above left=0.5pt, fill=white, inner sep=0.4pt, font=\footnotesize] {$M_1$};
-    \fill (D) circle (1.3pt) node[below right=-2pt, font=\footnotesize] {$D$};
-    \fill (D1) circle (1.3pt) node[below left=-2pt, font=\footnotesize] {$D_1$};
-  \end{tikzpicture}
+  \input{figures/fig031_1}
   \captionof*{figure}{图\ 31.1}
 \end{minipage}
 

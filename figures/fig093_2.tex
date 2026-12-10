@@ -1,0 +1,90 @@
+%% 图 93.2　《形形色色的曲线》　扫描 PDF p.173 ／ 原书第 165 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图93.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 43.9 × 36.2 mm（已切掉底部图注 4.74 mm），采用原图坐标系（左下角为原点，单位毫米）。
+%% 注：已依总编审校平台返修意见“返修，不符合数学要求”改按严格对数螺线 \rho = rA * exp(m * \theta) 重绘。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{16.85}                             % 拟合：极点 O 横坐标
+  \def\Oy{24.67}                             % 拟合：极点 O 纵坐标
+  \def\rA{18.51}                             % 拟合：C_1 在极轴 OP (\theta=0) 处极半径 OA
+  \def\mLog{0.2215}                          % 拟合：对数螺线指数系数 m（\rho = rA * e^{m\theta}）
+  \def\thB{-23.61}                           % 实测：OB 极角 \theta（度）
+  \def\alphaDeg{58.96}                       % 拟合：顺时针旋转角 \alpha（度）
+  \def\rP{22.60}                             % 实测：极轴 OP 箭头尖端距 O 长度
+  \def\rPp{22.20}                            % 实测：旋转极轴 OP' 箭头尖端距 O 长度
+
+  % ---- 导出量（第 93 节：\rho = rA * e^{m\theta}，C_2 为 C_1 绕 O 顺时针旋转 \alpha 之像）----
+  \pgfmathsetmacro{\thBrad}{\thB*pi/180}                   % 公式：B 点极角（弧度）
+  \pgfmathsetmacro{\alpRad}{\alphaDeg*pi/180}              % 公式：旋转角 \alpha（弧度）
+  \pgfmathsetmacro{\thAp}{-\alphaDeg}                      % 公式：A'、C 极角 -\alpha（度）
+  \pgfmathsetmacro{\thBp}{\thB - \alphaDeg}                % 公式：B'、D 极角 \theta - \alpha（度）
+  \pgfmathsetmacro{\rB}{\rA*exp(\mLog*\thBrad)}            % 公式：OB = rA * e^{m\theta}
+  \pgfmathsetmacro{\rC}{\rA*exp(-\mLog*\alpRad)}           % 公式：OC = rA * e^{-m\alpha}
+  \pgfmathsetmacro{\rD}{\rA*exp(\mLog*(\thBrad-\alpRad))}  % 公式：OD = rA * e^{m(\theta-\alpha)}
+  \pgfmathsetmacro{\Ax}{\Ox + \rA}                         % 公式：点 A 横坐标
+  \pgfmathsetmacro{\Ay}{\Oy}                               % 公式：点 A 纵坐标
+  \pgfmathsetmacro{\Bx}{\Ox + \rB*cos(\thB)}               % 公式：点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy + \rB*sin(\thB)}               % 公式：点 B 纵坐标
+  \pgfmathsetmacro{\Cx}{\Ox + \rC*cos(\thAp)}              % 公式：点 C 横坐标
+  \pgfmathsetmacro{\Cy}{\Oy + \rC*sin(\thAp)}              % 公式：点 C 纵坐标
+  \pgfmathsetmacro{\Dx}{\Ox + \rD*cos(\thBp)}              % 公式：点 D 横坐标
+  \pgfmathsetmacro{\Dy}{\Oy + \rD*sin(\thBp)}              % 公式：点 D 纵坐标
+  \pgfmathsetmacro{\Apx}{\Ox + \rA*cos(\thAp)}             % 公式：点 A' 横坐标（OA'=OA）
+  \pgfmathsetmacro{\Apy}{\Oy + \rA*sin(\thAp)}             % 公式：点 A' 纵坐标
+  \pgfmathsetmacro{\Bpx}{\Ox + \rB*cos(\thBp)}             % 公式：点 B' 横坐标（OB'=OB）
+  \pgfmathsetmacro{\Bpy}{\Oy + \rB*sin(\thBp)}             % 公式：点 B' 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                     % 拟合：极点 O
+  \ZXpt{A}{(\Ax, \Ay)}                                     % 公式：C_1 与 OP 交点 A
+  \ZXpt{B}{(\Bx, \By)}                                     % 公式：C_1 上任意点 B
+  \ZXpt{C}{(\Cx, \Cy)}                                     % 公式：OP' 与 C_1 交点 C
+  \ZXpt{D}{(\Dx, \Dy)}                                     % 公式：OB' 与 C_1 交点 D
+  \ZXpt{Ap}{(\Apx, \Apy)}                                  % 公式：A 绕 O 顺转 \alpha 得 A'
+  \ZXpt{Bp}{(\Bpx, \Bpy)}                                  % 公式：B 绕 O 顺转 \alpha 得 B'
+  \ZXpt{P}{({\Ox + \rP}, \Oy)}                             % 实测：极轴 OP 右端箭头尖端
+  \ZXpt{Pp}{({\Ox + \rPp*cos(\thAp)}, {\Oy + \rPp*sin(\thAp)})} % 公式：OP' 下端箭头尖端
+
+  % ---- 极轴、旋转轴与辅助弦（箭头共 2 个：OP 右端、OP' 下端）----
+  \draw[zx main, ->] (O) -- (P);                           % 公式：极轴 OP（实线带箭头）
+  \draw[zx main] (O) -- (B);                               % 公式：极半径 OB（实线无箭头）
+  \draw[zx main, zx dash, ->] (O) -- (Pp);                 % 公式：旋转极轴 OP'（虚线带箭头）
+  \draw[zx main, zx dash] (O) -- (Bp);                     % 公式：极半径 OB'（虚线无箭头）
+  \draw[zx main] (A) -- (B);                               % 公式：实线弦 AB
+  \draw[zx main] (Bp) -- (Ap);                             % 公式：实线弦 B'A'
+  \draw[zx main, zx dash] (D) -- (C);                      % 公式：虚线弦 DC
+
+  % ---- 实线对数螺线 C_1（\rho = rA * e^{m\theta}，严格过 A, B, C, D）----
+  \draw[zx thick] plot[domain=-10.2:0.06, samples=260, variable=\t]
+    ({\Ox + \rA*exp(\mLog*\t)*cos(\t r)}, {\Oy + \rA*exp(\mLog*\t)*sin(\t r)}); % 公式：对数螺线 C_1
+
+  % ---- 虚线对数螺线 C_2（严格由 C_1 绕极点 O 顺时针旋转 \alpha 得到，过 A', B'）----
+  \begin{scope}[rotate around={-\alphaDeg:(O)}]
+    \draw[zx thick, zx dash] plot[domain=-10.2:0.12, samples=260, variable=\t]
+      ({\Ox + \rA*exp(\mLog*\t)*cos(\t r)}, {\Oy + \rA*exp(\mLog*\t)*sin(\t r)}); % 公式：对数螺线 C_2
+  \end{scope}
+
+  % ---- 关键点记号（1 个空心圆圈 O + 6 个实心点 A, B, C, D, A', B'）----
+  \node[zx odot] at (O) {};
+  \node[zx dot] at (A) {};
+  \node[zx dot] at (B) {};
+  \node[zx dot] at (C) {};
+  \node[zx dot] at (D) {};
+  \node[zx dot] at (Ap) {};
+  \node[zx dot] at (Bp) {};
+
+  % ---- 标注（共 11 处，位置照原图实测中心）----
+  \node[zx label] at (18.78, 26.42) {$O$};                 % 实测（按 check 精调贴合原图且避让 C2）
+  \node[zx label] at (33.30, 26.25) {$A$};                 % 实测
+  \node[zx label] at (37.55, 22.75) {$P$};                 % 实测
+  \node[zx label] at (33.60, 17.50) {$B$};                 % 实测
+  \node[zx label] at (11.12, 16.54) {$C_1$};               % 实测
+  \node[zx label] at (4.16, 14.79) {$C_2$};                % 实测
+  \node[zx label] at (16.71, 13.11) {$D$};                 % 实测
+  \node[zx label] at (24.90, 13.70) {$C$};                 % 实测
+  \node[zx label] at (27.55, 11.45) {$A'$};                % 实测
+  \node[zx label] at (18.80, 6.20) {$B'$};                 % 实测
+  \node[zx label] at (29.60, 6.53) {$P'$};                 % 实测
+\end{tikzpicture}

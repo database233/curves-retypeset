@@ -1,0 +1,80 @@
+%% 图 47.2　《形形色色的曲线》　扫描 PDF p.89 ／ 原书第 81 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图47.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 43.3 × 41.2 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{16.85}                             % 实测：基圆圆心（原点）O 横坐标
+  \def\Oy{13.60}                             % 实测：基圆圆心（原点）O 纵坐标
+  \def\a{7.85}                               % 实测：基圆半径 a
+  \def\phideg{64.26}                         % 实测：参数角 φ = ∠AOB（度，由点 B 与 P 坐标反求）
+  \def\phiMax{141.0}                         % 实测：渐伸线绘制终角（度）
+  \def\axL{4.45}                             % 实测：x 轴左端点 x
+  \def\axR{36.40}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{2.15}                             % 实测：y 轴下端点 y
+  \def\ayT{37.60}                            % 实测：y 轴上端箭头尖端 y
+  \def\extOB{4.50}                           % 实测：过 B 沿 OB 方向延长线段长
+  \def\extH{5.80}                            % 实测：过 B 水平向右参考线段长
+  \def\rSq{1.25}                             % 实测：B 处直角记号边长
+  \def\rPhiO{1.75}                           % 实测：O 处角 φ 弧半径
+  \def\rPhiB{2.00}                           % 实测：B 处角 φ 弧半径
+  \def\rSubB{3.15}                           % 实测：B 处角 φ - π/2 弧半径
+
+  % ---- 导出量（正文：BP = aφ，BP ⊥ OB，幅角 φ - π/2）----
+  \pgfmathsetmacro{\phirad}{\phideg*pi/180}  % 公式：参数角 φ（弧度）
+  \pgfmathsetmacro{\Bx}{\Ox+\a*cos(\phideg)} % 公式：基圆切点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy+\a*sin(\phideg)} % 公式：基圆切点 B 纵坐标
+  \pgfmathsetmacro{\Px}{\Ox+\a*(cos(\phideg)+\phirad*sin(\phideg))} % 公式：渐伸线点 P 横坐标
+  \pgfmathsetmacro{\Py}{\Oy+\a*(sin(\phideg)-\phirad*cos(\phideg))} % 公式：渐伸线点 P 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{({\Ox+\a}, \Oy)}                  % 公式：渐伸线起点 A(a, 0)
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：基圆对应点 B
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：渐伸线动点 P(x, y)
+  \ZXpt{Bext}{({\Bx+\extOB*cos(\phideg)}, {\By+\extOB*sin(\phideg)})} % 实测：OB 延长线端点
+  \ZXpt{Bref}{({\Bx+\extH}, \By)}            % 实测：过 B 水平向右参考线端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy); % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT); % 实测：y 轴
+  % 2. 基圆 O 与圆的渐伸线
+  \draw[zx main] (O) circle (\a);            % 公式：基圆 O
+  \draw[zx thick, smooth, domain=0:\phiMax, samples=90, variable=\t]
+    plot ({\Ox + \a*(cos(\t) + (\t*pi/180)*sin(\t))},
+          {\Oy + \a*(sin(\t) - (\t*pi/180)*cos(\t))}); % 公式：圆的渐伸线参数方程
+  % 3. 向量 OB、BP、OP 及 B 处辅助延长线
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (B); % 公式：向量 OB
+  \draw[zx main, ->, shorten >=0.48mm] (B) -- (P); % 公式：切线向量 BP
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (P); % 公式：向量 OP
+  \draw[zx thin] (B) -- (Bext);              % 实测：OB 延长线
+  \draw[zx thin] (B) -- (Bref);              % 实测：过 B 水平向右参考线
+  % 4. B 处直角记号（OB ⊥ BP）
+  \draw[zx thin]
+    ($(B)+({\phideg+180}:\rSq)$) --
+    ($(B)+({\phideg+180}:\rSq)+({\phideg-90}:\rSq)$) --
+    ($(B)+({\phideg-90}:\rSq)$);             % 公式：直角记号
+  % 5. 角弧：O 处 φ（逆时针箭头）、B 处 φ（逆时针箭头）、B 处 φ-π/2（无箭头+斜引出线）
+  \draw[zx thin, ->] ($(O)+(0:\rPhiO)$) arc[start angle=0, end angle=\phideg, radius=\rPhiO]; % 实测：O 处角 φ 弧
+  \draw[zx thin, ->] ($(B)+(0:\rPhiB)$) arc[start angle=0, end angle=\phideg, radius=\rPhiB]; % 实测：B 处角 φ 弧
+  \draw[zx thin] ($(B)+(0:\rSubB)$) arc[start angle=0, end angle={\phideg-90}, radius=\rSubB]; % 实测：角 φ - π/2 弧
+  \draw[zx thin] ($(B)+({0.5*(\phideg-90)}:\rSubB)$) -- (30.70, 24.55); % 实测：角 φ - π/2 引出细线
+
+  % ---- 关键点记号（3 个实心黑点：O, B, P；原图 A 无点）----
+  \foreach \pt in {O, B, P} {
+    \node[zx dot] at (\pt) {};               % 原图：O, B, P 为实心黑点，A 无黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (15.00, 36.10) {$y$};   % 实测：y 轴顶端左侧
+  \node[zx label] at (34.50, 11.75) {$x$};   % 实测：x 轴右端下方
+  \node[zx label] at (15.30, 11.75) {$O$};   % 实测：原点 O 左下方
+  \node[zx label] at (25.75, 11.75) {$A$};   % 实测：点 A 右下方
+  \node[zx label] at (19.45, 23.00) {$B$};   % 实测：点 B 左上方
+  \node[zx label] at (19.15, 15.80) {$\phi$}; % 实测：O 处角 φ 弧右侧
+  \node[zx label] at (23.55, 22.65) {$\phi$}; % 实测：B 处角 φ 弧右侧
+  \node[zx label] at (35.00, 24.80) {$\phi-\dfrac{\pi}{2}$}; % 实测：引出线右端
+  \node[zx label] at (33.40, 16.75) {$P(x,y)$}; % 实测：点 P 右侧
+\end{tikzpicture}

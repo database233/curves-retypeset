@@ -1,0 +1,68 @@
+%% 图 1.3　《形形色色的曲线》　扫描 PDF p.10 ／ 原书第 2 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图1.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\xL{4.758}                             % 实测：矩形左边 x 坐标
+  \def\xR{31.394}                            % 实测：矩形右边 x 坐标
+  \def\yB{3.865}                             % 实测：矩形底边（准线 a）y 坐标
+  \def\yT{22.700}                            % 实测：矩形顶边 y 坐标
+  \def\Fx{18.600}                            % 拟合：焦点 F 的 x 坐标
+  \def\Fy{10.150}                            % 拟合：焦点 F 的 y 坐标
+  \def\Mx{27.075}                            % 拟合：垂足 M 的 x 坐标
+  \def\Nx{23.950}                            % 拟合：垂足 N 的 x 坐标
+
+  % ---- 关键点（全部由公式严格确定）----
+  \ZXpt{O0}{(\xL, \yB)}                      % 实测：矩形左下角
+  \ZXpt{C}{(\xR, \yB)}                       % 实测：矩形右下角
+  \ZXpt{F}{(\Fx, \Fy)}                       % 拟合：焦点 F
+  \ZXpt{M}{(\Mx, \yB)}                       % 拟合：点 M
+  \ZXpt{N}{(\Nx, \yB)}                       % 拟合：垂足 N
+  % 折痕 l 为 FM 垂直平分线
+  \pgfmathsetmacro{\Kx}{0.5*(\Fx+\Mx)}       % 公式：FM 中点 K 的 x 坐标
+  \pgfmathsetmacro{\Ky}{0.5*(\Fy+\yB)}       % 公式：FM 中点 K 的 y 坐标
+  \ZXpt{K}{(\Kx, \Ky)}                       % 公式：FM 中点 K
+  \pgfmathsetmacro{\nx}{\Mx-\Fx}             % 公式：法向量 n 的 x 分量
+  \pgfmathsetmacro{\ny}{\yB-\Fy}             % 公式：法向量 n 的 y 分量
+  \pgfmathsetmacro{\nsq}{\nx*\nx+\ny*\ny}    % 公式：|n|^2
+  % 折痕交底边于 A1，交右边于 A2
+  \pgfmathsetmacro{\xAone}{\Kx-(\yB-\Ky)*\ny/\nx}  % 公式：A1 的 x 坐标
+  \pgfmathsetmacro{\yAtwo}{\Ky-(\xR-\Kx)*\nx/\ny}  % 公式：A2 的 y 坐标
+  \ZXpt{A1}{(\xAone, \yB)}                   % 公式：折痕下端点 A1
+  \ZXpt{A2}{(\xR, \yAtwo)}                   % 公式：折痕右端点 A2
+  % 右下角 C 关于 l 的对称点 C'
+  \pgfmathsetmacro{\dotC}{((\xR-\Kx)*\nx+(\yB-\Ky)*\ny)/\nsq} % 公式：C 到 l 的有向投影参数
+  \pgfmathsetmacro{\Cpx}{\xR-2*\dotC*\nx}    % 公式：对称角点 C' 的 x 坐标
+  \pgfmathsetmacro{\Cpy}{\yB-2*\dotC*\ny}    % 公式：对称角点 C' 的 y 坐标
+  \ZXpt{Cp}{(\Cpx, \Cpy)}                    % 公式：折起角点虚线位置 C'
+  % P = (Mx, y_l(Mx)) 与 Q = (Nx, y_l(Nx))
+  \pgfmathsetmacro{\Py}{\Ky-(\Mx-\Kx)*\nx/\ny}     % 公式：切点 P 的 y 坐标
+  \pgfmathsetmacro{\Qy}{\Ky-(\Nx-\Kx)*\nx/\ny}     % 公式：任意点 Q 的 y 坐标
+  \ZXpt{P}{(\Mx, \Py)}                       % 公式：切点 P（MP ⊥ a ∩ l）
+  \ZXpt{Q}{(\Nx, \Qy)}                       % 公式：点 Q（QN ⊥ a ∩ l）
+
+  % ---- 线条（虚实均经 4 倍放大原图核实）----
+  \draw[zx main] (\xL, \yB) rectangle (\xR, \yT);  % 实测：完整矩形纸片外框
+  \draw[zx main, zx dash] (A1) -- (Cp) -- (A2);    % 公式：折角原位置虚线
+  \draw[zx main] (A1) -- (A2);                     % 公式：折痕 l
+  \draw[zx main] (P) -- (M);                       % 公式：垂线 PM（实线）
+  \draw[zx main] (P) -- (F);                       % 公式：焦半径 PF（实线）
+  \draw[zx main] (F) -- (M);                       % 公式：对称连线 FM（实线）
+  \draw[zx main, zx dash] (Q) -- (F);              % 公式：辅助线 QF（虚线）
+  \draw[zx main, zx dash] (Q) -- (M);              % 公式：辅助线 QM（虚线）
+  \draw[zx main, zx dash] (Q) -- (N);              % 公式：垂线 QN（虚线）
+
+  % ---- 直角符号（原图均位于垂线右侧）----
+  \def\rtSz{0.95}                            % 实测：直角方框边长
+  \draw[zx thin] (M) ++(0, \rtSz) -- ++(\rtSz, 0) -- ++(0, -\rtSz); % 原图：M 处右侧直角记号
+  \draw[zx thin] (N) ++(0, \rtSz) -- ++(\rtSz, 0) -- ++(0, -\rtSz); % 原图：N 处右侧直角记号
+
+  % ---- 标注（原图字框中心实测；全图无点记号）----
+  \node[zx label] at (7.24, 2.33) {$a$};     % 实测：准线标注 a
+  \node[zx label] at (17.27, 9.57) {$F$};    % 实测：焦点标注 F
+  \node[zx label] at (26.88, 14.06) {$P$};   % 实测：切点标注 P
+  \node[zx label] at (29.76, 14.31) {$l$};   % 实测：折痕标注 l
+  \node[zx label] at (25.44, 8.64) {$Q$};    % 实测：点标注 Q
+  \node[zx label] at (23.50, 2.07) {$N$};    % 实测：垂足标注 N
+  \node[zx label] at (27.09, 2.03) {$M$};    % 实测：点标注 M
+\end{tikzpicture}

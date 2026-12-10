@@ -1,0 +1,52 @@
+%% 图 25.1　《形形色色的曲线》　扫描 PDF p.47 ／ 原书第 39 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图25.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 42.2 × 35.3 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{20.006}                            % 拟合：fit --xy 给出原点 O 横坐标
+  \def\Oy{15.708}                            % 拟合：fit --xy 给出原点 O 纵坐标
+  \def\R{12.2557}                            % 拟合：fit --xy 给出定圆半径 R（残差中位 0.081 mm）
+  \pgfmathsetmacro{\r}{0.25*\R}              % 公式：动圆半径 r = R/4
+  \def\phiDeg{29.8}                          % 实测：动圆圆心方位角 phi（由 C(27.95, 20.29) 实测，度）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：定圆圆心与原点 O
+  \ZXpt{A}{({\Ox + \R}, \Oy)}                % 公式：右尖点与 x 轴交点 A(R, 0)
+  \ZXpt{C}{({\Ox + 0.75*\R*cos(\phiDeg)}, {\Oy + 0.75*\R*sin(\phiDeg)})} % 公式：动圆圆心 C((3R/4)cos phi, (3R/4)sin phi)
+  \ZXpt{P}{({\Ox + \R*(cos(\phiDeg))^3}, {\Oy + \R*(sin(\phiDeg))^3})}   % 公式：星形线上点 P(R cos^3 phi, R sin^3 phi)
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头）
+  \draw[zx main, ->] (4.40, \Oy) -- (37.59, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.10) -- (\Ox, 31.92);        % 实测：y 轴上下端点
+
+  % 定圆 O（半径 R）与动圆 C（半径 r = R/4）
+  \draw[zx main] (O) circle (\R);                        % 公式：定圆 O
+  \draw[zx thin] (C) circle (\r);                        % 公式：动圆 C
+
+  % 星形线（按四象限尖点分段绘制，保证尖点锐利）
+  \draw[zx thick]
+    plot[domain=0:90, samples=60, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- plot[domain=90:180, samples=60, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- plot[domain=180:270, samples=60, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- plot[domain=270:360, samples=60, variable=\u]
+      ({\Ox + \R*(cos(\u))^3}, {\Oy + \R*(sin(\u))^3})
+    -- cycle;                                            % 公式：星形线参数方程（分段保持尖点）
+
+  % ---- 点记号（C 为小空心圆圈，P 为实心点；O 与 A 无圆点）----
+  \node[zx odot, minimum size=0.80mm] at (C) {};         % 原图：动圆圆心 C 为空心小圆圈
+  \node[zx dot] at (P) {};                               % 原图：轨迹点 P 为实心圆点
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (18.61, 30.66) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (28.00, 21.84) {$C$};               % 实测：空心点 C 正上方
+  \node[zx label] at (28.89, 18.85) {$P$};               % 实测：点 P 右上方
+  \node[zx label] at (18.84, 14.23) {$O$};               % 实测：原点 O 左下方
+  \node[zx label] at (33.75, 14.42) {$A$};               % 实测：右尖点 A 右下方
+  \node[zx label] at (36.71, 14.48) {$x$};               % 实测：x 轴箭头下方
+\end{tikzpicture}

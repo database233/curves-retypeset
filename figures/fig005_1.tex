@@ -1,0 +1,77 @@
+%% 图 5.1　《形形色色的曲线》　扫描 PDF p.14 ／ 原书第 6 页
+%% 按 review/插图复刻标准.md（v1.1 路线 A：纯 TikZ 精密光学作图）复刻；复刻卡：review/复刻卡/图5.1.md
+%% 原图裁片 47.33 × 20.07 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (3.2, 0.5) rectangle (43.6, 17.0); % 原图：紧贴墨迹外接框留白
+
+  % ---- 参数（光学系统由原图实测与共焦双曲副镜方程确定）----
+  \def\yO{8.650}                               % 实测：主光轴纵坐标
+  \def\xTL{10.050}                            % 实测：镜筒左端 x
+  \def\xTR{34.400}                            % 实测：镜筒右端 x
+  \def\yTB{1.150}                            % 实测：镜筒下壁 y
+  \def\yTT{16.150}                            % 实测：镜筒上壁 y
+  \def\xVone{33.650}                             % 实测：主镜顶点 x
+  \def\kPone{0.019556}                            % 拟合：主镜凹面曲率系数
+  \def\xcH{18.6100}                               % 公式：副镜双曲线中心 x
+  \def\aH{5.2600}                                 % 公式：副镜双曲线实半轴
+  \def\bH{14.8881}                                 % 公式：副镜双曲线虚半轴
+  \def\xEye{39.350}                             % 实测：右侧双凸目镜中心 x
+  \def\yHole{0.85}                                  % 实测：主镜中心透光小孔半高
+
+  % ---- 关键点（全部由卡塞格伦共焦光路公式确定）----
+  \ZXpt{CH}{(\xcH, \yO)}                          % 公式：副镜双曲线中心 CH
+  \ZXpt{F1}{(2.820, \yO)}                    % 公式：主镜焦点（副镜虚焦点）F1
+  \ZXpt{F2}{(34.400, \yO)}                    % 公式：卡塞格伦实焦点（主镜小孔处）F2
+  \ZXpt{InT}{(3.90, 15.070)}               % 实测：上入射平行光左端
+  \ZXpt{InB}{(3.90, 2.230)}               % 实测：下入射平行光左端
+  \ZXpt{P1T}{(32.8440, 15.0700)}          % 公式：上主镜反射点
+  \ZXpt{P1B}{(32.8440, 2.2300)}          % 公式：下主镜反射点
+  \ZXpt{P2T}{(13.2909, 10.8890)}               % 公式：上副镜反射点（在双曲线上）
+  \ZXpt{P2B}{(13.2909, 6.4110)}               % 公式：下副镜反射点（在双曲线上）
+  \ZXpt{EyeT}{(39.3500, 9.1750)}     % 公式：上出射光经目镜折射点
+  \ZXpt{EyeB}{(39.3500, 8.1250)}     % 公式：下出射光经目镜折射点
+  \ZXpt{OutT}{(42.70, 9.1750)}          % 实测：上平行出射光右端
+  \ZXpt{OutB}{(42.70, 8.1250)}          % 实测：下平行出射光右端
+
+  % ---- 1. 望远镜镜筒外框（纯黑实线矩形，右端中央小孔处留口）----
+  \draw[zx thick] (\xTL, \yTB) -- (\xTL, \yTT) -- (\xTR, \yTT) -- (\xTR, {\yO + \yHole}); % 实测：镜筒左上右壁
+  \draw[zx thick] (\xTL, \yTB) -- (\xTR, \yTB) -- (\xTR, {\yO - \yHole});                 % 实测：镜筒下右壁
+
+  % ---- 2. 主镜凹面弧（上下两半，中间开孔供光线穿过）----
+  \draw[zx thick] plot[domain=\yHole:7.50, samples=40, variable=\d] % 公式：主镜上半凹面弧
+    ({\xVone - \kPone*\d*\d}, {\yO + \d});
+  \draw[zx thick] plot[domain=-7.50:-\yHole, samples=40, variable=\d] % 公式：主镜下半凹面弧
+    ({\xVone - \kPone*\d*\d}, {\yO + \d});
+  % 主镜中心小孔上下短水平缘
+  \draw[zx main] ({\xVone - \kPone*\yHole*\yHole}, {\yO + \yHole}) -- (\xTR, {\yO + \yHole}); % 公式：孔上缘
+  \draw[zx main] ({\xVone - \kPone*\yHole*\yHole}, {\yO - \yHole}) -- (\xTR, {\yO - \yHole}); % 公式：孔下缘
+
+  % ---- 3. 双曲面副镜（薄透镜/凸面镜形轮廓 + 下方单根竖直支架，照原图）----
+  \draw[zx thick] plot[domain=-2.15:2.15, samples=40, variable=\d] % 公式：副镜右面（双曲反射面）
+    ({\xcH - \aH*sqrt(1 + \d*\d/(\bH*\bH))}, {\yO + \d});
+  \draw[zx thick] plot[domain=-2.15:2.15, samples=40, variable=\d] % 实测：副镜左背面微弧
+    ({12.65 + 0.045*\d*\d}, {\yO + \d});
+  \draw[zx thick] (12.86, {\yO + 2.15}) -- ({\xcH - \aH*sqrt(1 + 2.15*2.15/(\bH*\bH))}, {\yO + 2.15}); % 实测：副镜顶封边
+  \draw[zx thick] (12.86, {\yO - 2.15}) -- ({\xcH - \aH*sqrt(1 + 2.15*2.15/(\bH*\bH))}, {\yO - 2.15}); % 实测：副镜底封边
+  \draw[zx main] (12.75, \yTB) -- (12.75, {\yO - 2.15}); % 实测：下方单根支架杆
+
+  % ---- 4. 右侧双凸目镜（原图清晰绘出，令交叉光线折射为平行出射光）----
+  \draw[zx thick] (\xEye, {\yO - 1.05}) .. controls ({\xEye - 0.52}, {\yO - 0.45}) and ({\xEye - 0.52}, {\yO + 0.45}) .. (\xEye, {\yO + 1.05}); % 实测：目镜左凸面
+  \draw[zx thick] (\xEye, {\yO - 1.05}) .. controls ({\xEye + 0.52}, {\yO - 0.45}) and ({\xEye + 0.52}, {\yO + 0.45}) .. (\xEye, {\yO + 1.05}); % 实测：目镜右凸面
+
+  % ---- 5. 精确光学点划线与方向箭头（照原图点划线型与箭头位置）----
+  \begin{scope}[zx main, dashdotted]
+    % 入射平行光（左端带向右箭头）
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.11 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (InT) -- (P1T); % 公式：上入射光
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.11 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (InB) -- (P1B); % 公式：下入射光
+    % 第一次反射（主镜 -> 副镜，中段带向左箭头）
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.62 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (P1T) -- (P2T); % 公式：上一次反射
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.62 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (P1B) -- (P2B); % 公式：下一次反射
+    % 第二次反射（副镜 -> 焦点 F2 -> 目镜，前段带向右箭头）
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.34 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (P2T) -- (F2) -- (EyeB); % 公式：上二次反射经F2交叉
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.34 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (P2B) -- (F2) -- (EyeT); % 公式：下二次反射经F2交叉
+    % 目镜平行出射光（末端向右箭头）
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.85 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (EyeT) -- (OutT); % 公式：上平行出射
+    \draw[postaction={decorate, decoration={markings, mark=at position 0.85 with {\arrow{Stealth[length=2.2mm, width=1.0mm]}}}}] (EyeB) -- (OutB); % 公式：下平行出射
+  \end{scope}
+\end{tikzpicture}

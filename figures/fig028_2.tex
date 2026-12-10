@@ -1,0 +1,79 @@
+%% 图 28.2　《形形色色的曲线》　扫描 PDF p.54 ／ 原书第 46 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图28.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 38.6 × 38.5 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{8.084}                             % 拟合：fit --polar 给出尖点（极点）A 横坐标
+  \def\Ay{18.089}                            % 拟合：fit --polar 给出尖点（极点）A 纵坐标
+  \def\r{6.485}                              % 拟合：fit --polar 给出定圆 C 半径 r（残差中位 0.081 mm）
+  \def\thOne{48.5}                           % 实测：构造线 NM 极角（度，由 M, P, N 空心圈位置反求）
+  \def\thTwo{13.5}                           % 实测：第二构造线极角（度，距离变换扫描最大误差 0.081 mm）
+
+  % ---- 关键点 ----
+  \ZXpt{A}{(\Ax, \Ay)}                                                               % 拟合：尖点（极点）A
+  \ZXpt{C}{({\Ax + \r}, \Ay)}                                                        % 公式：定圆圆心 C(r, 0)
+  \ZXpt{B}{({\Ax + 2*\r}, \Ay)}                                                      % 公式：水平直径端 B(2r, 0)
+  \ZXpt{M0}{({\Ax + 4*\r}, \Ay)}                                                     % 公式：水平射线与心脏线交点 (4r, 0)
+  \ZXpt{P}{({\Ax + 2*\r*cos(\thOne)*cos(\thOne)}, {\Ay + 2*\r*cos(\thOne)*sin(\thOne)})}       % 公式：射线 AM 与圆 C 交点 P
+  \ZXpt{M}{({\Ax + 2*\r*(1+cos(\thOne))*cos(\thOne)}, {\Ay + 2*\r*(1+cos(\thOne))*sin(\thOne)})} % 公式：心脏线上点 M
+  \ZXpt{N}{({\Ax - 2*\r*(1-cos(\thOne))*cos(\thOne)}, {\Ay - 2*\r*(1-cos(\thOne))*sin(\thOne)})} % 公式：心脏线上点 N
+  \ZXpt{P2}{({\Ax + 2*\r*cos(\thTwo)*cos(\thTwo)}, {\Ay + 2*\r*cos(\thTwo)*sin(\thTwo)})}       % 公式：第二射线与圆 C 交点
+  \ZXpt{M2}{({\Ax + 2*\r*(1+cos(\thTwo))*cos(\thTwo)}, {\Ay + 2*\r*(1+cos(\thTwo))*sin(\thTwo)})} % 公式：第二射线与心脏线交点
+
+  % ---- 线条 ----
+  % 定圆 C（半径 r，直径 AB）
+  \draw[zx main] (C) circle (\r);                                                    % 公式：定圆 C
+  % 三条构造射线：水平极轴 AM0、斜线 NM、第二射线 AM2
+  \draw[zx main] (A) -- (M0);                                                        % 公式：水平射线 A-C-B-M0
+  \draw[zx main] (N) -- (M);                                                         % 公式：构造直线 N-A-P-M
+  \draw[zx main] (A) -- (M2);                                                        % 公式：第二构造射线 A-P2-M2
+
+  % 心脏线 rho = 2r(1 + cos theta)（在 t=180 尖点 A 处加密分段）
+  \draw[zx thick]
+    plot[domain=0:160, samples=91, variable=\t]
+      ({\Ax + 2*\r*(1+cos(\t))*cos(\t)}, {\Ay + 2*\r*(1+cos(\t))*sin(\t)})
+    -- plot[domain=160:180, samples=31, variable=\t]
+      ({\Ax + 2*\r*(1+cos(\t))*cos(\t)}, {\Ay + 2*\r*(1+cos(\t))*sin(\t)})
+    -- plot[domain=180:200, samples=31, variable=\t]
+      ({\Ax + 2*\r*(1+cos(\t))*cos(\t)}, {\Ay + 2*\r*(1+cos(\t))*sin(\t)})
+    -- plot[domain=200:360, samples=91, variable=\t]
+      ({\Ax + 2*\r*(1+cos(\t))*cos(\t)}, {\Ay + 2*\r*(1+cos(\t))*sin(\t)})
+    -- cycle;                                                                        % 公式：心脏线极坐标方程
+
+  % 等长双短线记号（//，标于 PM、P2M2 与 BM0 中点，表示线段长均等于直径 AB=2r）
+  \coordinate (midPM) at ($(P)!0.50!(M)$);                                           % 公式：PM 中点
+  \draw[zx thin] ($(midPM) + ({\thOne-180}:0.22) + ({\thOne+75}:0.55)$)
+              -- ($(midPM) + ({\thOne-180}:0.22) + ({\thOne-105}:0.55)$);            % 实测：PM 等长记号左杠
+  \draw[zx thin] ($(midPM) + (\thOne:0.22) + ({\thOne+75}:0.55)$)
+              -- ($(midPM) + (\thOne:0.22) + ({\thOne-105}:0.55)$);                  % 实测：PM 等长记号右杠
+
+  \coordinate (midPM2) at ($(P2)!0.50!(M2)$);                                        % 公式：P2M2 中点
+  \draw[zx thin] ($(midPM2) + ({\thTwo-180}:0.22) + ({\thTwo+75}:0.55)$)
+              -- ($(midPM2) + ({\thTwo-180}:0.22) + ({\thTwo-105}:0.55)$);           % 实测：P2M2 等长记号左杠
+  \draw[zx thin] ($(midPM2) + (\thTwo:0.22) + ({\thTwo+75}:0.55)$)
+              -- ($(midPM2) + (\thTwo:0.22) + ({\thTwo-105}:0.55)$);                 % 实测：P2M2 等长记号右杠
+
+  \coordinate (midBM0) at ($(B)!0.50!(M0)$);                                         % 公式：BM0 中点
+  \draw[zx thin] ($(midBM0) + (-0.22, 0) + (75:0.55)$)
+              -- ($(midBM0) + (-0.22, 0) + (-105:0.55)$);                            % 实测：BM0 等长记号左杠
+  \draw[zx thin] ($(midBM0) + (0.22, 0) + (75:0.55)$)
+              -- ($(midBM0) + (0.22, 0) + (-105:0.55)$);                             % 实测：BM0 等长记号右杠
+
+  % ---- 点记号（A, C, B, P, M, N 全部为空心小圆圈）----
+  \node[zx odot, minimum size=0.72mm] at (A) {};         % 原图：点 A 为空心小圆圈
+  \node[zx odot, minimum size=0.72mm] at (C) {};         % 原图：圆心 C 为空心小圆圈
+  \node[zx odot, minimum size=0.72mm] at (B) {};         % 原图：点 B 为空心小圆圈
+  \node[zx odot, minimum size=0.72mm] at (P) {};         % 原图：点 P 为空心小圆圈
+  \node[zx odot, minimum size=0.72mm] at (M) {};         % 原图：点 M 为空心小圆圈
+  \node[zx odot, minimum size=0.72mm] at (N) {};         % 原图：点 N 为空心小圆圈
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (22.88, 32.08) {$M$};               % 实测：点 M 右下方
+  \node[zx label] at (13.38, 26.66) {$P$};               % 实测：点 P 左上方
+  \node[zx label] at (5.16, 18.07) {$A$};                % 实测：尖点 A 左侧
+  \node[zx label] at (22.76, 16.54) {$B$};               % 实测：点 B 右下方
+  \node[zx label] at (14.73, 16.19) {$C$};               % 实测：圆心 C 下方
+  \node[zx label] at (3.27, 14.19) {$N$};                % 实测：点 N 左侧
+\end{tikzpicture}

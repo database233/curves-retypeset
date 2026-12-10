@@ -1,0 +1,56 @@
+%% 图 67.1　《形形色色的曲线》　扫描 PDF p.127 ／ 原书第 119 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图67.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 注：已依审校平台返修意见改按严格双曲螺线解析方程 \rho = b/\theta 精确重绘。
+%% 原图裁片约 45.7 × 25.1 mm（已切图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{14.09}                             % 拟合：渐近点（极点）O 横坐标
+  \def\Oy{7.65}                              % 拟合：渐近点（极点）O 纵坐标
+  \def\b{12.38}                              % 拟合：极轴 Ox 至渐近线 l 距离 b（严格匹配 \rho = b/\theta）
+  \def\thM{47.00}                            % 实测：动点 M 极角 \theta（度）
+  \pgfmathsetmacro{\thMrad}{\thM*pi/180}     % 公式：动点 M 极角（弧度）
+  \pgfmathsetmacro{\rM}{\b/\thMrad}          % 公式：动点 M 极径 \rho = b/\theta_M = 15.0919 mm
+  \def\rTh{1.55}                             % 实测：角弧 \theta 半径
+
+  % ---- 导出量（正文：l \parallel Ox 距 b，\rho = b/\theta，OM 旋转 \theta 落于 N 得 ON = OM = rM）----
+  \pgfmathsetmacro{\yl}{\Oy + \b}                                   % 公式：渐近线 l 纵坐标
+  \pgfmathsetmacro{\Mx}{\Ox + \rM*cos(\thM)}                        % 公式：点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \rM*sin(\thM)}                        % 公式：点 M 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ox + \rM}                                  % 公式：点 N 横坐标（ON = OM）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：渐近点 O
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：曲线上动点 M
+  \ZXpt{N}{(\Nx, \Oy)}                       % 公式：极轴上对应点 N（ON = OM）
+  \ZXpt{L1}{(6.00, \yl)}                     % 实测：渐近线 l 左端
+  \ZXpt{L2}{(40.90, \yl)}                    % 实测：渐近线 l 右端
+  \ZXpt{X2}{(40.30, \Oy)}                    % 实测：极轴 Ox 右端（箭头尖）
+
+  % ---- 线条 ----
+  % 1. 渐近线 l（平行于 Ox，无箭头）与极轴 Ox（右端 1 个箭头）
+  \draw[zx main] (L1) -- (L2);                                      % 公式：渐近线 l \parallel Ox
+  \draw[zx main, ->] (O) -- (X2);                                   % 实测：极轴 Ox（右端单箭头）
+  % 2. 极径 OM、虚线圆弧 MN（以 O 为圆心、rM 为半径）、角弧 \theta（无箭头）
+  \draw[zx main] (O) -- (M);                                        % 公式：极径 OM
+  \draw[zx main, zx dash] (M) arc[start angle=\thM, end angle=0, radius=\rM]; % 公式：旋转圆弧 MN
+  \draw[zx thin] ($(O)+(0:\rTh)$) arc[start angle=0, end angle=\thM, radius=\rTh]; % 实测：角弧 \theta
+  % 3. 严格双曲螺线 \rho = b/\theta（t 从 0.42 弧度旋向内端 5\pi 弧度，严格过 M 且以 l 为渐近线）
+  \draw[zx thick] plot[domain=0.42:15.70, samples=320, variable=\t]
+    ({\Ox + (\b/\t)*cos(\t r)}, {\Oy + (\b/\t)*sin(\t r)}); % 公式：双曲螺线解析方程 \rho = b/\theta
+
+  % ---- 关键点记号（原图 O、M、N 共 3 个实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (N) {};                   % 原图：实心黑点 N
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (4.75, 20.40) {$l$};    % 实测：渐近线 l 标
+  \node[zx label] at (19.00, 14.30) {$\rho$}; % 实测：极径 \rho 标
+  \node[zx label] at (24.45, 16.30) {$M$};   % 实测：点 M 标
+  \node[zx label] at (17.20, 8.80) {$\theta$}; % 实测：角 \theta 标
+  \node[zx label] at (12.85, 6.40) {$O$};    % 实测：极点 O 标
+  \node[zx label] at (29.02, 5.96) {$N$};    % 实测：点 N 标
+  \node[zx label] at (39.35, 5.95) {$x$};    % 实测：极轴 x 标
+\end{tikzpicture}

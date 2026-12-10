@@ -1,0 +1,60 @@
+%% 图 19.1　《形形色色的曲线》　扫描 PDF p.38 ／ 原书第 30 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图19.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 49.4 × 29.7 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{14.99}                             % 实测：坐标轴 y 轴横坐标（原点 O_x）
+  \def\Oy{13.05}                             % 实测：坐标轴 x 轴纵坐标（原点 O_y）
+  \def\a{6.55}                               % 实测：两虚线圆半径（OA = CM = a）
+  \def\OC{18.54}                             % 实测：时刻 t 圆心 C 横坐标位移 (x_C - Ox)
+  \def\thDeg{58.5}                           % 实测：转角 theta (度，atan2(5.67, 3.47))
+  \def\angRadTheta{1.60}                     % 实测：theta 角弧半径 (mm)
+  \def\angRadAlpha{2.45}                     % 实测：alpha 角弧半径 (mm)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{(\Ox, {\Oy - \a})}                % 公式：t=0 时 M 点位置 A(0, -a)
+  \ZXpt{C}{({\Ox + \OC}, \Oy)}               % 实测：时刻 t 动点 C 位置 (ut, 0)
+  \ZXpt{Cbot}{({\Ox + \OC}, {\Oy - \a})}     % 公式：C 向下竖直辅助线底端 (ut, -a)
+  \pgfmathsetmacro{\alphaDeg}{270 - \thDeg}  % 公式：向量 CM 极角 alpha = 3*pi/2 - theta (211.5 度)
+  \ZXpt{M}{({\Ox + \OC + \a*cos(\alphaDeg)}, {\Oy + \a*sin(\alphaDeg)})} % 公式：时刻 t 动点 M
+
+  % ---- 线条 ----
+  % 坐标轴（带箭头）
+  \draw[zx main, ->] (4.32, \Oy) -- (44.87, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.10) -- (\Ox, 26.42);        % 实测：y 轴上下端点
+
+  % 两个辅助虚线圆（圆心分别在 O 与 C，半径均为 a）
+  \draw[zx main, zx dash] (O) circle (\a);               % 公式：O 处辅助圆
+  \draw[zx main, zx dash] (C) circle (\a);               % 公式：C 处辅助圆
+
+  % C 向下竖直实线段
+  \draw[zx thin] (C) -- (Cbot);                          % 原图：C 向下竖直辅助线（实线）
+
+  % 向量 OA, OM, CM（箭头尖紧靠实心圆点外缘）
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (A);       % 原图：向量 OA
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (M);       % 原图：向量 OM
+  \draw[zx main, ->, shorten >=0.45mm] (C) -- (M);       % 原图：向量 CM
+
+  % 角弧 theta（无箭头）与 alpha（逆时针至 CM，带箭头）
+  \draw[zx thin] ({\Ox + \OC}, {\Oy - \angRadTheta}) arc (270:\alphaDeg:\angRadTheta); % 公式：theta 角弧
+  \draw[zx thin, ->] ({\Ox + \OC + \angRadAlpha}, \Oy) arc (0:\alphaDeg:\angRadAlpha); % 公式：alpha 角弧（带箭头）
+
+  % ---- 实心点（A, C, M；O 无圆点）----
+  \node[zx dot] at (A) {};                               % 原图：A 实心圆点
+  \node[zx dot] at (C) {};                               % 原图：C 实心圆点
+  \node[zx dot] at (M) {};                               % 原图：M 实心圆点
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (13.80, 25.25) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (33.89, 16.26) {$\alpha$};          % 实测：alpha 角弧上方
+  \node[zx label] at (13.46, 11.56) {$O$};               % 实测：O 左下方
+  \node[zx label] at (29.32, 11.72) {$a$};               % 实测：CM 上方
+  \node[zx label] at (34.81, 11.30) {$C$};               % 实测：C 右下方
+  \node[zx label] at (32.31, 9.87) {$\theta$};           % 实测：theta 角弧内侧下方
+  \node[zx label] at (26.40, 7.80) {$M$};                % 实测：M 左下方
+  \node[zx label] at (43.65, 11.05) {$x$};               % 实测：x 轴箭头下方（微调避让箭头线）
+  \node[zx label] at (16.32, 4.67) {$A$};                % 实测：A 右下方
+\end{tikzpicture}

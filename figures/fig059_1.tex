@@ -1,0 +1,71 @@
+%% 图 59.1　《形形色色的曲线》　扫描 PDF p.112 ／ 原书第 104 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图59.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 38.5 × 26.4 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.25}                             % 实测：圆心 O 横坐标
+  \def\Oy{4.65}                              % 实测：圆心 O 纵坐标
+  \def\a{14.70}                              % 实测：半圆半径 a（直径 DA = 29.40 mm）
+  \def\uDeg{47.50}                           % 实测：角 u = ∠BOM（度；折中兼顾原图 K 与 N 位置）
+  \def\rU{2.85}                              % 实测：角弧 u 半径
+  \def\rPhi{3.25}                            % 实测：角弧 φ 半径
+
+  % ---- 导出量（正文：狄诺斯特拉图割圆曲线 x = (2a/π)u, y = (2a/π)u ctg u，OP = 2a/π）----
+  \pgfmathsetmacro{\uRad}{\uDeg*pi/180}                  % 公式：角 u 弧度
+  \pgfmathsetmacro{\phiDeg}{90-\uDeg}                    % 公式：角 φ = 90° - u
+  \pgfmathsetmacro{\yP}{2*\a/pi}                         % 公式：OP = 2a / π（9.358 mm）
+  \pgfmathsetmacro{\xK}{\yP*\uRad}                       % 公式：OK = (2a/π) u
+  \pgfmathsetmacro{\yM}{\xK/tan(\uDeg)}                  % 公式：KM = OK ctg u
+  \pgfmathsetmacro{\yC}{sqrt(\a*\a - \xK*\xK)}           % 公式：点 C 纵坐标（在半圆上）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                   % 实测：圆心 O
+  \ZXpt{D}{({\Ox-\a}, \Oy)}                              % 公式：直径左端 D
+  \ZXpt{A}{({\Ox+\a}, \Oy)}                              % 公式：直径右端 A
+  \ZXpt{B}{(\Ox, {\Oy+\a})}                              % 公式：半圆顶点 B
+  \ZXpt{P}{(\Ox, {\Oy+\yP})}                             % 公式：割圆曲线与 y 轴交点 P（OP = 2a/π）
+  \ZXpt{K}{({\Ox+\xK}, \Oy)}                             % 公式：动垂线足 K
+  \ZXpt{M}{({\Ox+\xK}, {\Oy+\yM})}                       % 公式：割圆曲线上交点 M
+  \ZXpt{C}{({\Ox+\xK}, {\Oy+\yC})}                       % 公式：垂线 KC 与半圆交点 C
+  \ZXpt{N}{({\Ox+\a*cos(\phiDeg)}, {\Oy+\a*sin(\phiDeg)})} % 公式：动半径 ON 与半圆交点 N
+
+  % ---- 线条 ----
+  % 1. 半圆与直径 DA
+  \draw[zx main] (D) -- (A) arc[start angle=0, end angle=180, radius=\a]; % 公式：半圆 DAB 与直径 DA
+  % 2. 纵轴（下延至 O 下方，上延至 B 上方，无箭头）
+  \draw[zx main] (\Ox, 1.15) -- (\Ox, 22.95);            % 实测：过 O、B 的竖直轴线
+  % 3. 动半径 ON 与动垂线 KC
+  \draw[zx main] (O) -- (N);                             % 公式：半径 ON（过 M）
+  \draw[zx main] (K) -- (C);                             % 公式：垂线 KC（过 M）
+  % 4. 狄诺斯特拉图割圆曲线 y = x ctg(πx / 2a)（粗实线，分两段避开 u=0 除零并连过 P）
+  \draw[zx thick, smooth, domain=-90:-1, samples=50, variable=\t]
+    plot ({\Ox + (2*\a/pi)*(\t*pi/180)},
+          {\Oy + (2*\a/pi)*(\t*pi/180)*cos(\t)/sin(\t)});        % 公式：割圆曲线左半支
+  \draw[zx thick, smooth, domain=1:90, samples=50, variable=\t]
+    plot ({\Ox + (2*\a/pi)*(\t*pi/180)},
+          {\Oy + (2*\a/pi)*(\t*pi/180)*cos(\t)/sin(\t)});        % 公式：割圆曲线右半支
+  \draw[zx thick] ({\Ox - (2*\a/pi)*(pi/180)}, {\Oy + (2*\a/pi)*(pi/180)*cos(1)/sin(1)})
+               -- (P)
+               -- ({\Ox + (2*\a/pi)*(pi/180)}, {\Oy + (2*\a/pi)*(pi/180)*cos(1)/sin(1)}); % 公式：衔接顶点 P
+  % 5. 角弧 u 与 φ（均无箭头）
+  \draw[zx thin] ($(O)+(\phiDeg:\rU)$) arc[start angle=\phiDeg, end angle=90, radius=\rU]; % 实测：角弧 u
+  \draw[zx thin] ($(O)+(0:\rPhi)$) arc[start angle=0, end angle=\phiDeg, radius=\rPhi];    % 实测：角弧 φ
+
+  % ---- 关键点记号（原图仅 M 为实心黑点）----
+  \node[zx dot] at (M) {};                               % 原图：实心黑点 M
+
+  % ---- 标注（位置照原图实测中心，P/M/N 避开精确曲线不压线）----
+  \node[zx label] at (4.55, 3.20) {$D$};                 % 实测：点 D 下方
+  \node[zx label] at (17.70, 2.75) {$O$};                % 实测：圆心 O 左下方
+  \node[zx label] at (26.35, 2.75) {$K$};                % 实测：点 K 下方
+  \node[zx label] at (33.55, 2.75) {$A$};                % 实测：点 A 下方
+  \node[zx label] at (20.90, 21.00) {$B$};               % 实测：点 B 右上方
+  \node[zx label] at (20.85, 15.65) {$P$};               % 实测：随精确 P(y=14.01) 上移至其右上方不压线
+  \node[zx label] at (27.20, 19.00) {$C$};               % 实测：点 C 上方
+  \node[zx label] at (32.35, 15.00) {$N$};               % 实测：点 N 右上方
+  \node[zx label] at (29.75, 11.75) {$M$};               % 实测：点 M 右下方（避开割圆曲线不压线）
+  \node[zx label] at (20.75, 8.20) {$u$};                % 实测：角 u 标
+  \node[zx label] at (23.35, 6.20) {$\varphi$};          % 实测：角 φ 标
+\end{tikzpicture}

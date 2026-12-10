@@ -1,0 +1,440 @@
+%% 图 4.1　《形形色色的曲线》　扫描 PDF p.13 ／ 原书第 5 页
+%% 按 review/插图复刻标准.md（v1.1 路线 A 标杆 v4a 微调版：纯黑 45 度 0.50mm 间距无白环网点外罩＋灯内 F2 实线光路＋等光程圆弧波前）复刻；复刻卡：review/复刻卡/图4.1.md
+%% 原图裁片 57.15 × 39.29 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (3.8, 0.4) rectangle (54.2, 36.6); % 原图：紧贴墨迹外接框留白
+
+  % ---- 参数（由双叶旋转双曲面与碗口椭圆严格相切拟合确定）----
+  \def\xc{24.1500}                                 % 拟合：双曲面中心横坐标
+  \def\yc{17.5000}                                 % 拟合：光轴纵坐标
+  \def\ha{5.7200}                                 % 拟合：双曲线实半轴 a
+  \def\hb{5.2265}                                 % 公式：由双曲线与碗口椭圆精确相切求得虚半轴 b
+  \def\hc{7.7482}                                 % 公式：半焦距 c = sqrt(a^2 + b^2)
+  \def\tOne{1.61861}                               % 公式：双曲线与碗口椭圆相切处参数 t1
+  \def\xL{8.1800}                                 % 实测：左叶碗口椭圆中心横坐标
+  \def\xR{40.1200}                                 % 实测：右叶碗口椭圆中心横坐标
+  \def\rx{3.6600}                                 % 实测：碗口透视椭圆横半轴
+  \def\ry{13.1400}                                 % 实测：碗口透视椭圆纵半轴
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\xc, \yc)}                             % 拟合：双曲面中心 O
+  \ZXpt{F1}{(16.4018, \yc)}                      % 公式：左叶虚焦点 F1
+  \ZXpt{F2}{(31.8982, \yc)}                      % 公式：右叶实焦点光源 F2
+  \ZXpt{V1}{(18.4300, \yc)}                    % 公式：左叶顶点 V1
+  \ZXpt{V2}{(29.8700, \yc)}                    % 公式：右叶顶点 V2
+  \ZXpt{Pt}{(33.8772, 24.6888)}               % 公式：代表性镜面反射点 Pt
+  \ZXpt{Qt}{(50.8971, 31.6902)}               % 公式：代表性等光程波前右端点 Qt
+
+  % ---- 1. 灯罩内部被遮挡光路（实焦点 F2 -> 反射点 P -> 碗口左缘）----
+  \draw[zx thin] (F2) -- (37.862,6.113); % 公式：灯内真实入射光线 F2->P0
+  \draw[zx thin] (37.862,6.113) -- (38.455,5.798); % 公式：灯内反射段 P0->碗口左缘
+  \draw[zx thin] (F2) -- (33.877,10.311); % 公式：灯内真实入射光线 F2->P1
+  \draw[zx thin] (33.877,10.311) -- (37.358,8.879); % 公式：灯内反射段 P1->碗口左缘
+  \draw[zx thin] (F2) -- (31.799,12.860); % 公式：灯内真实入射光线 F2->P2
+  \draw[zx thin] (31.799,12.860) -- (36.889,11.326); % 公式：灯内反射段 P2->碗口左缘
+  \draw[zx thin] (F2) -- (30.647,14.684); % 公式：灯内真实入射光线 F2->P3
+  \draw[zx thin] (30.647,14.684) -- (36.634,13.501); % 公式：灯内反射段 P3->碗口左缘
+  \draw[zx thin] (F2) -- (30.054,16.164); % 公式：灯内真实入射光线 F2->P4
+  \draw[zx thin] (30.054,16.164) -- (36.501,15.533); % 公式：灯内反射段 P4->碗口左缘
+  \draw[zx thin] (29.870,17.500) -- (36.460,17.500); % 公式：灯内反射段 P5->碗口左缘
+  \draw[zx thin] (F2) -- (30.054,18.836); % 公式：灯内真实入射光线 F2->P6
+  \draw[zx thin] (30.054,18.836) -- (36.501,19.467); % 公式：灯内反射段 P6->碗口左缘
+  \draw[zx thin] (F2) -- (30.647,20.316); % 公式：灯内真实入射光线 F2->P7
+  \draw[zx thin] (30.647,20.316) -- (36.634,21.499); % 公式：灯内反射段 P7->碗口左缘
+  \draw[zx thin] (F2) -- (31.799,22.140); % 公式：灯内真实入射光线 F2->P8
+  \draw[zx thin] (31.799,22.140) -- (36.889,23.674); % 公式：灯内反射段 P8->碗口左缘
+  \draw[zx thin] (F2) -- (33.877,24.689); % 公式：灯内真实入射光线 F2->P9
+  \draw[zx thin] (33.877,24.689) -- (37.358,26.121); % 公式：灯内反射段 P9->碗口左缘
+  \draw[zx thin] (F2) -- (37.862,28.887); % 公式：灯内真实入射光线 F2->P10
+  \draw[zx thin] (37.862,28.887) -- (38.455,29.202); % 公式：灯内反射段 P10->碗口左缘
+  \fill[black] (F2) circle (0.42);                    % 公式：实焦点光源 F2（位于灯内）
+
+  % ---- 2. 外层灯罩 45 度纯黑矢量网点（间距 0.50 mm，无白环，置于内部光路之上）----
+  \fill[black] (37.74,6.89) circle (0.162); % 公式：外罩网点
+  \fill[black] (37.38,7.25) circle (0.165); % 公式：外罩网点
+  \fill[black] (37.03,7.60) circle (0.167); % 公式：外罩网点
+  \fill[black] (36.67,7.95) circle (0.168); % 公式：外罩网点
+  \fill[black] (36.32,8.31) circle (0.169); % 公式：外罩网点
+  \fill[black] (35.97,8.66) circle (0.170); % 公式：外罩网点
+  \fill[black] (35.61,9.01) circle (0.170); % 公式：外罩网点
+  \fill[black] (35.26,9.37) circle (0.170); % 公式：外罩网点
+  \fill[black] (34.91,9.72) circle (0.170); % 公式：外罩网点
+  \fill[black] (34.55,10.08) circle (0.170); % 公式：外罩网点
+  \fill[black] (34.20,10.43) circle (0.170); % 公式：外罩网点
+  \fill[black] (33.85,10.78) circle (0.170); % 公式：外罩网点
+  \fill[black] (33.49,11.14) circle (0.170); % 公式：外罩网点
+  \fill[black] (33.14,11.49) circle (0.170); % 公式：外罩网点
+  \fill[black] (32.79,11.84) circle (0.170); % 公式：外罩网点
+  \fill[black] (32.43,12.20) circle (0.169); % 公式：外罩网点
+  \fill[black] (37.38,7.95) circle (0.157); % 公式：外罩网点
+  \fill[black] (37.03,8.31) circle (0.159); % 公式：外罩网点
+  \fill[black] (36.67,8.66) circle (0.161); % 公式：外罩网点
+  \fill[black] (36.32,9.01) circle (0.162); % 公式：外罩网点
+  \fill[black] (35.97,9.37) circle (0.163); % 公式：外罩网点
+  \fill[black] (35.61,9.72) circle (0.164); % 公式：外罩网点
+  \fill[black] (35.26,10.08) circle (0.164); % 公式：外罩网点
+  \fill[black] (34.91,10.43) circle (0.165); % 公式：外罩网点
+  \fill[black] (34.55,10.78) circle (0.165); % 公式：外罩网点
+  \fill[black] (34.20,11.14) circle (0.165); % 公式：外罩网点
+  \fill[black] (33.85,11.49) circle (0.165); % 公式：外罩网点
+  \fill[black] (33.49,11.84) circle (0.165); % 公式：外罩网点
+  \fill[black] (33.14,12.20) circle (0.165); % 公式：外罩网点
+  \fill[black] (32.79,12.55) circle (0.165); % 公式：外罩网点
+  \fill[black] (32.43,12.90) circle (0.165); % 公式：外罩网点
+  \fill[black] (32.08,13.26) circle (0.165); % 公式：外罩网点
+  \fill[black] (31.73,13.61) circle (0.165); % 公式：外罩网点
+  \fill[black] (31.37,13.96) circle (0.165); % 公式：外罩网点
+  \fill[black] (31.02,14.32) circle (0.165); % 公式：外罩网点
+  \fill[black] (37.03,9.01) circle (0.154); % 公式：外罩网点
+  \fill[black] (36.67,9.37) circle (0.156); % 公式：外罩网点
+  \fill[black] (36.32,9.72) circle (0.157); % 公式：外罩网点
+  \fill[black] (35.97,10.08) circle (0.159); % 公式：外罩网点
+  \fill[black] (35.61,10.43) circle (0.159); % 公式：外罩网点
+  \fill[black] (35.26,10.78) circle (0.160); % 公式：外罩网点
+  \fill[black] (34.91,11.14) circle (0.160); % 公式：外罩网点
+  \fill[black] (34.55,11.49) circle (0.161); % 公式：外罩网点
+  \fill[black] (34.20,11.84) circle (0.161); % 公式：外罩网点
+  \fill[black] (33.85,12.20) circle (0.161); % 公式：外罩网点
+  \fill[black] (33.49,12.55) circle (0.162); % 公式：外罩网点
+  \fill[black] (33.14,12.90) circle (0.162); % 公式：外罩网点
+  \fill[black] (32.79,13.26) circle (0.162); % 公式：外罩网点
+  \fill[black] (32.43,13.61) circle (0.162); % 公式：外罩网点
+  \fill[black] (32.08,13.96) circle (0.162); % 公式：外罩网点
+  \fill[black] (31.73,14.32) circle (0.162); % 公式：外罩网点
+  \fill[black] (31.37,14.67) circle (0.162); % 公式：外罩网点
+  \fill[black] (31.02,15.03) circle (0.162); % 公式：外罩网点
+  \fill[black] (30.66,15.38) circle (0.163); % 公式：外罩网点
+  \fill[black] (30.31,15.73) circle (0.163); % 公式：外罩网点
+  \fill[black] (37.03,9.72) circle (0.151); % 公式：外罩网点
+  \fill[black] (36.67,10.08) circle (0.153); % 公式：外罩网点
+  \fill[black] (36.32,10.43) circle (0.154); % 公式：外罩网点
+  \fill[black] (35.97,10.78) circle (0.155); % 公式：外罩网点
+  \fill[black] (35.61,11.14) circle (0.156); % 公式：外罩网点
+  \fill[black] (35.26,11.49) circle (0.156); % 公式：外罩网点
+  \fill[black] (34.91,11.84) circle (0.157); % 公式：外罩网点
+  \fill[black] (34.55,12.20) circle (0.157); % 公式：外罩网点
+  \fill[black] (34.20,12.55) circle (0.158); % 公式：外罩网点
+  \fill[black] (33.85,12.90) circle (0.158); % 公式：外罩网点
+  \fill[black] (33.49,13.26) circle (0.158); % 公式：外罩网点
+  \fill[black] (33.14,13.61) circle (0.159); % 公式：外罩网点
+  \fill[black] (32.79,13.96) circle (0.159); % 公式：外罩网点
+  \fill[black] (32.43,14.32) circle (0.159); % 公式：外罩网点
+  \fill[black] (32.08,14.67) circle (0.159); % 公式：外罩网点
+  \fill[black] (31.73,15.03) circle (0.160); % 公式：外罩网点
+  \fill[black] (31.37,15.38) circle (0.160); % 公式：外罩网点
+  \fill[black] (31.02,15.73) circle (0.160); % 公式：外罩网点
+  \fill[black] (30.66,16.09) circle (0.160); % 公式：外罩网点
+  \fill[black] (30.31,16.44) circle (0.161); % 公式：外罩网点
+  \fill[black] (36.67,10.78) circle (0.150); % 公式：外罩网点
+  \fill[black] (36.32,11.14) circle (0.151); % 公式：外罩网点
+  \fill[black] (35.97,11.49) circle (0.152); % 公式：外罩网点
+  \fill[black] (35.61,11.84) circle (0.153); % 公式：外罩网点
+  \fill[black] (35.26,12.20) circle (0.154); % 公式：外罩网点
+  \fill[black] (34.91,12.55) circle (0.154); % 公式：外罩网点
+  \fill[black] (34.55,12.90) circle (0.155); % 公式：外罩网点
+  \fill[black] (34.20,13.26) circle (0.155); % 公式：外罩网点
+  \fill[black] (33.85,13.61) circle (0.155); % 公式：外罩网点
+  \fill[black] (33.49,13.96) circle (0.156); % 公式：外罩网点
+  \fill[black] (33.14,14.32) circle (0.156); % 公式：外罩网点
+  \fill[black] (32.79,14.67) circle (0.156); % 公式：外罩网点
+  \fill[black] (32.43,15.03) circle (0.157); % 公式：外罩网点
+  \fill[black] (32.08,15.38) circle (0.157); % 公式：外罩网点
+  \fill[black] (31.73,15.73) circle (0.157); % 公式：外罩网点
+  \fill[black] (31.37,16.09) circle (0.158); % 公式：外罩网点
+  \fill[black] (31.02,16.44) circle (0.158); % 公式：外罩网点
+  \fill[black] (30.66,16.79) circle (0.159); % 公式：外罩网点
+  \fill[black] (30.31,17.15) circle (0.159); % 公式：外罩网点
+  \fill[black] (29.96,17.50) circle (0.160); % 公式：外罩网点
+  \fill[black] (36.67,11.49) circle (0.148); % 公式：外罩网点
+  \fill[black] (36.32,11.84) circle (0.149); % 公式：外罩网点
+  \fill[black] (35.97,12.20) circle (0.150); % 公式：外罩网点
+  \fill[black] (35.61,12.55) circle (0.150); % 公式：外罩网点
+  \fill[black] (35.26,12.90) circle (0.151); % 公式：外罩网点
+  \fill[black] (34.91,13.26) circle (0.152); % 公式：外罩网点
+  \fill[black] (34.55,13.61) circle (0.152); % 公式：外罩网点
+  \fill[black] (34.20,13.96) circle (0.153); % 公式：外罩网点
+  \fill[black] (33.85,14.32) circle (0.153); % 公式：外罩网点
+  \fill[black] (33.49,14.67) circle (0.153); % 公式：外罩网点
+  \fill[black] (33.14,15.03) circle (0.154); % 公式：外罩网点
+  \fill[black] (32.79,15.38) circle (0.154); % 公式：外罩网点
+  \fill[black] (32.43,15.73) circle (0.154); % 公式：外罩网点
+  \fill[black] (32.08,16.09) circle (0.155); % 公式：外罩网点
+  \fill[black] (31.73,16.44) circle (0.155); % 公式：外罩网点
+  \fill[black] (31.37,16.79) circle (0.156); % 公式：外罩网点
+  \fill[black] (31.02,17.15) circle (0.156); % 公式：外罩网点
+  \fill[black] (30.66,17.50) circle (0.157); % 公式：外罩网点
+  \fill[black] (30.31,17.85) circle (0.158); % 公式：外罩网点
+  \fill[black] (36.67,12.20) circle (0.146); % 公式：外罩网点
+  \fill[black] (36.32,12.55) circle (0.147); % 公式：外罩网点
+  \fill[black] (35.97,12.90) circle (0.147); % 公式：外罩网点
+  \fill[black] (35.61,13.26) circle (0.148); % 公式：外罩网点
+  \fill[black] (35.26,13.61) circle (0.149); % 公式：外罩网点
+  \fill[black] (34.91,13.96) circle (0.149); % 公式：外罩网点
+  \fill[black] (34.55,14.32) circle (0.150); % 公式：外罩网点
+  \fill[black] (34.20,14.67) circle (0.150); % 公式：外罩网点
+  \fill[black] (33.85,15.03) circle (0.151); % 公式：外罩网点
+  \fill[black] (33.49,15.38) circle (0.151); % 公式：外罩网点
+  \fill[black] (33.14,15.73) circle (0.152); % 公式：外罩网点
+  \fill[black] (32.79,16.09) circle (0.152); % 公式：外罩网点
+  \fill[black] (32.43,16.44) circle (0.153); % 公式：外罩网点
+  \fill[black] (32.08,16.79) circle (0.153); % 公式：外罩网点
+  \fill[black] (31.73,17.15) circle (0.154); % 公式：外罩网点
+  \fill[black] (31.37,17.50) circle (0.154); % 公式：外罩网点
+  \fill[black] (31.02,17.85) circle (0.155); % 公式：外罩网点
+  \fill[black] (30.66,18.21) circle (0.156); % 公式：外罩网点
+  \fill[black] (30.31,18.56) circle (0.157); % 公式：外罩网点
+  \fill[black] (36.32,13.26) circle (0.145); % 公式：外罩网点
+  \fill[black] (35.97,13.61) circle (0.145); % 公式：外罩网点
+  \fill[black] (35.61,13.96) circle (0.146); % 公式：外罩网点
+  \fill[black] (35.26,14.32) circle (0.147); % 公式：外罩网点
+  \fill[black] (34.91,14.67) circle (0.147); % 公式：外罩网点
+  \fill[black] (34.55,15.03) circle (0.148); % 公式：外罩网点
+  \fill[black] (34.20,15.38) circle (0.148); % 公式：外罩网点
+  \fill[black] (33.85,15.73) circle (0.149); % 公式：外罩网点
+  \fill[black] (33.49,16.09) circle (0.149); % 公式：外罩网点
+  \fill[black] (33.14,16.44) circle (0.150); % 公式：外罩网点
+  \fill[black] (32.79,16.79) circle (0.150); % 公式：外罩网点
+  \fill[black] (32.43,17.15) circle (0.151); % 公式：外罩网点
+  \fill[black] (32.08,17.50) circle (0.152); % 公式：外罩网点
+  \fill[black] (31.73,17.85) circle (0.152); % 公式：外罩网点
+  \fill[black] (31.37,18.21) circle (0.153); % 公式：外罩网点
+  \fill[black] (31.02,18.56) circle (0.154); % 公式：外罩网点
+  \fill[black] (30.66,18.91) circle (0.155); % 公式：外罩网点
+  \fill[black] (30.31,19.27) circle (0.156); % 公式：外罩网点
+  \fill[black] (36.32,13.96) circle (0.143); % 公式：外罩网点
+  \fill[black] (35.97,14.32) circle (0.144); % 公式：外罩网点
+  \fill[black] (35.61,14.67) circle (0.144); % 公式：外罩网点
+  \fill[black] (35.26,15.03) circle (0.145); % 公式：外罩网点
+  \fill[black] (34.91,15.38) circle (0.146); % 公式：外罩网点
+  \fill[black] (34.55,15.73) circle (0.146); % 公式：外罩网点
+  \fill[black] (34.20,16.09) circle (0.147); % 公式：外罩网点
+  \fill[black] (33.85,16.44) circle (0.147); % 公式：外罩网点
+  \fill[black] (33.49,16.79) circle (0.148); % 公式：外罩网点
+  \fill[black] (33.14,17.15) circle (0.148); % 公式：外罩网点
+  \fill[black] (32.79,17.50) circle (0.149); % 公式：外罩网点
+  \fill[black] (32.43,17.85) circle (0.150); % 公式：外罩网点
+  \fill[black] (32.08,18.21) circle (0.150); % 公式：外罩网点
+  \fill[black] (31.73,18.56) circle (0.151); % 公式：外罩网点
+  \fill[black] (31.37,18.91) circle (0.152); % 公式：外罩网点
+  \fill[black] (31.02,19.27) circle (0.153); % 公式：外罩网点
+  \fill[black] (30.66,19.62) circle (0.155); % 公式：外罩网点
+  \fill[black] (36.32,14.67) circle (0.141); % 公式：外罩网点
+  \fill[black] (35.97,15.03) circle (0.142); % 公式：外罩网点
+  \fill[black] (35.61,15.38) circle (0.143); % 公式：外罩网点
+  \fill[black] (35.26,15.73) circle (0.143); % 公式：外罩网点
+  \fill[black] (34.91,16.09) circle (0.144); % 公式：外罩网点
+  \fill[black] (34.55,16.44) circle (0.144); % 公式：外罩网点
+  \fill[black] (34.20,16.79) circle (0.145); % 公式：外罩网点
+  \fill[black] (33.85,17.15) circle (0.146); % 公式：外罩网点
+  \fill[black] (33.49,17.50) circle (0.146); % 公式：外罩网点
+  \fill[black] (33.14,17.85) circle (0.147); % 公式：外罩网点
+  \fill[black] (32.79,18.21) circle (0.148); % 公式：外罩网点
+  \fill[black] (32.43,18.56) circle (0.149); % 公式：外罩网点
+  \fill[black] (32.08,18.91) circle (0.149); % 公式：外罩网点
+  \fill[black] (31.73,19.27) circle (0.151); % 公式：外罩网点
+  \fill[black] (31.37,19.62) circle (0.152); % 公式：外罩网点
+  \fill[black] (31.02,19.97) circle (0.153); % 公式：外罩网点
+  \fill[black] (36.32,15.38) circle (0.140); % 公式：外罩网点
+  \fill[black] (35.97,15.73) circle (0.140); % 公式：外罩网点
+  \fill[black] (35.61,16.09) circle (0.141); % 公式：外罩网点
+  \fill[black] (35.26,16.44) circle (0.142); % 公式：外罩网点
+  \fill[black] (34.91,16.79) circle (0.142); % 公式：外罩网点
+  \fill[black] (34.55,17.15) circle (0.143); % 公式：外罩网点
+  \fill[black] (34.20,17.50) circle (0.144); % 公式：外罩网点
+  \fill[black] (33.85,17.85) circle (0.144); % 公式：外罩网点
+  \fill[black] (33.49,18.21) circle (0.145); % 公式：外罩网点
+  \fill[black] (33.14,18.56) circle (0.146); % 公式：外罩网点
+  \fill[black] (32.79,18.91) circle (0.147); % 公式：外罩网点
+  \fill[black] (32.43,19.27) circle (0.148); % 公式：外罩网点
+  \fill[black] (32.08,19.62) circle (0.149); % 公式：外罩网点
+  \fill[black] (31.73,19.97) circle (0.150); % 公式：外罩网点
+  \fill[black] (31.37,20.33) circle (0.152); % 公式：外罩网点
+  \fill[black] (31.02,20.68) circle (0.153); % 公式：外罩网点
+  \fill[black] (36.32,16.09) circle (0.138); % 公式：外罩网点
+  \fill[black] (35.97,16.44) circle (0.139); % 公式：外罩网点
+  \fill[black] (35.61,16.79) circle (0.140); % 公式：外罩网点
+  \fill[black] (35.26,17.15) circle (0.140); % 公式：外罩网点
+  \fill[black] (34.91,17.50) circle (0.141); % 公式：外罩网点
+  \fill[black] (34.55,17.85) circle (0.142); % 公式：外罩网点
+  \fill[black] (34.20,18.21) circle (0.142); % 公式：外罩网点
+  \fill[black] (33.85,18.56) circle (0.143); % 公式：外罩网点
+  \fill[black] (33.49,18.91) circle (0.144); % 公式：外罩网点
+  \fill[black] (33.14,19.27) circle (0.145); % 公式：外罩网点
+  \fill[black] (32.79,19.62) circle (0.146); % 公式：外罩网点
+  \fill[black] (32.43,19.97) circle (0.147); % 公式：外罩网点
+  \fill[black] (32.08,20.33) circle (0.149); % 公式：外罩网点
+  \fill[black] (31.73,20.68) circle (0.150); % 公式：外罩网点
+  \fill[black] (31.37,21.04) circle (0.152); % 公式：外罩网点
+  \fill[black] (36.32,16.79) circle (0.137); % 公式：外罩网点
+  \fill[black] (35.97,17.15) circle (0.138); % 公式：外罩网点
+  \fill[black] (35.61,17.50) circle (0.138); % 公式：外罩网点
+  \fill[black] (35.26,17.85) circle (0.139); % 公式：外罩网点
+  \fill[black] (34.91,18.21) circle (0.140); % 公式：外罩网点
+  \fill[black] (34.55,18.56) circle (0.140); % 公式：外罩网点
+  \fill[black] (34.20,18.91) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.85,19.27) circle (0.142); % 公式：外罩网点
+  \fill[black] (33.49,19.62) circle (0.143); % 公式：外罩网点
+  \fill[black] (33.14,19.97) circle (0.144); % 公式：外罩网点
+  \fill[black] (32.79,20.33) circle (0.146); % 公式：外罩网点
+  \fill[black] (32.43,20.68) circle (0.147); % 公式：外罩网点
+  \fill[black] (32.08,21.04) circle (0.149); % 公式：外罩网点
+  \fill[black] (31.73,21.39) circle (0.151); % 公式：外罩网点
+  \fill[black] (36.32,17.50) circle (0.136); % 公式：外罩网点
+  \fill[black] (35.97,17.85) circle (0.136); % 公式：外罩网点
+  \fill[black] (35.61,18.21) circle (0.137); % 公式：外罩网点
+  \fill[black] (35.26,18.56) circle (0.138); % 公式：外罩网点
+  \fill[black] (34.91,18.91) circle (0.138); % 公式：外罩网点
+  \fill[black] (34.55,19.27) circle (0.139); % 公式：外罩网点
+  \fill[black] (34.20,19.62) circle (0.140); % 公式：外罩网点
+  \fill[black] (33.85,19.97) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.49,20.33) circle (0.143); % 公式：外罩网点
+  \fill[black] (33.14,20.68) circle (0.144); % 公式：外罩网点
+  \fill[black] (32.79,21.04) circle (0.145); % 公式：外罩网点
+  \fill[black] (32.43,21.39) circle (0.147); % 公式：外罩网点
+  \fill[black] (32.08,21.74) circle (0.149); % 公式：外罩网点
+  \fill[black] (36.32,18.21) circle (0.134); % 公式：外罩网点
+  \fill[black] (35.97,18.56) circle (0.135); % 公式：外罩网点
+  \fill[black] (35.61,18.91) circle (0.136); % 公式：外罩网点
+  \fill[black] (35.26,19.27) circle (0.137); % 公式：外罩网点
+  \fill[black] (34.91,19.62) circle (0.137); % 公式：外罩网点
+  \fill[black] (34.55,19.97) circle (0.138); % 公式：外罩网点
+  \fill[black] (34.20,20.33) circle (0.140); % 公式：外罩网点
+  \fill[black] (33.85,20.68) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.49,21.04) circle (0.142); % 公式：外罩网点
+  \fill[black] (33.14,21.39) circle (0.144); % 公式：外罩网点
+  \fill[black] (32.79,21.74) circle (0.146); % 公式：外罩网点
+  \fill[black] (32.43,22.10) circle (0.148); % 公式：外罩网点
+  \fill[black] (36.32,18.91) circle (0.133); % 公式：外罩网点
+  \fill[black] (35.97,19.27) circle (0.134); % 公式：外罩网点
+  \fill[black] (35.61,19.62) circle (0.135); % 公式：外罩网点
+  \fill[black] (35.26,19.97) circle (0.136); % 公式：外罩网点
+  \fill[black] (34.91,20.33) circle (0.137); % 公式：外罩网点
+  \fill[black] (34.55,20.68) circle (0.138); % 公式：外罩网点
+  \fill[black] (34.20,21.04) circle (0.139); % 公式：外罩网点
+  \fill[black] (33.85,21.39) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.49,21.74) circle (0.142); % 公式：外罩网点
+  \fill[black] (33.14,22.10) circle (0.144); % 公式：外罩网点
+  \fill[black] (32.79,22.45) circle (0.147); % 公式：外罩网点
+  \fill[black] (32.43,22.80) circle (0.149); % 公式：外罩网点
+  \fill[black] (36.32,19.62) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.97,19.97) circle (0.133); % 公式：外罩网点
+  \fill[black] (35.61,20.33) circle (0.134); % 公式：外罩网点
+  \fill[black] (35.26,20.68) circle (0.135); % 公式：外罩网点
+  \fill[black] (34.91,21.04) circle (0.136); % 公式：外罩网点
+  \fill[black] (34.55,21.39) circle (0.137); % 公式：外罩网点
+  \fill[black] (34.20,21.74) circle (0.139); % 公式：外罩网点
+  \fill[black] (33.85,22.10) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.49,22.45) circle (0.143); % 公式：外罩网点
+  \fill[black] (33.14,22.80) circle (0.145); % 公式：外罩网点
+  \fill[black] (32.79,23.16) circle (0.148); % 公式：外罩网点
+  \fill[black] (36.32,20.33) circle (0.131); % 公式：外罩网点
+  \fill[black] (35.97,20.68) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.61,21.04) circle (0.133); % 公式：外罩网点
+  \fill[black] (35.26,21.39) circle (0.134); % 公式：外罩网点
+  \fill[black] (34.91,21.74) circle (0.135); % 公式：外罩网点
+  \fill[black] (34.55,22.10) circle (0.137); % 公式：外罩网点
+  \fill[black] (34.20,22.45) circle (0.139); % 公式：外罩网点
+  \fill[black] (33.85,22.80) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.49,23.16) circle (0.144); % 公式：外罩网点
+  \fill[black] (33.14,23.51) circle (0.147); % 公式：外罩网点
+  \fill[black] (36.32,21.04) circle (0.130); % 公式：外罩网点
+  \fill[black] (35.97,21.39) circle (0.131); % 公式：外罩网点
+  \fill[black] (35.61,21.74) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.26,22.10) circle (0.134); % 公式：外罩网点
+  \fill[black] (34.91,22.45) circle (0.135); % 公式：外罩网点
+  \fill[black] (34.55,22.80) circle (0.137); % 公式：外罩网点
+  \fill[black] (34.20,23.16) circle (0.140); % 公式：外罩网点
+  \fill[black] (33.85,23.51) circle (0.142); % 公式：外罩网点
+  \fill[black] (33.49,23.86) circle (0.146); % 公式：外罩网点
+  \fill[black] (36.32,21.74) circle (0.129); % 公式：外罩网点
+  \fill[black] (35.97,22.10) circle (0.130); % 公式：外罩网点
+  \fill[black] (35.61,22.45) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.26,22.80) circle (0.133); % 公式：外罩网点
+  \fill[black] (34.91,23.16) circle (0.136); % 公式：外罩网点
+  \fill[black] (34.55,23.51) circle (0.138); % 公式：外罩网点
+  \fill[black] (34.20,23.86) circle (0.141); % 公式：外罩网点
+  \fill[black] (33.85,24.22) circle (0.145); % 公式：外罩网点
+  \fill[black] (36.32,22.45) circle (0.128); % 公式：外罩网点
+  \fill[black] (35.97,22.80) circle (0.129); % 公式：外罩网点
+  \fill[black] (35.61,23.16) circle (0.131); % 公式：外罩网点
+  \fill[black] (35.26,23.51) circle (0.134); % 公式：外罩网点
+  \fill[black] (34.91,23.86) circle (0.136); % 公式：外罩网点
+  \fill[black] (34.55,24.22) circle (0.139); % 公式：外罩网点
+  \fill[black] (34.20,24.57) circle (0.143); % 公式：外罩网点
+  \fill[black] (36.67,22.80) circle (0.125); % 公式：外罩网点
+  \fill[black] (36.32,23.16) circle (0.127); % 公式：外罩网点
+  \fill[black] (35.97,23.51) circle (0.129); % 公式：外罩网点
+  \fill[black] (35.61,23.86) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.26,24.22) circle (0.134); % 公式：外罩网点
+  \fill[black] (34.91,24.57) circle (0.138); % 公式：外罩网点
+  \fill[black] (34.55,24.92) circle (0.142); % 公式：外罩网点
+  \fill[black] (36.67,23.51) circle (0.125); % 公式：外罩网点
+  \fill[black] (36.32,23.86) circle (0.127); % 公式：外罩网点
+  \fill[black] (35.97,24.22) circle (0.129); % 公式：外罩网点
+  \fill[black] (35.61,24.57) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.26,24.92) circle (0.136); % 公式：外罩网点
+  \fill[black] (34.91,25.28) circle (0.141); % 公式：外罩网点
+  \fill[black] (36.67,24.22) circle (0.124); % 公式：外罩网点
+  \fill[black] (36.32,24.57) circle (0.127); % 公式：外罩网点
+  \fill[black] (35.97,24.92) circle (0.130); % 公式：外罩网点
+  \fill[black] (35.61,25.28) circle (0.134); % 公式：外罩网点
+  \fill[black] (35.26,25.63) circle (0.139); % 公式：外罩网点
+  \fill[black] (36.67,24.92) circle (0.124); % 公式：外罩网点
+  \fill[black] (36.32,25.28) circle (0.128); % 公式：外罩网点
+  \fill[black] (35.97,25.63) circle (0.132); % 公式：外罩网点
+  \fill[black] (35.61,25.99) circle (0.138); % 公式：外罩网点
+  \fill[black] (37.03,25.28) circle (0.121); % 公式：外罩网点
+  \fill[black] (36.67,25.63) circle (0.125); % 公式：外罩网点
+  \fill[black] (36.32,25.99) circle (0.130); % 公式：外罩网点
+  \fill[black] (35.97,26.34) circle (0.136); % 公式：外罩网点
+  \fill[black] (37.03,25.99) circle (0.122); % 公式：外罩网点
+  \fill[black] (36.67,26.34) circle (0.127); % 公式：外罩网点
+  \fill[black] (36.32,26.69) circle (0.134); % 公式：外罩网点
+  \fill[black] (37.03,26.69) circle (0.124); % 公式：外罩网点
+  \fill[black] (36.67,27.05) circle (0.132); % 公式：外罩网点
+  \fill[black] (37.38,27.05) circle (0.120); % 公式：外罩网点
+  \fill[black] (37.03,27.40) circle (0.129); % 公式：外罩网点
+  \fill[black] (37.38,27.75) circle (0.126); % 公式：外罩网点
+  \fill[black] (37.74,28.11) circle (0.121); % 公式：外罩网点
+
+  % ---- 3. 镜外无遮挡光线（左叶虚像反向延长虚线 ＋ 越过碗口后等光程出射实线）----
+  \draw[zx thin, zx dash] (F1) -- (37.862,6.113); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (33.877,10.311); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (31.799,12.860); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (30.647,14.684); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (30.054,16.164); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (29.870,17.500); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (30.054,18.836); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (30.647,20.316); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (31.799,22.140); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (33.877,24.689); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx thin, zx dash] (F1) -- (37.862,28.887); % 公式：虚焦点 F1 反向延长虚线
+  \draw[zx main] (38.455,5.798) -- (49.351,0.017); % 公式：等光程波前出射实线
+  \draw[zx main] (37.358,8.879) -- (50.897,3.310); % 公式：等光程波前出射实线
+  \draw[zx main] (36.889,11.326) -- (52.115,6.738); % 公式：等光程波前出射实线
+  \draw[zx main] (36.634,13.501) -- (52.994,10.268); % 公式：等光程波前出射实线
+  \draw[zx main] (36.501,15.533) -- (53.524,13.867); % 公式：等光程波前出射实线
+  \draw[zx main] (36.460,17.500) -- (53.702,17.500); % 公式：等光程波前出射实线
+  \draw[zx main] (36.501,19.467) -- (53.524,21.133); % 公式：等光程波前出射实线
+  \draw[zx main] (36.634,21.499) -- (52.994,24.732); % 公式：等光程波前出射实线
+  \draw[zx main] (36.889,23.674) -- (52.115,28.262); % 公式：等光程波前出射实线
+  \draw[zx main] (37.358,26.121) -- (50.897,31.690); % 公式：等光程波前出射实线
+  \draw[zx main] (38.455,29.202) -- (49.351,34.983); % 公式：等光程波前出射实线
+
+  % ---- 4. 右叶双曲面外轮廓与完整碗口椭圆（严格相切）----
+  \draw[zx thick] plot[domain=-\tOne:\tOne, samples=80, variable=\t] % 公式：右叶双曲线
+    ({\xc + \ha*cosh(\t)}, {\yc + \hb*sinh(\t)});
+  \draw[zx thick] (\xR, \yc) ellipse [x radius=\rx, y radius=\ry]; % 实测：右叶碗口椭圆
+
+  % ---- 5. 左叶双曲面外轮廓与碗口椭圆（前实后虚，严格相切）----
+  \draw[zx main, zx dash] (9.1515, 30.1686) % 公式：左碗口后半虚弧
+    arc[start angle=74.607, end angle=-74.607, x radius=\rx, y radius=\ry];
+  \draw[zx thick] (9.1515, 30.1686) % 公式：左碗口前半实弧
+    arc[start angle=74.607, end angle=285.393, x radius=\rx, y radius=\ry];
+  \draw[zx thick] plot[domain=-\tOne:\tOne, samples=80, variable=\t] % 公式：左叶双曲线
+    ({\xc - \ha*cosh(\t)}, {\yc + \hb*sinh(\t)});
+
+  % ---- 6. 左叶虚焦点小空心圆 F1 ----
+  \fill[white] (F1) circle (0.58);                     % 实测：左焦点白底
+  \draw[zx main] (F1) circle (0.58);                   % 实测：左焦点空心圆
+\end{tikzpicture}

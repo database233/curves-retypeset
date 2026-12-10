@@ -1,0 +1,108 @@
+%% 图 63.2　《形形色色的曲线》　扫描 PDF p.120 ／ 原书第 112 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图63.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 37.3 × 39.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.85}                             % 实测：原点 O 横坐标
+  \def\Oy{10.00}                             % 实测：原点 O 纵坐标
+  \def\a{9.55}                               % 实测：焦顶距 OF = 顶准距 Ol = a（l 在 x=28.40，28.40-18.85=9.55）
+  \def\yN{6.50}                              % 实测：直角顶点 N 纵坐标相对 O 的高度（N 在 y=16.50）
+  \def\Lone{13.10}                           % 实测：第一块三角板（30°-60°-90°）短直角边长
+  \def\sOne{13.85}                           % 实测：第二块三角板（45°-45°-90°）斜边自 N 向左上伸长
+  \def\sTwo{10.45}                           % 实测：第二块三角板斜边自 N 向右下伸长
+
+  % ---- 导出量（正文：Oy ⊥ FO，N ∈ Oy，第一块三角板直角边过 F、另一直角边沿 NT ⊥ FN；滑动后直角在 M，OM ⊥ NT）----
+  \pgfmathsetmacro{\lenFN}{sqrt(\a*\a + \yN*\yN)}          % 公式：FN 长度
+  \pgfmathsetmacro{\ex}{\a/\lenFN}                         % 公式：单位向量 e1（沿 F->N 与 O->M）x 分量
+  \pgfmathsetmacro{\ey}{\yN/\lenFN}                        % 公式：单位向量 e1 y 分量
+  \pgfmathsetmacro{\fx}{-\ey}                              % 公式：单位向量 e2（沿 N->T，垂直于 e1）x 分量
+  \pgfmathsetmacro{\fy}{\ex}                               % 公式：单位向量 e2 y 分量
+  \pgfmathsetmacro{\Ltwo}{\Lone*sqrt(3)}                   % 公式：30°-60°-90° 三角板长直角边长 = √3 L1
+  \pgfmathsetmacro{\OMlen}{\yN*\ey}                        % 公式：垂线段 OM 长度 = yN * sin(∠OFN)
+  \pgfmathsetmacro{\Mx}{\Ox + \OMlen*\ex}                  % 公式：垂足 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \OMlen*\ey}                  % 公式：垂足 M 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ox}                               % 公式：点 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy + \yN}                         % 公式：点 N 纵坐标
+  % 第一块三角板初位置（虚线）：直角在 N，短边端 P1，长边端 T
+  \pgfmathsetmacro{\Pox}{\Nx - \Lone*\ex}                  % 公式：初位置顶点 P1 横坐标
+  \pgfmathsetmacro{\Poy}{\Ny - \Lone*\ey}                  % 公式：初位置顶点 P1 纵坐标
+  \pgfmathsetmacro{\Tx}{\Nx + \Ltwo*\fx}                   % 公式：初位置顶点 T 横坐标
+  \pgfmathsetmacro{\Ty}{\Ny + \Ltwo*\fy}                   % 公式：初位置顶点 T 纵坐标
+  % 第一块三角板滑移后位置（实线）：直角在 M，短边端 P1p，长边端 Tp
+  \pgfmathsetmacro{\Ppx}{\Mx - \Lone*\ex}                  % 公式：滑移后顶点 P1' 横坐标
+  \pgfmathsetmacro{\Ppy}{\My - \Lone*\ey}                  % 公式：滑移后顶点 P1' 纵坐标
+  \pgfmathsetmacro{\Tpx}{\Mx + \Ltwo*\fx}                  % 公式：滑移后顶点 T' 横坐标
+  \pgfmathsetmacro{\Tpy}{\My + \Ltwo*\fy}                  % 公式：滑移后顶点 T' 纵坐标
+  % 第一块三角板内镂空（相似 30°-60°-90° 三角形）
+  \def\iu{3.08}                              % 实测：内镂空直角顶点沿 -e1 距 M 的距离
+  \def\iv{3.40}                              % 实测：内镂空直角顶点沿 +e2 距 M 的距离
+  \def\ilOne{4.48}                           % 实测：内镂空短直角边长
+  \pgfmathsetmacro{\ilTwo}{\ilOne*sqrt(3)}   % 公式：内镂空长直角边长 = √3 il1
+  \pgfmathsetmacro{\IMx}{\Mx - \iu*\ex + \iv*\fx}          % 公式：内镂空直角顶点横坐标
+  \pgfmathsetmacro{\IMy}{\My - \iu*\ey + \iv*\fy}          % 公式：内镂空直角顶点纵坐标
+  % 第二块三角板（固定，实线，45°-45°-90°）：斜边贴 NT
+  \pgfmathsetmacro{\Sox}{\Nx + \sOne*\fx}                  % 公式：斜边上端 S1 横坐标
+  \pgfmathsetmacro{\Soy}{\Ny + \sOne*\fy}                  % 公式：斜边上端 S1 纵坐标
+  \pgfmathsetmacro{\Stx}{\Nx - \sTwo*\fx}                  % 公式：斜边下端 S2 横坐标
+  \pgfmathsetmacro{\Sty}{\Ny - \sTwo*\fy}                  % 公式：斜边下端 S2 纵坐标
+  \pgfmathsetmacro{\Sc}{(\sOne+\sTwo)/2}                   % 公式：半斜边长
+  \pgfmathsetmacro{\Srx}{(\Sox+\Stx)/2 + \Sc*\ex}          % 公式：直角顶点 S3 横坐标
+  \pgfmathsetmacro{\Sry}{(\Soy+\Sty)/2 + \Sc*\ey}          % 公式：直角顶点 S3 纵坐标
+  % 第二块三角板内镂空（相似 45°-45°-90° 三角形）
+  \def\jd{3.07}                              % 实测：内镂空斜边沿 +e1 距外斜边的距离
+  \def\jc{4.34}                              % 实测：内镂空半斜边长
+  \pgfmathsetmacro{\Jmx}{(\Sox+\Stx)/2 + \jd*\ex}          % 公式：内镂空斜边中点横坐标
+  \pgfmathsetmacro{\Jmy}{(\Soy+\Sty)/2 + \jd*\ey}          % 公式：内镂空斜边中点纵坐标
+  % 坐标轴被三角板遮挡处（虚实分段交点，由直线交点公式算出）
+  \pgfmathsetmacro{\xHit}{\Ppx + (\Oy-\Ppy)*(\Tpx-\Ppx)/(\Tpy-\Ppy)}    % 公式：x 轴交第一块三角板斜边横坐标
+  \pgfmathsetmacro{\yHit}{\Soy + (\Ox-\Sox)*(\Sry-\Soy)/(\Srx-\Sox)}    % 公式：y 轴交第二块三角板上边纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{F}{({\Ox-\a}, \Oy)}                  % 公式：焦点 F(-a, 0)
+  \ZXpt{N}{(\Nx, \Ny)}                       % 实测：初位置直角顶点 N
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：垂足（滑移后直角顶点）M
+  \ZXpt{T}{(\Tx, \Ty)}                       % 公式：初位置长边顶点 T
+  \ZXpt{L}{({\Ox+\a}, \Oy)}                  % 公式：准线 l 与 x 轴交点 (a, 0)
+  \ZXpt{S1}{(\Sox, \Soy)}                    % 公式：第二块三角板斜边上端
+  \ZXpt{S2}{(\Stx, \Sty)}                    % 公式：第二块三角板斜边下端
+  \ZXpt{S3}{(\Srx, \Sry)}                    % 公式：第二块三角板直角顶点
+
+  % ---- 线条 ----
+  % 1. 坐标轴（三角板遮挡段照原图画虚线，其余实线；各 1 箭头）与直线 l（无箭头）
+  \draw[zx main] (4.50, \Oy) -- (\xHit, \Oy);              % 实测：x 轴左露段
+  \draw[zx dash] (\xHit, \Oy) -- (O);                      % 公式：x 轴被第一块三角板遮挡段
+  \draw[zx main, ->] (O) -- (32.60, \Oy);                  % 实测：x 轴正半轴（含箭头）
+  \draw[zx main] (\Ox, 1.35) -- (O);                       % 实测：y 轴负半轴
+  \draw[zx dash] (O) -- (\Ox, \yHit);                      % 公式：y 轴被两块三角板遮挡段
+  \draw[zx main, ->] (\Ox, \yHit) -- (\Ox, 36.10);         % 实测：y 轴上露段（含箭头）
+  \draw[zx main] ({\Ox+\a}, 2.40) -- ({\Ox+\a}, 30.10);    % 实测：直线 l（x = a）
+  % 2. 第一块三角板初位置（虚线，露出部分：P1--N、P1--T 及 T'--T）
+  \draw[zx dash] (\Pox, \Poy) -- (N);                      % 公式：初位置直角边 P1N（过 F）
+  \draw[zx dash] (\Pox, \Poy) -- (T);                      % 公式：初位置斜边 P1T
+  \draw[zx dash] (\Tpx, \Tpy) -- (T);                      % 公式：初位置直角边 NT 露出段 T'T
+  % 3. 第一块三角板滑移后位置（实线）及其内镂空
+  \draw[zx thick] (M) -- (\Ppx, \Ppy) -- (\Tpx, \Tpy) -- cycle; % 公式：滑移后三角板外框
+  \draw[zx thick] (\IMx, \IMy)
+    -- ({\IMx - \ilOne*\ex}, {\IMy - \ilOne*\ey})
+    -- ({\IMx + \ilTwo*\fx}, {\IMy + \ilTwo*\fy}) -- cycle;     % 公式：滑移后三角板内镂空
+  % 4. 第二块三角板（固定，实线）及其内镂空
+  \draw[zx thick] (S1) -- (S2) -- (S3) -- cycle;                % 公式：固定三角板外框
+  \draw[zx thick] ({\Jmx + \jc*\fx}, {\Jmy + \jc*\fy})
+    -- ({\Jmx - \jc*\fx}, {\Jmy - \jc*\fy})
+    -- ({\Jmx + \jc*\ex}, {\Jmy + \jc*\ey}) -- cycle;           % 公式：固定三角板内镂空
+
+  % ---- 关键点记号（原图无实心点、无空心点）----
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (7.65, 35.40) {$T$};                  % 实测：点 T 标
+  \node[zx label] at (17.05, 34.70) {$y$};                 % 实测：y 轴标
+  \node[zx label] at (20.05, 17.55) {$N$};                 % 实测：点 N 标
+  \node[zx label] at (23.25, 12.85) {$M$};                 % 实测：点 M 标
+  \node[zx label] at (9.15, 8.20) {$F$};                   % 实测：焦点 F 标
+  \node[zx label] at (20.05, 8.65) {$O$};                  % 实测：原点 O 标
+  \node[zx label] at (31.15, 8.80) {$x$};                  % 实测：x 轴标
+  \node[zx label] at (29.30, 4.10) {$l$};                  % 实测：直线 l 标
+\end{tikzpicture}

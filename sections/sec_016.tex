@@ -10,82 +10,12 @@
     \centering
     \begin{minipage}[b]{0.48\textwidth}
       \centering
-      \begin{tikzpicture}[scale=0.80, >=Stealth, font=\footnotesize]
-        \def\r{0.92}
-        % 木板 OAB 阴影填充
-        \fill[pattern=north west lines, pattern color=mutedgray!75]
-          (0, 0) -- ({\r*pi}, 0) -- ({\r*pi}, {2*\r})
-          plot[domain=pi:0, samples=60] ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))})
-          -- cycle;
-        % 木板轮廓
-        \draw[thick] (0, 0) -- ({\r*pi}, 0) -- ({\r*pi}, {2*\r});
-        \draw[very thick, curveblue, smooth, domain=0:pi, samples=60]
-          plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
-
-        % 渐伸线 AK（虚线）
-        \draw[thick, dashed, curveblue, smooth, domain=0:pi, samples=60]
-          plot ({\r*(\x + sin(\x r))}, {2*\r + \r*(1 + cos(\x r))});
-
-        % 若干位置拉直的细线
-        \draw[thin] (0, 0) -- (0, {4*\r});
-        \fill (0, {4*\r}) circle (1.3pt);
-        \foreach \th in {0.65, 1.15, 1.65, 2.15, 2.65} {
-          \pgfmathsetmacro{\mx}{\r*(\th - sin(\th r))}
-          \pgfmathsetmacro{\my}{\r*(1 - cos(\th r))}
-          \pgfmathsetmacro{\nx}{\r*(\th + sin(\th r))}
-          \pgfmathsetmacro{\ny}{2*\r + \r*(1 + cos(\th r))}
-          \draw[thin] (\mx, \my) -- (\nx, \ny);
-          \fill (\mx, \my) circle (1.1pt);
-          \fill (\nx, \ny) circle (1.3pt);
-        }
-        \fill ({\r*pi}, {2*\r}) circle (1.3pt);
-
-        \node[below left] at (0, 0) {$O$};
-        \node[below] at ({\r*pi}, 0) {$B$};
-        \node[right] at ({\r*pi}, {2*\r}) {$A$};
-        \node[left] at (0, {4*\r}) {$K$};
-      \end{tikzpicture}
+      \input{figures/fig016_1}
       \captionof*{figure}{图 16.1}
     \end{minipage}\hfill
     \begin{minipage}[b]{0.48\textwidth}
       \centering
-      \begin{tikzpicture}[scale=0.80, >=Stealth, font=\footnotesize]
-        \def\r{0.92}
-        \def\th{1.35}
-        \pgfmathsetmacro{\mx}{\r*(\th - sin(\th r))}
-        \pgfmathsetmacro{\my}{\r*(1 - cos(\th r))}
-        \pgfmathsetmacro{\nx}{\r*(\th + sin(\th r))}
-        \pgfmathsetmacro{\ny}{2*\r + \r*(1 + cos(\th r))}
-
-        % 坐标轴
-        \draw[->] (-0.3, 0) -- ({\r*pi + 0.55}, 0) node[below] {$x$};
-        \draw[->] (0, -0.25) -- (0, {4*\r + 0.45}) node[left] {$y$};
-        \node[below left] at (0, 0) {$O$};
-
-        % 摆线 OA 与垂线 AB
-        \draw[very thick, curveblue, smooth, domain=0:pi, samples=60]
-          plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
-        \draw[thin] ({\r*pi}, 0) -- ({\r*pi}, {2*\r});
-
-        % 渐伸线 AK（虚线）
-        \draw[thick, dashed, curveblue, smooth, domain=0:pi, samples=60]
-          plot ({\r*(\x + sin(\x r))}, {2*\r + \r*(1 + cos(\x r))});
-
-        % 切线 MN 与水平线
-        \coordinate (M) at (\mx, \my);
-        \coordinate (N) at (\nx, \ny);
-        \coordinate (H) at ({\mx + 1.0}, \my);
-        \draw[thick] (M) -- (N);
-        \draw[dashed, mutedgray] (M) -- (H);
-        \pic[draw, angle radius=0.42cm, angle eccentricity=1.35, "\scriptsize$\alpha$"] {angle=H--M--N};
-
-        % 点与标注
-        \fill (M) circle (1.3pt) node[below right, xshift=-2pt, yshift=-1pt] {$M$};
-        \fill (N) circle (1.3pt) node[above right, inner sep=1.5pt] {$N$};
-        \fill ({\r*pi}, {2*\r}) circle (1.3pt) node[right] {$A$};
-        \fill ({\r*pi}, 0) circle (1.3pt) node[below] {$B$};
-        \fill (0, {4*\r}) circle (1.3pt) node[left] {$K$};
-      \end{tikzpicture}
+      \input{figures/fig016_2}
       \captionof*{figure}{图 16.2}
     \end{minipage}
   \end{minipage}
@@ -140,29 +70,7 @@ $N$ 点的坐标 $X$ 和 $Y$ 化为
 \noindent
 \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.76, >=Stealth, font=\footnotesize]
-    \def\r{0.86}
-    % 原坐标系
-    \draw[->] (-0.35, 0) -- ({\r*pi + 0.55}, 0) node[below] {$x$};
-    \draw[->] (0, -0.25) -- (0, {4*\r + 0.45}) node[left] {$y$};
-    \node[below left] at (0, 0) {$O$};
-
-    % 新坐标系（平移到 A）
-    \draw[dashed] (-0.25, {2*\r}) -- ({\r*pi}, {2*\r});
-    \draw[->, dashed] ({\r*pi}, {2*\r}) -- ({\r*pi + 0.72}, {2*\r}) node[below] {$x'$};
-    \draw[dashed] ({\r*pi}, 0) -- ({\r*pi}, {2*\r});
-    \draw[->, dashed] ({\r*pi}, {2*\r}) -- ({\r*pi}, {4*\r + 0.45}) node[left] {$y'$};
-
-    % 曲线 OA 与 AK
-    \draw[very thick, curveblue, smooth, domain=0:pi, samples=60]
-      plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
-    \draw[thick, dashed, curveblue, smooth, domain=0:pi, samples=60]
-      plot ({\r*(\x + sin(\x r))}, {2*\r + \r*(1 + cos(\x r))});
-
-    \fill ({\r*pi}, {2*\r}) circle (1.3pt) node[above right, inner sep=1.5pt] {$A$};
-    \fill ({\r*pi}, 0) circle (1.3pt) node[below] {$B$};
-    \fill (0, {4*\r}) circle (1.3pt) node[left] {$K$};
-  \end{tikzpicture}
+  \input{figures/fig016_3}
   \captionof*{figure}{图 16.3}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.55\textwidth}

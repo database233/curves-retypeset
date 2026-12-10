@@ -1,0 +1,47 @@
+%% 图 97.2　《形形色色的曲线》　扫描 PDF p.181 ／ 原书第 173 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图97.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 87.7 × 20.3 mm（已切掉底部图注 6.18 mm），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\aSide{15.30}                          % 实测：正方形框边长暨莱洛三角形定宽直径 a
+  \def\yBot{1.32}                            % 实测：四个正方形底边基准纵坐标
+  % 四个方框左边 x 坐标（由 orig_grid 实测）与顺时针转动角度（由原图骨架拟合）
+  \def\xOne{4.75}                            % 实测：第 1 框左缘
+  \def\phiOne{0.0}                           % 实测：第 1 帧顺时针转角（度）
+  \def\xTwo{25.55}                           % 实测：第 2 框左缘
+  \def\phiTwo{6.5}                           % 拟合：第 2 帧顺时针转角（度）
+  \def\xThree{46.50}                         % 实测：第 3 框左缘
+  \def\phiThree{15.0}                        % 拟合：第 3 帧顺时针转角（度）
+  \def\xFour{67.85}                          % 实测：第 4 框左缘
+  \def\phiFour{28.0}                         % 拟合：第 4 帧顺时针转角（度）
+
+  % ---- 逐帧绘制正方形外框与紧贴四壁顺时针转动的莱洛三角形 ----
+  % 对 φ ∈ [0°, 30°]：B 紧贴左边 x = x0，A 紧贴顶边 y = y0 + a，右弧 CA 切右边 x = x0 + a，底弧 BC 切底边 y = y0
+  \foreach \idx/\xz/\ph in {1/\xOne/\phiOne, 2/\xTwo/\phiTwo, 3/\xThree/\phiThree, 4/\xFour/\phiFour} {
+    \pgfmathsetmacro{\angBA}{60 - \ph}                       % 公式：边 BA 方向角（度）
+    \pgfmathsetmacro{\Bx}{\xz}                               % 公式：B 贴左边 x = x0
+    \pgfmathsetmacro{\By}{\yBot + \aSide*(1 - sin(\angBA))}  % 公式：B 纵坐标由 A 贴顶边反推
+    \pgfmathsetmacro{\Ax}{\xz + \aSide*cos(\angBA)}          % 公式：A 横坐标
+    \pgfmathsetmacro{\Ay}{\yBot + \aSide}                    % 公式：A 贴顶边 y = y0 + a
+    \pgfmathsetmacro{\Cx}{\Bx + \aSide*cos(-\ph)}            % 公式：C 横坐标
+    \pgfmathsetmacro{\Cy}{\By + \aSide*sin(-\ph)}            % 公式：C 纵坐标
+
+    \ZXpt{S\idx bl}{(\xz, \yBot)}                            % 实测：第 \idx 框左下角
+    \ZXpt{S\idx br}{({\xz + \aSide}, \yBot)}                 % 公式：第 \idx 框右下角
+    \ZXpt{S\idx tr}{({\xz + \aSide}, {\yBot + \aSide})}      % 公式：第 \idx 框右上角
+    \ZXpt{A\idx}{(\Ax, \Ay)}                                 % 公式：第 \idx 帧顶点 A
+    \ZXpt{B\idx}{(\Bx, \By)}                                 % 公式：第 \idx 帧顶点 B
+    \ZXpt{C\idx}{(\Cx, \Cy)}                                 % 公式：第 \idx 帧顶点 C
+
+    % 正方形外框（中实线）
+    \draw[zx main] (S\idx bl) rectangle (S\idx tr);          % 公式：边长为 a 的正方形纸盒
+
+    % 莱洛三角形三条 60° 圆弧（粗实线）
+    \draw[zx thick]
+      (B\idx) arc[start angle={-120-\ph}, end angle={-60-\ph}, radius=\aSide] % 公式：以 A 为心弧 BC
+      arc[start angle={-\ph}, end angle={60-\ph}, radius=\aSide]              % 公式：以 B 为心弧 CA
+      arc[start angle={120-\ph}, end angle={180-\ph}, radius=\aSide];         % 公式：以 C 为心弧 AB
+  }
+\end{tikzpicture}

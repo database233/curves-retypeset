@@ -1,0 +1,68 @@
+%% 图 43.1　《形形色色的曲线》　扫描 PDF p.81 ／ 原书第 73 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图43.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 48.2 × 48.8 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{22.55}                             % 实测：圆 O 圆心（原点）O 横坐标
+  \def\Oy{19.25}                             % 实测：圆 O 圆心（原点）O 纵坐标
+  \def\lval{14.38}                           % 实测：圆 O 半径 l = OA
+  \def\hval{9.53}                            % 实测：圆 A 半径 h = AM
+  \def\mth{62.20}                            % 实测：角 ∠DOA = mθ（度）
+  \def\th{30.70}                             % 实测：顺时针角 ∠EAM = θ（度，满足 m = mθ/θ > 1）
+  \def\axL{4.45}                             % 实测：x 轴左端点 x
+  \def\axR{43.80}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.20}                             % 实测：y 轴下端点 y
+  \def\ayT{45.55}                            % 实测：y 轴上端箭头尖端 y
+  \def\arefR{40.65}                          % 实测：过 A 水平参考线右端点 x
+  \def\rMthArc{2.75}                         % 实测：角 mθ 弧半径
+  \def\rThArc{3.50}                          % 实测：角 θ 弧半径
+  \def\rAlpArc{2.55}                         % 实测：角 α 弧半径
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\alp}{\mth-\th}           % 公式：向量 AM 幅角 α = mθ - θ
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                               % 实测：原点 O
+  \ZXpt{D}{({\Ox+\lval}, \Oy)}                                                       % 公式：t=0 时 A 所在点 D(l, 0)
+  \ZXpt{A}{({\Ox+\lval*cos(\mth)}, {\Oy+\lval*sin(\mth)})}                           % 公式：圆盘中心 A
+  \ZXpt{E}{({\Ox+(\lval+\hval)*cos(\mth)}, {\Oy+(\lval+\hval)*sin(\mth)})}           % 公式：OA 延长线与圆 A 交点 E
+  \ZXpt{M}{({\Ox+\lval*cos(\mth)+\hval*cos(\alp)}, {\Oy+\lval*sin(\mth)+\hval*sin(\alp)})} % 公式：圆盘边缘动点 M
+  \ZXpt{Href}{({\Ox+\lval*cos(\mth)+8}, {\Oy+\lval*sin(\mth)})}                      % 公式：过 A 水平向右参考点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                                     % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                                     % 实测：y 轴
+  % 2. 圆 O（半径 l）与 圆 A（半径 h）
+  \draw[zx main] (O) circle (\lval);                                                 % 公式：圆 O
+  \draw[zx main] (A) circle (\hval);                                                 % 公式：圆 A
+  % 3. 向量 OA、延长线 AE、向量 AM、向量 OM、过 A 水平参考线
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (A);                                   % 公式：向量 OA
+  \draw[zx main] (A) -- (E);                                                         % 公式：延长段 AE（无箭头）
+  \draw[zx main, ->, shorten >=0.48mm] (A) -- (M);                                   % 公式：向量 AM
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (M);                                   % 公式：向量 OM
+  \draw[zx main] (A) -- (\arefR, {\Oy+\lval*sin(\mth)});                             % 实测：过 A 水平参考线
+  % 4. 角弧 mθ（逆时针带箭头）、θ（顺时针带箭头）、α（无箭头）
+  \draw[zx thin, ->] ($(O) + (0:\rMthArc)$) arc[start angle=0, end angle=\mth, radius=\rMthArc]; % 实测：角 mθ 弧
+  \draw[zx thin, ->] ($(A) + (\mth:\rThArc)$) arc[start angle=\mth, end angle=\alp, radius=\rThArc]; % 实测：角 θ 弧
+  \draw[zx thin] ($(A) + (0:\rAlpArc)$) arc[start angle=0, end angle=\alp, radius=\rAlpArc]; % 实测：角 α 弧
+
+  % ---- 关键点记号（5 个实心黑点：O, D, A, E, M）----
+  \foreach \pt in {O, D, A, E, M} {
+    \node[zx dot] at (\pt) {};                                                       % 原图：5 个点皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (21.00, 44.30) {$y$};                                           % 实测：y 轴顶端左侧
+  \node[zx label] at (34.00, 42.30) {$E$};                                           % 实测：点 E 上方
+  \node[zx label] at (39.20, 37.50) {$M$};                                           % 实测：点 M 右上方
+  \node[zx label] at (28.50, 33.80) {$A$};                                           % 实测：点 A 左上方
+  \node[zx label] at (32.80, 35.90) {$\theta$};                                      % 实测：角 θ 弧右侧
+  \node[zx label] at (32.80, 32.90) {$\alpha$};                                      % 实测：角 α 弧右侧
+  \node[zx label] at (27.20, 20.50) {$m\theta$};                                     % 实测：角 mθ 弧右侧
+  \node[zx label] at (21.20, 17.50) {$O$};                                           % 实测：原点 O 左下方
+  \node[zx label] at (38.30, 17.50) {$D$};                                           % 实测：点 D 右下方
+  \node[zx label] at (42.50, 17.70) {$x$};                                           % 实测：x 轴右端下方
+\end{tikzpicture}

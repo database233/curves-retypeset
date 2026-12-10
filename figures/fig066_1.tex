@@ -1,0 +1,68 @@
+%% 图 66.1　《形形色色的曲线》　扫描 PDF p.124 ／ 原书第 116 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图66.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 38.9 × 32.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{10.85}                             % 实测：反演极（原点）O 横坐标
+  \def\Oy{6.85}                              % 实测：反演极（原点）O 纵坐标
+  \def\th{51.05}                             % 实测：射线 OB 极角 θ（度；由原图 A、B 反求）
+  \def\rTh{3.00}                             % 实测：角弧 θ 半径
+  % 曲线 C（圆弧）及其严格反形 C1（反演幂 R^2 = 203 mm^2）由原图 C、C1 同步拟合定
+  \def\Rsq{203.00}                           % 拟合：反演幂 R^2（同步拟合 C 与 C1，RMS=0.33 mm）
+  \def\cx{7.90}                              % 拟合：弧 C 所在圆圆心相对 O 横坐标
+  \def\cy{3.30}                              % 拟合：弧 C 所在圆圆心相对 O 纵坐标
+  \def\rc{4.45}                              % 拟合：弧 C 所在圆半径
+
+  % ---- 导出量（正文：B 为 A 的反点，θ1 = θ，OA · OB = R^2；C1 为 C 的反形）----
+  \pgfmathsetmacro{\kk}{\cx*\cx+\cy*\cy-\rc*\rc}                    % 公式：O 对圆 C 的幂 k
+  \pgfmathsetmacro{\uA}{\cx*cos(\th)+\cy*sin(\th)}                  % 公式：射线 θ 上圆心投影
+  \pgfmathsetmacro{\rA}{\uA + sqrt(\uA*\uA - \kk)}                  % 公式：OA 极径 ρ
+  \pgfmathsetmacro{\rB}{\Rsq / \rA}                                 % 公式：OB 极径 ρ1 = R^2 / ρ
+  \pgfmathsetmacro{\rP}{\cx + sqrt(\cx*\cx - \kk)}                  % 公式：C 在 x 轴端点极径
+  \pgfmathsetmacro{\rQ}{\Rsq / \rP}                                 % 公式：C1 在 x 轴端点极径 = R^2 / rP
+  \pgfmathsetmacro{\Ax}{\Ox + \rA*cos(\th)}                         % 公式：点 A 横坐标
+  \pgfmathsetmacro{\Ay}{\Oy + \rA*sin(\th)}                         % 公式：点 A 纵坐标
+  \pgfmathsetmacro{\Bx}{\Ox + \rB*cos(\th)}                         % 公式：点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy + \rB*sin(\th)}                         % 公式：点 B 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：反演极 O
+  \ZXpt{A}{(\Ax, \Ay)}                       % 公式：曲线 C 端点 A
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：反形 C1 对应端点 B
+  \ZXpt{P}{({\Ox+\rP}, \Oy)}                 % 公式：曲线 C 在 x 轴上端点（原图无字母、有黑点）
+  \ZXpt{Q}{({\Ox+\rQ}, \Oy)}                 % 公式：反形 C1 在 x 轴上对应端点（原图无字母、有黑点）
+
+  % ---- 线条 ----
+  % 1. 坐标轴 Ox、Oy（各 1 箭头）
+  \draw[zx main, ->] (4.65, \Oy) -- (34.50, \Oy);            % 实测：x 轴
+  \draw[zx main, ->] (\Ox, 1.35) -- (\Ox, 29.40);            % 实测：y 轴
+  % 2. 射线 OB（止于 B）与角弧 θ（无箭头）
+  \draw[zx main] (O) -- (B);                                 % 公式：线段 OB（过 A）
+  \draw[zx thin] ($(O)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 θ
+  % 3. 曲线 C（粗实线）及其严格反形 C1（中实线，逐点 ρ1 = R^2/ρ）
+  \draw[zx thick, smooth, domain=0:\th, samples=80, variable=\t]
+    plot ({\Ox + (\cx*cos(\t)+\cy*sin(\t)+sqrt((\cx*cos(\t)+\cy*sin(\t))^2-\kk))*cos(\t)},
+          {\Oy + (\cx*cos(\t)+\cy*sin(\t)+sqrt((\cx*cos(\t)+\cy*sin(\t))^2-\kk))*sin(\t)}); % 公式：曲线弧 C
+  \draw[zx main, smooth, domain=0:\th, samples=80, variable=\t]
+    plot ({\Ox + (\Rsq/(\cx*cos(\t)+\cy*sin(\t)+sqrt((\cx*cos(\t)+\cy*sin(\t))^2-\kk)))*cos(\t)},
+          {\Oy + (\Rsq/(\cx*cos(\t)+\cy*sin(\t)+sqrt((\cx*cos(\t)+\cy*sin(\t))^2-\kk)))*sin(\t)}); % 公式：反形弧 C1
+
+  % ---- 关键点记号（原图 O、A、B 及两曲线在 x 轴上的端点共 5 个实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (P) {};                   % 原图：曲线 C 在 x 轴端点黑点
+  \node[zx dot] at (Q) {};                   % 原图：反形 C1 在 x 轴端点黑点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (9.30, 27.65) {$y$};    % 实测：y 轴标
+  \node[zx label] at (24.80, 26.20) {$B$};   % 实测：点 B 标
+  \node[zx label] at (16.70, 16.65) {$A$};   % 实测：点 A 标
+  \node[zx label] at (20.75, 11.40) {$C$};   % 实测：曲线 C 标
+  \node[zx label] at (26.80, 14.35) {$C_1$}; % 实测：反形 C1 标
+  \node[zx label] at (14.85, 8.65) {$\theta$}; % 实测：角 θ 标
+  \node[zx label] at (9.35, 5.10) {$O$};     % 实测：原点 O 标
+  \node[zx label] at (32.85, 5.10) {$x$};    % 实测：x 轴标
+\end{tikzpicture}

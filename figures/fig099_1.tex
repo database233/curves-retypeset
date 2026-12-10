@@ -1,0 +1,50 @@
+%% 图 99.1　《形形色色的曲线》　扫描 PDF p.184 ／ 原书第 176 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图99.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 26.5 × 22.2 mm（已切掉底部图注 6.27 mm），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Xzero{4.65}                           % 实测：外正方形左边横坐标
+  \def\Yzero{1.30}                           % 实测：外正方形底边纵坐标
+  \def\Side{17.28}                           % 实测：外正方形边长（宽高均测得约 17.28 mm）
+
+  % ---- 导出量（第 99 节第 3 段：四等分第一级格子，第一级谢尔品斯基多边形顶点位于 1/8 格点）----
+  \pgfmathsetmacro{\Unit}{\Side / 8}         % 公式：基本格距 L/8
+
+  % ---- 关键点（正方形四角、第一级格线端点及多边形特征顶点）----
+  \ZXpt{SW}{(\Xzero, \Yzero)}                                              % 实测：正方形左下角
+  \ZXpt{SE}{({\Xzero + \Side}, \Yzero)}                                    % 公式：正方形右下角
+  \ZXpt{NE}{({\Xzero + \Side}, {\Yzero + \Side})}                          % 公式：正方形右上角
+  \ZXpt{NW}{(\Xzero, {\Yzero + \Side})}                                    % 公式：正方形左上角
+  \ZXpt{ML}{({\Xzero}, {\Yzero + 4*\Unit})}                                % 公式：水平中分线左端
+  \ZXpt{MR}{({\Xzero + \Side}, {\Yzero + 4*\Unit})}                        % 公式：水平中分线右端
+  \ZXpt{MB}{({\Xzero + 4*\Unit}, \Yzero)}                                  % 公式：竖直中分线下端
+  \ZXpt{MT}{({\Xzero + 4*\Unit}, {\Yzero + \Side})}                        % 公式：竖直中分线上端
+  \ZXpt{P23}{({\Xzero + 2*\Unit}, {\Yzero + 3*\Unit})}                     % 公式：多边形 1/8 格点 (2,3)
+  \ZXpt{P25}{({\Xzero + 2*\Unit}, {\Yzero + 5*\Unit})}                     % 公式：多边形 1/8 格点 (2,5)
+  \ZXpt{P16}{({\Xzero + 1*\Unit}, {\Yzero + 6*\Unit})}                     % 公式：多边形 1/8 格点 (1,6)
+  \ZXpt{P27}{({\Xzero + 2*\Unit}, {\Yzero + 7*\Unit})}                     % 公式：多边形 1/8 格点 (2,7)
+  \ZXpt{P36}{({\Xzero + 3*\Unit}, {\Yzero + 6*\Unit})}                     % 公式：多边形 1/8 格点 (3,6)
+  \ZXpt{P56}{({\Xzero + 5*\Unit}, {\Yzero + 6*\Unit})}                     % 公式：多边形 1/8 格点 (5,6)
+  \ZXpt{P67}{({\Xzero + 6*\Unit}, {\Yzero + 7*\Unit})}                     % 公式：多边形 1/8 格点 (6,7)
+  \ZXpt{P76}{({\Xzero + 7*\Unit}, {\Yzero + 6*\Unit})}                     % 公式：多边形 1/8 格点 (7,6)
+  \ZXpt{P65}{({\Xzero + 6*\Unit}, {\Yzero + 5*\Unit})}                     % 公式：多边形 1/8 格点 (6,5)
+  \ZXpt{P63}{({\Xzero + 6*\Unit}, {\Yzero + 3*\Unit})}                     % 公式：多边形 1/8 格点 (6,3)
+  \ZXpt{P72}{({\Xzero + 7*\Unit}, {\Yzero + 2*\Unit})}                     % 公式：多边形 1/8 格点 (7,2)
+  \ZXpt{P61}{({\Xzero + 6*\Unit}, {\Yzero + 1*\Unit})}                     % 公式：多边形 1/8 格点 (6,1)
+  \ZXpt{P52}{({\Xzero + 5*\Unit}, {\Yzero + 2*\Unit})}                     % 公式：多边形 1/8 格点 (5,2)
+  \ZXpt{P32}{({\Xzero + 3*\Unit}, {\Yzero + 2*\Unit})}                     % 公式：多边形 1/8 格点 (3,2)
+  \ZXpt{P21}{({\Xzero + 2*\Unit}, {\Yzero + 1*\Unit})}                     % 公式：多边形 1/8 格点 (2,1)
+  \ZXpt{P12}{({\Xzero + 1*\Unit}, {\Yzero + 2*\Unit})}                     % 公式：多边形 1/8 格点 (1,2)
+
+  % ---- 正方形外框与 2x2 第一级格线（中实线）----
+  \draw[zx main] (SW) rectangle (NE);                                      % 公式：外正方形
+  \draw[zx main] (ML) -- (MR);                                             % 公式：水平中分线
+  \draw[zx main] (MB) -- (MT);                                             % 公式：竖直中分线
+
+  % ---- 谢尔品斯基第一级闭合多边形（粗实线）----
+  \draw[zx thick]
+    (P23) -- (P25) -- (P16) -- (P27) -- (P36) -- (P56) -- (P67) -- (P76)
+    -- (P65) -- (P63) -- (P72) -- (P61) -- (P52) -- (P32) -- (P21) -- (P12) -- cycle; % 公式：16 顶点一级闭曲线
+\end{tikzpicture}

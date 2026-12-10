@@ -1,0 +1,27 @@
+%% 图 6.1　《形形色色的曲线》　扫描 PDF p.15 ／ 原书第 7 页
+%% 按 review/插图复刻标准.md（v1.1 路线 B 标杆：高还原纯黑垂直平行排线 AI 清稿 4x 超采样低阈值矢量化 ＋ TikZ 5 条舒展虚线声路）复刻；复刻卡：review/复刻卡/图6.1.md
+%% 原图裁片 37.17 × 46.82 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \renewcommand\zxDashOn{1.7mm}   % 实测：洞内舒展虚线段长
+  \renewcommand\zxDashOff{0.85mm} % 实测：洞内舒展虚线间隔
+  \useasboundingbox (0.0, 0.2) rectangle (32.2, 43.3); % 原图：岩洞外接框留白
+
+  % ---- 写实底层：663 DPI 高还原纯黑垂直平行排线 AI 清稿 4x 超采样（thr=135）平滑矢量化（全纯黑矢量，零灰阶、无位图）----
+  \node[anchor=south west, inner sep=0pt] at (0.05, 0.35) {\includegraphics{figures/trace/fig006_1.pdf}}; % 实测：对齐原图岩洞外框
+
+  % ---- 数学层关键点（声源人群焦点 F1 与左上听者焦点 F2）----
+  \ZXpt{F1}{(19.284, 11.149)} % 实测：底部声源人群中心 F1
+  \ZXpt{F2}{(14.593, 27.064)} % 实测：左上听者焦点 F2
+
+  % ---- 数学层：5 条椭圆拱壁声波反射中线舒展虚线与方向箭头（精确汇聚于听者 F2）----
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.86 with {\arrow{Stealth[length=1.8mm, width=1.0mm]}}}}] (18.533, 12.097) -- (19.190, 31.706); % 实测：第1条入射声路
+  \draw[zx main, zx dash, -{Stealth[length=1.8mm, width=1.0mm]}] (19.190, 31.706) -- (14.499, 28.580); % 实测：第1条反射声路
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.84 with {\arrow{Stealth[length=1.8mm, width=1.0mm]}}}}] (19.378, 11.907) -- (23.975, 26.212); % 实测：第2条入射声路
+  \draw[zx main, zx dash, -{Stealth[length=1.8mm, width=1.0mm]}] (23.975, 26.212) -- (14.686, 27.728); % 实测：第2条反射声路
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.80 with {\arrow{Stealth[length=1.8mm, width=1.0mm]}}}}] (20.410, 11.434) -- (26.321, 18.160); % 实测：第3条入射声路
+  \draw[zx main, zx dash, -{Stealth[length=1.8mm, width=1.0mm]}] (26.321, 18.160) -- (14.780, 26.970); % 实测：第3条反射声路
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.72 with {\arrow{Stealth[length=1.8mm, width=1.0mm]}}}}] (21.066, 10.676) -- (25.758, 12.665); % 实测：第4条入射声路
+  \draw[zx main, zx dash, -{Stealth[length=1.8mm, width=1.0mm]}] (25.758, 12.665) -- (14.780, 26.212); % 实测：第4条反射声路
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.78 with {\arrow{Stealth[length=1.8mm, width=1.0mm]}}}}] (21.348, 9.539) -- (24.913, 9.350); % 实测：第5条入射声路
+  \draw[zx main, zx dash, -{Stealth[length=1.8mm, width=1.0mm]}] (24.913, 9.350) -- (14.593, 25.454); % 实测：第5条反射声路
+\end{tikzpicture}

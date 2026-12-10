@@ -1,0 +1,67 @@
+%% 图 82.1　《形形色色的曲线》　扫描 PDF p.153 ／ 原书第 145 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图82.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 45.0 × 26.2 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{21.85}                             % 实测：y 轴横坐标（过绳子最低点 A）
+  \def\Oy{5.10}                              % 实测：x 轴纵坐标
+  \def\yA{10.16}                             % 拟合：最低点 A 纵坐标
+  \def\a{14.5128}                            % 拟合：fit --xy "t" "a*(cosh(t/a)-1)" 参数（-1.75° 扫描歪斜按 0° 画，残差中位 0.081 mm）
+  \def\tL{-14.50}                            % 实测：绳左端相对 y 轴横坐标
+  \def\tR{15.25}                             % 实测：绳右端相对 y 轴横坐标
+  \def\tM{8.95}                              % 实测：点 M 相对 y 轴横坐标
+  \def\dF{6.70}                              % 实测：水平分力长 |AC| = |MD|（第 82 节第 3 段：水平分力相等）
+  \def\rArc{3.30}                            % 实测：倾斜角 α 的角弧半径
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\yM}{\yA + \a*(cosh(\tM/\a) - 1)}   % 公式：M 纵坐标 y = yA + a*(ch(x/a) - 1)
+  \pgfmathsetmacro{\tgA}{sinh(\tM/\a)}                 % 公式：M 处切线斜率 tg(α) = y' = sh(x/a)
+  \pgfmathsetmacro{\angA}{atan(\tgA)}                  % 公式：倾斜角 α（度）
+  \pgfmathsetmacro{\dV}{\dF*\tgA}                      % 公式：竖直分力长 |ME| = |MD| * tg(α)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                 % 实测：坐标原点 O
+  \ZXpt{A}{(\Ox, \yA)}                                 % 拟合：最低点 A（在 y 轴上）
+  \ZXpt{C}{({\Ox - \dF}, \yA)}                         % 公式：A 处水平向左拉力箭头末端 C
+  \ZXpt{M}{({\Ox + \tM}, \yM)}                         % 公式：绳上任意点 M
+  \ZXpt{D}{({\Ox + \tM + \dF}, \yM)}                   % 公式：水平分力箭头末端 D
+  \ZXpt{E}{({\Ox + \tM}, {\yM + \dV})}                 % 公式：竖直分力箭头末端 E
+  \ZXpt{T}{({\Ox + \tM + \dF}, {\yM + \dV})}           % 公式：沿切线拉力箭头末端 T
+
+  % ---- 坐标轴（2 个箭头：x 轴右端、y 轴上端）----
+  \draw[zx main, ->] (4.45, \Oy) -- (40.45, \Oy);      % 实测：x 轴起止端
+  \draw[zx main, ->] (\Ox, 1.20) -- (\Ox, 22.80);      % 实测：y 轴起止端
+
+  % ---- 绳子（悬链线，粗实线）----
+  \draw[zx thick, domain=\tL:\tR, samples=140, variable=\t]
+    plot ({\Ox + \t}, {\yA + \a*(cosh(\t/\a) - 1)});   % 公式：悬链线
+
+  % ---- 受力箭头与分力矩形（4 个箭头：AC、MD、ME、MT）----
+  \draw[zx main, ->] (A) -- (C);                       % 公式：A 处向左水平拉力 AC
+  \draw[zx main, ->] (M) -- (D);                       % 公式：M 处向右水平分力 MD
+  \draw[zx main, ->] (M) -- (E);                       % 公式：M 处向上竖直分力 ME
+  \draw[zx main, ->] (M) -- (T);                       % 公式：M 处沿切线拉力 MT
+  \draw[zx main, zx dash] (E) -- (T) -- (D);           % 公式：力的分解矩形虚线边 ET、TD
+
+  % ---- 倾斜角 α 角弧（无箭头）----
+  \draw[zx thin] ({\Ox + \tM + \rArc}, \yM)
+    arc[start angle=0, end angle=\angA, radius=\rArc]; % 公式：∠DMT = α
+
+  % ---- 关键点记号（A、M 为实心点）----
+  \node[zx dot] at (A) {};
+  \node[zx dot] at (M) {};
+
+  % ---- 字母标注（位置照原图实测中心）----
+  \node[zx label] at (20.10, 21.65) {$y$};             % 实测
+  \node[zx label] at (20.15, 3.30) {$O$};              % 实测
+  \node[zx label] at (38.60, 3.30) {$x$};              % 实测
+  \node[zx label] at (20.20, 8.35) {$A$};              % 实测
+  \node[zx label] at (15.10, 8.20) {$C$};              % 实测
+  \node[zx label] at (31.10, 10.80) {$M$};             % 实测
+  \node[zx label] at (37.80, 10.80) {$D$};             % 实测
+  \node[zx label] at (31.05, 19.05) {$E$};             % 实测
+  \node[zx label] at (39.30, 18.60) {$T$};             % 实测
+  \node[zx label] at (35.20, 13.95) {$\alpha$};        % 实测
+\end{tikzpicture}

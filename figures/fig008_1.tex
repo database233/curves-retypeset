@@ -1,0 +1,70 @@
+%% 图 8.1　《形形色色的曲线》　扫描 PDF p.18 ／ 原书第 10 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图8.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{22.664}                             % 拟合：fit --xy 给出抛物线顶点 x 坐标
+  \def\Ay{5.633}                              % 拟合：fit --xy 给出抛物线顶点 y 坐标
+  \def\f{3.0609}                              % 拟合：fit --xy 给出焦距 f = FA
+  \def\tLeft{-18.0}                           % 实测：抛物线左支顶端点参数 t
+  \def\tRight{17.65}                          % 实测：抛物线右支顶端点参数 t
+  \def\aLeft{7.05}                            % 实测：水平虚线 a 左端 x 坐标
+  \def\aRight{40.39}                          % 实测：水平虚线 a 右端 x 坐标
+  \def\dM{-5.114}                             % 实测：三角板直角顶点 M 相对顶点 A 的横距
+  \def\lenML{13.70}                           % 实测：三角板直角边 ML 长度
+  \def\lenMN{22.30}                           % 实测：三角板直角边 MN 长度
+
+  % ---- 关键点（全部由公式严格确定）----
+  \ZXpt{A}{(\Ax, \Ay)}                        % 拟合：抛物线顶点 A
+  \ZXpt{F}{(\Ax, {\Ay+\f})}                   % 公式：焦点 F = (Ax, Ay + f)
+  \ZXpt{M}{({\Ax+\dM}, \Ay)}                  % 实测：三角板直角顶点 M 在直线 a 上
+  % 切点 P = (Ax + 2*dM, Ay + dM^2/f)
+  \ZXpt{P}{({\Ax+2*\dM}, {\Ay+\dM*\dM/\f})}   % 公式：三角板直角边 MN 与抛物线的切点 P
+  % 沿 M->F 单位向量 (ux, uy) 与垂直方向 (-uy, ux)
+  \pgfmathsetmacro{\lenMF}{sqrt(\dM*\dM + \f*\f)} % 公式：|MF|
+  \pgfmathsetmacro{\ux}{-\dM/\lenMF}          % 公式：射线 ML 单位方向 x
+  \pgfmathsetmacro{\uy}{\f/\lenMF}            % 公式：射线 ML 单位方向 y
+  \pgfmathsetmacro{\vx}{-\uy}                 % 公式：射线 MN 单位方向 x
+  \pgfmathsetmacro{\vy}{\ux}                  % 公式：射线 MN 单位方向 y
+  \ZXpt{L}{({\Ax+\dM+\lenML*\ux}, {\Ay+\lenML*\uy})} % 公式：三角板顶点 L
+  \ZXpt{N}{({\Ax+\dM+\lenMN*\vx}, {\Ay+\lenMN*\vy})} % 公式：三角板顶点 N
+
+  % ---- 水平虚线 a 与竖线段 FA ----
+  \draw[zx main, zx dash] (\aLeft, \Ay) -- (\aRight, \Ay); % 实测：水平虚线 a
+  \draw[zx main] (A) -- (F);                  % 公式：竖线段 FA
+
+  % ---- 抛物线 ----
+  \draw[zx thick] plot[domain=\tLeft:\tRight, samples=160, variable=\t]
+    ({\Ax+\t}, {\Ay+\t*\t/(4*\f)});           % 公式：抛物线 y - Ay = (x - Ax)^2 / (4f)
+
+  % ---- 右侧 5 组虚线 FM_i 与切线 ----
+  \foreach \di/\ext in {1.70/4.35, 3.45/1.85, 5.10/1.18, 6.50/1.05, 7.90/1.00} {
+    \pgfmathsetmacro{\mix}{\Ax+\di}           % 公式：动点 M_i 的 x 坐标
+    \pgfmathsetmacro{\pxi}{\Ax+2*\di}         % 公式：对应切点 x 坐标
+    \pgfmathsetmacro{\pyi}{\Ay+\di*\di/\f}    % 公式：对应切点 y 坐标
+    \pgfmathsetmacro{\exx}{\mix+\ext*(\pxi-\mix)} % 公式：切线端点 x 坐标
+    \pgfmathsetmacro{\exy}{\Ay+\ext*(\pyi-\Ay)}   % 公式：切线端点 y 坐标
+    \draw[zx thin, zx dash] (F) -- (\mix, \Ay);   % 公式：焦点到动点的连线 FM_i
+    \draw[zx thin] (\mix, \Ay) -- (\exx, \exy);   % 公式：过 M_i 垂直于 FM_i 的切线
+  }
+
+  % ---- 三角板外框与内部镂空三角形 ----
+  \draw[zx main] (M) -- (L) -- (N) -- cycle;  % 公式：三角板外轮廓 NML
+  \def\iuA{3.20}                              % 实测：内三角形直角顶点沿 ML 偏移
+  \def\ivA{3.55}                              % 实测：内三角形直角顶点沿 MN 偏移
+  \def\iuB{7.55}                              % 实测：内三角形右顶沿 ML 偏移
+  \def\ivC{10.15}                             % 实测：内三角形上顶沿 MN 偏移
+  \coordinate (M1) at ({\Ax+\dM+\iuA*\ux+\ivA*\vx}, {\Ay+\iuA*\uy+\ivA*\vy}); % 公式：内三角形直角顶点
+  \coordinate (L1) at ({\Ax+\dM+\iuB*\ux+\ivA*\vx}, {\Ay+\iuB*\uy+\ivA*\vy}); % 公式：内三角形右顶点
+  \coordinate (N1) at ({\Ax+\dM+\iuA*\ux+\ivC*\vx}, {\Ay+\iuA*\uy+\ivC*\vy}); % 公式：内三角形上顶点
+  \draw[zx main] (M1) -- (L1) -- (N1) -- cycle; % 公式：三角板内部镂空三角形
+
+  % ---- 标注（位置照原图实测字框中心）----
+  \node[zx label] at (4.80, 25.73) {$N$};     % 实测：N 标在顶点 N 左上方
+  \node[zx label] at (29.65, 14.79) {$L$};    % 实测：L 标在顶点 L 上方
+  \node[zx label] at (22.42, 9.82) {$F$};     % 实测：F 标在焦点 F 上方
+  \node[zx label] at (17.11, 3.79) {$M$};     % 实测：M 标在顶点 M 下方
+  \node[zx label] at (22.84, 3.76) {$A$};     % 实测：A 标在顶点 A 下方
+  \node[zx label] at (38.66, 4.53) {$a$};     % 实测：a 标在直线 a 右端下方
+\end{tikzpicture}

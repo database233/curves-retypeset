@@ -1,0 +1,39 @@
+%% 图 51.1　《形形色色的曲线》　扫描 PDF p.96 ／ 原书第 88 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图51.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 32.6 × 24.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Mx{4.55}                              % 实测：顶点 M 横坐标
+  \def\My{4.00}                              % 实测：顶点 M 纵坐标
+  \def\Px{27.85}                             % 实测：直角顶点 P 横坐标
+  \def\Ny{20.85}                             % 实测：顶点 N 纵坐标
+  \def\rSq{1.40}                             % 实测：P 处直角记号边长
+  \def\rAlpha{4.95}                          % 实测：M 处角 α 弧半径
+  \def\angAlpha{23.0}                        % 实测：角 α 弧与曲线弧 MN 交点极角（度）
+
+  % ---- 关键点 ----
+  \ZXpt{M}{(\Mx, \My)}                       % 实测：曲线左端点 M
+  \ZXpt{P}{(\Px, \My)}                       % 实测：直角顶点 P（MP 水平）
+  \ZXpt{N}{(\Px, \Ny)}                       % 实测：曲线上端点 N（PN 竖直）
+
+  % ---- 线条 ----
+  % 1. 两条直角边 MP(dx)、PN(dy)
+  \draw[zx thick] (M) -- (P) -- (N);         % 实测：直角边 MP、PN
+  % 2. 曲线弧斜边 MN(ds)（按第 12 节/判例 J2 绘为微下凹曲线弧）
+  \draw[zx thick] (M) .. controls (13.20, 7.10) and (21.50, 14.30) .. (N); % 实测：曲线弧斜边 MN
+  % 3. P 处直角记号
+  \draw[zx main] ($(P)+(-\rSq, 0)$) -- ($(P)+(-\rSq, \rSq)$) -- ($(P)+(0, \rSq)$); % 公式：直角记号
+  % 4. M 处角 α 弧（无箭头）
+  \draw[zx main] ($(M)+(0:\rAlpha)$) arc[start angle=0, end angle=\angAlpha, radius=\rAlpha]; % 实测：角 α 弧
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (4.40, 2.25) {$M$};     % 实测：顶点 M 下方
+  \node[zx label] at (27.30, 2.10) {$P$};    % 实测：顶点 P 下方
+  \node[zx label] at (27.85, 22.55) {$N$};   % 实测：顶点 N 上方
+  \node[zx label] at (16.70, 2.15) {$dx$};   % 实测：底边 MP 下方
+  \node[zx label] at (30.00, 12.90) {$dy$};  % 实测：竖边 PN 右侧
+  \node[zx label] at (15.70, 12.75) {$ds$};  % 实测：曲线弧 MN 左上方
+  \node[zx label] at (10.70, 5.10) {$\alpha$}; % 实测：角 α 弧右侧
+\end{tikzpicture}

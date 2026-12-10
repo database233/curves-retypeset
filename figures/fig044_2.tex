@@ -1,0 +1,65 @@
+%% 图 44.2　《形形色色的曲线》　扫描 PDF p.84 ／ 原书第 76 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图44.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 41.2 × 38.5 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.95}                             % 实测：工件中心 O 横坐标
+  \def\Oy{18.25}                             % 实测：工件中心 O 纵坐标
+  \def\aell{16.95}                           % 实测：扁椭圆长半轴 a = l + h（竖直椭圆上下跨度 33.90/2）
+  \def\bell{1.30}                            % 实测：扁椭圆短半轴 b = l - h（正六边形内切圆半径）
+  \def\rd{6.65}                              % 实测：刀盘圆半径
+  \def\cxL{10.50}                            % 实测：水平中心点划线左端 x
+  \def\cxR{36.60}                            % 实测：水平中心点划线右端 x
+  \def\cyOB{10.70}                           % 实测：工件竖直中心点划线下端 y
+  \def\cyOT{25.10}                           % 实测：工件竖直中心点划线上端 y
+  \def\cyAB{7.40}                            % 实测：刀盘竖直中心点划线下端 y
+  \def\cyAT{30.00}                           % 实测：刀盘竖直中心点划线上端 y
+
+  % ---- 导出量（正文：a = l + h, b = l - h, OA = l, AM = h）----
+  \pgfmathsetmacro{\lval}{0.5*(\aell+\bell)} % 公式：圆心距 l = OA = (a + b)/2 = 9.125
+  \pgfmathsetmacro{\hval}{0.5*(\aell-\bell)} % 公式：刀尖半径 h = AM = (a - b)/2 = 7.825
+  \pgfmathsetmacro{\Ax}{\Ox+\lval}           % 公式：刀盘圆心 A 横坐标
+  \pgfmathsetmacro{\hexr}{\bell/cos(30)}     % 公式：中心正六边形外接圆半径 b / cos(30°)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                               % 实测：工件中心 O
+  \ZXpt{A}{(\Ax, \Oy)}                               % 公式：刀盘中心 A（OA = l）
+  \ZXpt{M}{({\Ax-\hval}, \Oy)}                       % 公式：第一把车刀刀尖 M（AM = h，切正六边形右边）
+  \ZXpt{Vtop}{(\Ox, {\Oy+\aell})}                    % 公式：竖直椭圆上顶点（距离 O 为 l + h）
+  \ZXpt{Htop}{(\Ox, {\Oy+\hexr})}                    % 公式：正六边形上顶点
+
+  % ---- 线条 ----
+  % 1. 三条细点划线（工件与刀盘十字中心线）
+  \draw[zx thin, dash dot] (\cxL, \Oy) -- (\cxR, \Oy); % 实测：水平中心线
+  \draw[zx thin, dash dot] (\Ox, \cyOB) -- (\Ox, \cyOT); % 实测：工件竖直中心线
+  \draw[zx thin, dash dot] (\Ax, \cyAB) -- (\Ax, \cyAT); % 实测：刀盘竖直中心线
+
+  % 2. 三个互相错开 60° 的虚线扁椭圆（长半轴 a，短半轴 b）
+  \foreach \rot in {0, 60, -60} {
+    \draw[zx dash, rotate around={\rot:(O)}]
+      (O) ellipse ({\bell} and {\aell});             % 公式：刀尖轨迹椭圆（错开 60°）
+  }
+
+  % 3. 中心正六边形“核”（纯黑细斜排线，不用 pattern）
+  \begin{scope}
+    \clip
+      ($(O)+(30:\hexr)$) -- ($(O)+(90:\hexr)$) -- ($(O)+(150:\hexr)$) --
+      ($(O)+(210:\hexr)$) -- ($(O)+(270:\hexr)$) -- ($(O)+(330:\hexr)$) -- cycle;
+    \foreach \s in {-2.2, -1.6, -1.0, -0.4, 0.2, 0.8, 1.4, 2.0} { % 实测：60° 斜向细排线（间距 0.6 mm）
+      \draw[zx thin] ({\Ox+\s-1.2}, {\Oy-2.0}) -- ({\Ox+\s+1.2}, {\Oy+2.0});
+    }
+  \end{scope}
+  \draw[zx thick]
+    ($(O)+(30:\hexr)$) -- ($(O)+(90:\hexr)$) -- ($(O)+(150:\hexr)$) --
+    ($(O)+(210:\hexr)$) -- ($(O)+(270:\hexr)$) -- ($(O)+(330:\hexr)$) -- cycle; % 公式：中心正六边形外框
+
+  % 4. 右侧刀盘圆及间隔 120° 的三把车刀（露出刀盘至半径 h）
+  \draw[zx thick] (A) circle (\rd);                  % 实测：刀盘圆
+  \foreach \ang in {180, 60, -60} {                  % 正文：三把车刀每隔 120° 均布
+    \draw[zx main]
+      ($(A)+(\ang:\rd)$) -- ($(A)+(\ang:\hval)$) --
+      ($(A)+({\ang+7.5}:{\hval-0.15})$) -- ($(A)+({\ang+8.5}:\rd)$); % 实测：楔形车刀刀头（刀尖在半径 h 处）
+  }
+\end{tikzpicture}

@@ -1,0 +1,99 @@
+%% 图 32.2　《形形色色的曲线》　扫描 PDF p.59 ／ 原书第 51 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图32.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 26.2 × 39.6 mm（已裁剪底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{12.90}                             % 实测：旋转中心 O（挺杆中心线 l）横坐标
+  \def\Oy{11.157}                            % 拟合：旋转中心 O 纵坐标
+  \def\rO{8.180}                             % 拟合：圆弧 ABC 半径
+  \def\dM{16.849}                            % 拟合：圆心 M、N 至 O 的距离
+  \def\th{16.06}                             % 拟合：OC、OA 倾角（度）
+  \def\hP{8.171}                             % 拟合：顶部圆弧 DEF 圆心 P 至 O 的距离
+  \def\rot{-32.2}                            % 实测：凸轮顺时针转角（对应对称轴倾角 57.8°）
+  \def\plateY{22.440}                        % 实测：挺杆平底面纵坐标
+  \def\plateTop{23.70}                       % 实测：挺杆底板顶面纵坐标
+  \def\plateL{4.88}                          % 实测：平底板左端 x
+  \def\plateR{21.25}                         % 实测：平底板右端 x
+  \def\shTop{25.38}                          % 实测：梯形肩台顶面纵坐标
+  \def\rodL{9.06}                            % 实测：圆柱杆左壁 x
+  \def\rodR{16.78}                           % 实测：圆柱杆右壁 x
+  \def\rodBreakY{31.30}                      % 实测：杆顶波浪断口基准纵坐标
+  \def\lBot{0.85}                            % 实测：中心线 l 下端 y
+  \def\lTop{33.70}                           % 实测：中心线 l 上端 y
+
+  % ---- 导出凸轮旋转几何参数 ----
+  \pgfmathsetmacro{\RM}{\dM+\rO}             % 公式：圆弧 CD、FA 半径
+  \pgfmathsetmacro{\Mx}{-\dM*cos(\th)}       % 公式：局部坐标 M_x
+  \pgfmathsetmacro{\My}{-\dM*sin(\th)}       % 公式：局部坐标 M_y
+  \pgfmathsetmacro{\phiD}{atan2(\hP-\My, -\Mx)} % 公式：局部射线 MP 倾角
+  \pgfmathsetmacro{\MP}{veclen(-\Mx, \hP-\My)}  % 公式：MP 长度
+  \pgfmathsetmacro{\RP}{\RM-\MP}             % 公式：顶部弧 DEF 半径
+  \pgfmathsetmacro{\Px}{\Ox-\hP*sin(\rot)}   % 公式：旋转后圆心 P 横坐标
+  \pgfmathsetmacro{\Py}{\Oy+\hP*cos(\rot)}   % 公式：旋转后圆心 P 纵坐标
+  \pgfmathsetmacro{\Xx}{\Px}                 % 公式：平底与圆弧 DEF 切点 X 横坐标（垂直平底）
+  \pgfmathsetmacro{\Xy}{\Py+\RP}             % 公式：切点 X 纵坐标（= \plateY）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：旋转中心 O
+  \ZXpt{Y}{(\Ox, \Xy)}                       % 公式：中心线 l 与平底交点 Y（垂足，与 X 严格同高）
+  \ZXpt{X}{(\Xx, \Xy)}                       % 公式：凸轮与挺杆平底切点 X
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：旋转后弧 DEF 圆心 P
+  \ZXpt{Ltop}{(\Ox, \lTop)}                  % 实测：中心线 l 上端点
+
+  % ---- 线条 ----
+  % 1. 中心线 l（凸轮及杆内为细点划线，穿出断口至顶端为细实线）
+  \draw[zx thin, dash dot] (\Ox, \lBot) -- (\Ox, \rodBreakY);        % 实测：下端至断口细点划线
+  \draw[zx thin] (\Ox, \rodBreakY) -- (Ltop);                        % 实测：顶部延长细实线
+
+  % 2. 过 O 点的两正交凸轮轴（细点划线）
+  \draw[zx thin, dash dot]
+    ({\Ox-10.9*cos(90+\rot)}, {\Oy-10.9*sin(90+\rot)}) --            % 实测：凸轮对称轴左下延伸 10.9 mm
+    ({\Ox+13.1*cos(90+\rot)}, {\Oy+13.1*sin(90+\rot)});              % 实测：凸轮对称轴右上至平底板下沿
+  \draw[zx thin, dash dot]
+    ({\Ox+10.3*cos(180+\rot)}, {\Oy+10.3*sin(180+\rot)}) --          % 实测：正交轴左上延伸 10.3 mm
+    ({\Ox+10.8*cos(\rot)}, {\Oy+10.8*sin(\rot)});                    % 实测：正交轴右下延伸 10.8 mm
+
+  % 3. 旋转后的凸轮四段圆弧轮廓 c（粗实线）
+  \begin{scope}[shift={(\Ox, \Oy)}, rotate=\rot]
+    \draw[zx thick]
+      ({-\rO*cos(\th)}, {\rO*sin(\th)})
+      arc[start angle={180-\th}, end angle={360+\th}, radius=\rO]
+      arc[start angle=\th, end angle=\phiD, radius=\RM]
+      arc[start angle=\phiD, end angle={180-\phiD}, radius=\RP]
+      arc[start angle={180-\phiD}, end angle={180-\th}, radius=\RM];
+  \end{scope}
+
+  % 4. 平底挺杆轮廓（平底矩形板 + 梯形肩台 + 圆柱杆身 + 顶部断口及 45° 纯黑细斜剖面线）
+  \draw[zx main] (\plateL, \Xy) rectangle (\plateR, \plateTop);      % 实测：平底板（底面与 X 严格相切）
+  \draw[zx main] (\plateL, \plateTop) -- (\rodL, \shTop) -- (\rodR, \shTop) -- (\plateR, \plateTop); % 实测：梯形肩台
+  \draw[zx main] (\rodL, \shTop) -- (\rodL, \rodBreakY);             % 实测：杆身左壁
+  \draw[zx main] (\rodR, \shTop) -- (\rodR, \rodBreakY);             % 实测：杆身右壁
+  % 顶部断口左半 S 波浪（中点 x=12.90）
+  \draw[zx main] (\rodL, \rodBreakY)
+    .. controls ({\rodL+0.8}, {\rodBreakY+0.8}) and ({\Ox-0.8}, {\rodBreakY+0.8}) .. (\Ox, \rodBreakY); % 实测：左波浪上凸弧
+  % 右半椭圆剖面域（填充 45° 纯黑细斜线，禁用 pattern）
+  \begin{scope}
+    \clip (\Ox, \rodBreakY)
+      .. controls ({\Ox+0.8}, {\rodBreakY+0.7}) and ({\rodR-0.8}, {\rodBreakY+0.7}) .. (\rodR, \rodBreakY)
+      .. controls ({\rodR-0.8}, {\rodBreakY-0.65}) and ({\Ox+0.8}, {\rodBreakY-0.65}) .. (\Ox, \rodBreakY);
+    \foreach \k in {-3,-2,...,8} {
+      \draw[zx thin] ({\Ox + 0.55*\k - 1.2}, {\rodBreakY - 1.0}) -- ({\Ox + 0.55*\k + 1.2}, {\rodBreakY + 1.4}); % 公式：45° 纯黑细斜剖面线
+    }
+  \end{scope}
+  \draw[zx main] (\Ox, \rodBreakY)
+    .. controls ({\Ox+0.8}, {\rodBreakY+0.7}) and ({\rodR-0.8}, {\rodBreakY+0.7}) .. (\rodR, \rodBreakY)
+    .. controls ({\rodR-0.8}, {\rodBreakY-0.65}) and ({\Ox+0.8}, {\rodBreakY-0.65}) .. (\Ox, \rodBreakY); % 实测：右侧剖面椭圆边框
+
+  % ---- 关键点记号（仅 Y、X 为实心黑点；O 无点）----
+  \node[zx dot] at (Y) {};                                           % 原图：垂足 Y 为实心黑点
+  \node[zx dot] at (X) {};                                           % 原图：切点 X 为实心黑点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (12.91, 35.20) {$l$};                           % 实测：l 在中心线顶部上方
+  \node[zx label] at (11.26, 21.63) {$Y$};                           % 实测：Y 在点 Y 左下方
+  \node[zx label] at (16.77, 20.20) {$X$};                           % 实测：X 在点 X 下方偏左
+  \node[zx label] at (11.26, 10.29) {$O$};                           % 实测：O 在旋转中心 O 左下方
+  \node[zx label] at (22.05, 10.20) {$c$};                           % 实测：c 在凸轮右下方轮廓外侧（避让轮廓线不重叠）
+\end{tikzpicture}

@@ -1,0 +1,92 @@
+%% 图 7.1　《形形色色的曲线》　扫描 PDF p.16 ／ 原书第 8 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图7.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 椭圆抛物面平移曲面平行投影参数 ----
+  \def\Ox{20.85}                              % 拟合：底面中心 x 坐标
+  \def\Oy{8.05}                               % 拟合：底面中心 y 坐标
+  \def\eux{6.05}                              % 拟合：动曲线 a 方向基向量 x
+  \def\euy{-0.22}                             % 拟合：动曲线 a 方向基向量 y
+  \def\evx{10.05}                             % 拟合：定曲线 b 方向基向量 x
+  \def\evy{-6.75}                             % 拟合：定曲线 b 方向基向量 y
+  \def\ezx{0.280}                             % 拟合：竖直轴斜投影水平分量
+  \def\ha{2.90}                               % 拟合：动曲线 a 抛物线拱高
+  \def\hb{10.70}                              % 拟合：定曲线 b 抛物线拱高
+  \def\vm{0.515}                              % 拟合：中间位置动曲线 a2 的参数 v
+  \def\vRint{-0.8072}                         % 公式：右缘 b 弧与左缘 b 弧投影交点参数
+  \def\vSilL{-0.8248}                         % 公式：顶部包络弧与左缘 b 弧切点参数
+  \def\vSilR{0.2342}                          % 公式：顶部包络弧与右缘 b 弧切点参数
+  \def\sBint{0.3025}                          % 公式：底边 B1B3 与左缘 b 弧交点比例
+  % 曲面公式宏: P(u,v) = O + u*eu + v*ev + (ezx,1)*(ha*(1-u^2) + hb*(1-v^2))
+  \def\sx#1#2{\Ox+\eux*(#1)+\evx*(#2)+\ezx*(\ha*(1-(#1)*(#1))+\hb*(1-(#2)*(#2)))}
+  \def\sy#1#2{\Oy+\euy*(#1)+\evy*(#2)+\ha*(1-(#1)*(#1))+\hb*(1-(#2)*(#2))}
+  % 包络线参数关系 v_sil(u) = (-38.6265 + 69.2520*u) / 130.7882
+  \def\vsil#1{(-38.6265+69.2520*(#1))/130.7882} % 公式：雅可比行列式零点线性关系
+
+  % ---- 关键点（全部由平移曲面解析公式算出）----
+  \ZXpt{A1}{({\sx{-1}{-1}}, {\sy{-1}{-1}})}   % 公式：底面左后角 (-1,-1)
+  \ZXpt{B1}{({\sx{1}{-1}}, {\sy{1}{-1}})}     % 公式：底面右后角 (+1,-1)
+  \ZXpt{A3}{({\sx{-1}{1}}, {\sy{-1}{1}})}     % 公式：底面左前角 (-1,+1)
+  \ZXpt{B3}{({\sx{1}{1}}, {\sy{1}{1}})}       % 公式：底面右前角 (+1,+1)
+  \ZXpt{A2}{({\sx{-1}{\vm}}, {\sy{-1}{\vm}})} % 公式：中段 a2 左端点 (-1,vm)
+  \ZXpt{B2}{({\sx{1}{\vm}}, {\sy{1}{\vm}})}   % 公式：中段 a2 右端点 (+1,vm)
+  \ZXpt{M1}{({\sx{0}{-1}}, {\sy{0}{-1}})}     % 公式：初位 a1 弧顶 (0,-1)
+  \ZXpt{M2}{({\sx{0}{\vm}}, {\sy{0}{\vm}})}   % 公式：中位 a2 弧顶 (0,vm)
+  \ZXpt{M3}{({\sx{0}{1}}, {\sy{0}{1}})}       % 公式：末位 a3 弧顶 (0,+1)
+  \ZXpt{Pbase}{({\sx{1}{-1}+\sBint*(\sx{1}{1}-(\sx{1}{-1}))}, {\sy{1}{-1}+\sBint*(\sy{1}{1}-(\sy{1}{-1}))})} % 公式：底边 B1B3 遮挡分界点
+
+  % ---- 底面平行四边形 ----
+  \draw[zx main] (A1) -- (B1);                % 公式：左后底弦
+  \draw[zx main] (A3) -- (B3);                % 公式：前下底弦
+  \draw[zx main] (A1) -- (A3);                % 公式：左前斜底边
+  \draw[zx main] (B1) -- (Pbase);             % 公式：右后斜底边可见段
+  \draw[zx main, zx dash] (Pbase) -- (B3);    % 公式：右后斜底边隐藏虚线段
+
+  % ---- 曲面定曲线 b 族侧缘与顶部轮廓包络弧 ----
+  % 左缘 b 弧 (u = -1, v in [-1, 1]) 全可见实线
+  \draw[zx main] plot[domain=-1:1, samples=60, variable=\v] ({\sx{-1}{\v}}, {\sy{-1}{\v}}); % 公式：左缘定曲线 b
+  % 右缘 b 弧 (u = +1): 前段可见 [-1, vRint]，中段隐藏虚线 [vRint, vSilR]，后段可见 [vSilR, 1]
+  \draw[zx main] plot[domain=-1:\vRint, samples=20, variable=\v] ({\sx{1}{\v}}, {\sy{1}{\v}}); % 公式：右缘 b 左可见段
+  \draw[zx main, zx dash] plot[domain=\vRint:\vSilR, samples=45, variable=\v] ({\sx{1}{\v}}, {\sy{1}{\v}}); % 公式：右缘 b 隐藏虚线段
+  \draw[zx main] plot[domain=\vSilR:1, samples=40, variable=\v] ({\sx{1}{\v}}, {\sy{1}{\v}}); % 公式：右缘 b 右可见段
+  % 顶部外轮廓包络弧 (u in [-1, 1], v = vsil(u))
+  \draw[zx main] plot[domain=-1:1, samples=60, variable=\u] ({\sx{\u}{\vsil{\u}}}, {\sy{\u}{\vsil{\u}}}); % 公式：椭圆抛物面顶部切包络轮廓弧
+
+  % ---- 三条互相平行的动曲线 a (粗实线) ----
+  \draw[zx thick] plot[domain=-1:1, samples=50, variable=\u] ({\sx{\u}{-1}}, {\sy{\u}{-1}});   % 公式：初位动曲线 a1
+  \draw[zx thick] plot[domain=-1:1, samples=50, variable=\u] ({\sx{\u}{\vm}}, {\sy{\u}{\vm}}); % 公式：中位动曲线 a2
+  \draw[zx thick] plot[domain=-1:1, samples=50, variable=\u] ({\sx{\u}{1}}, {\sy{\u}{1}});     % 公式：末位动曲线 a3
+
+  % ---- 拱顶宽黑弯曲实心箭头（沿曲面从 a1 弧顶经顶部包络线弯向 a2 弧顶）----
+  \fill[black]
+    (10.55, 17.50) .. controls (12.40, 19.70) and (14.50, 21.40) .. (16.70, 22.80) % 实测：左上升外缘
+    .. controls (18.30, 23.22) and (20.10, 23.25) .. (21.55, 22.95)                % 实测：顶沿贴包络光滑弧段
+    .. controls (23.70, 21.60) and (25.60, 19.70) .. (27.25, 17.55)                % 实测：右下降外缘
+    -- (28.55, 17.45)                                                               % 实测：右翼尖
+    -- (27.30, 15.65)                                                               % 实测：箭头尖端（指 a2 顶）
+    -- (23.75, 16.95)                                                               % 实测：左翼尖
+    -- (25.05, 17.30)                                                               % 实测：左翼内角
+    .. controls (23.50, 19.30) and (21.60, 21.10) .. (19.35, 22.75)                % 实测：右下降内缘
+    .. controls (17.20, 21.20) and (15.10, 19.30) .. (13.10, 17.10)                % 实测：左上升内缘
+    -- cycle;
+
+  % ---- 图内字母标注（位置照原图实测字框中心）----
+  \node[zx label] at (10.78, 16.27) {$a$};    % 实测：左后 a1 弧下方
+  \node[zx label] at (27.40, 14.18) {$a$};    % 实测：中段 a2 弧下方
+  \node[zx label] at (30.80, 3.23) {$a$};     % 实测：前下 a3 弧下方
+  \node[zx label] at (21.72, 16.47) {$b$};    % 实测：左缘定曲线 b 右侧
+
+  % ---- 顶部弧形说明文字（黑体配斜体，11 字符直立按原图实测中心排布）----
+  \node[zx label, font=\small\heiti] at (9.98, 23.20) {曲};   % 实测：弧形文字第 1 字
+  \node[zx label, font=\small\heiti] at (12.68, 24.17) {线};  % 实测：弧形文字第 2 字
+  \node[zx label, font=\small] at (14.98, 24.58) {$a$};       % 实测：弧形文字第 3 字
+  \node[zx label, font=\small\heiti] at (17.13, 24.85) {沿};  % 实测：弧形文字第 4 字
+  \node[zx label, font=\small\heiti] at (19.99, 25.17) {曲};  % 实测：弧形文字第 5 字
+  \node[zx label, font=\small\heiti] at (22.78, 24.90) {线};  % 实测：弧形文字第 6 字
+  \node[zx label, font=\small] at (24.96, 24.30) {$b$};       % 实测：弧形文字第 7 字
+  \node[zx label, font=\small\heiti] at (27.43, 23.56) {平};  % 实测：弧形文字第 8 字
+  \node[zx label, font=\small\heiti] at (29.76, 21.69) {行};  % 实测：弧形文字第 9 字
+  \node[zx label, font=\small\heiti] at (31.90, 19.55) {移};  % 实测：弧形文字第 10 字
+  \node[zx label, font=\small\heiti] at (33.98, 17.11) {动};  % 实测：弧形文字第 11 字
+\end{tikzpicture}

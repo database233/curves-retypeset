@@ -1,0 +1,114 @@
+%% 图 57.1　《形形色色的曲线》　扫描 PDF p.108 ／ 原书第 100 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图57.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 46.8 × 71.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数（三幅子图自上而下：1: a>l，2: a=l，3: a<l）----
+  % 上图（a > l）
+  \def\OxA{23.60}                            % 实测：上图极点 O1 横坐标
+  \def\OyA{51.40}                            % 实测：上图极点 O1 纵坐标
+  \def\aA{7.35}                              % 实测：上图 O1 到直线 c 距离 a
+  \def\lA{4.55}                              % 实测：上图定长 l（KM = KM1 = l）
+  \def\thA{58.30}                            % 实测：上图割线极角（度）
+  % 中图（a = l）
+  \def\OxB{23.80}                            % 实测：中图极点 O2 横坐标
+  \def\OyB{30.00}                            % 实测：中图极点 O2 纵坐标
+  \def\aB{5.70}                              % 实测：中图 O2 到直线 c 距离 a（且 l = a）
+  \def\thB{34.60}                            % 实测：中图割线极角（度）
+  % 下图（a < l）
+  \def\OxC{24.05}                            % 实测：下图极点 O3 横坐标
+  \def\OyC{5.50}                             % 实测：下图极点 O3 纵坐标
+  \def\aC{5.70}                              % 实测：下图 O3 到直线 c 距离 a
+  \def\lC{8.65}                              % 实测：下图定长 l（满足 a < l，绕扣底 y=OyC+a-l=2.55）
+  \def\thC{57.20}                            % 实测：下图割线极角（度）
+
+  % ---- 关键点（由正文蚌线定义 KM = KM1 = l 公式导出）----
+  % 上图
+  \ZXpt{O1}{(\OxA, \OyA)}                                                                % 实测：上图原点
+  \ZXpt{K1}{({\OxA+\aA/tan(\thA)}, {\OyA+\aA})}                                          % 公式：割线与 c 交点 K1
+  \ZXpt{M1}{({\OxA+\aA/tan(\thA)+\lA*cos(\thA)}, {\OyA+\aA+\lA*sin(\thA)})}              % 公式：上支点 M1
+  \ZXpt{N1}{({\OxA+\aA/tan(\thA)-\lA*cos(\thA)}, {\OyA+\aA-\lA*sin(\thA)})}              % 公式：下支点 M1'（图注 M_1）
+  % 中图
+  \ZXpt{O2}{(\OxB, \OyB)}                                                                % 实测：中图原点（尖点）
+  \ZXpt{K2}{({\OxB+\aB/tan(\thB)}, {\OyB+\aB})}                                          % 公式：割线与 c 交点 K2
+  \ZXpt{M2}{({\OxB+\aB/tan(\thB)+\aB*cos(\thB)}, {\OyB+\aB+\aB*sin(\thB)})}              % 公式：上支点 M2
+  \ZXpt{N2}{({\OxB+\aB/tan(\thB)-\aB*cos(\thB)}, {\OyB+\aB-\aB*sin(\thB)})}              % 公式：下支点 M2'（图注 M_1）
+  % 下图
+  \ZXpt{O3}{(\OxC, \OyC)}                                                                % 实测：下图原点（自交点）
+  \ZXpt{K3}{({\OxC+\aC/tan(\thC)}, {\OyC+\aC})}                                          % 公式：割线与 c 交点 K3
+  \ZXpt{M3}{({\OxC+\aC/tan(\thC)+\lC*cos(\thC)}, {\OyC+\aC+\lC*sin(\thC)})}              % 公式：上支点 M3
+  \ZXpt{N3}{({\OxC+\aC/tan(\thC)-\lC*cos(\thC)}, {\OyC+\aC-\lC*sin(\thC)})}              % 公式：下支绕扣点 M3'（图注 M_1）
+
+  % ================= 上图（a > l）=================
+  \draw[zx main, ->] (6.00, \OyA) -- (42.10, \OyA);                                      % 实测：上图 x 轴
+  \draw[zx main, ->] (\OxA, 48.90) -- (\OxA, 68.50);                                     % 实测：上图 y 轴
+  \draw[zx main] (6.45, {\OyA+\aA}) -- (42.10, {\OyA+\aA});                              % 实测：上图直线 c
+  \draw[zx main] (O1) -- (M1);                                                           % 公式：上图割线 O1M1
+  \begin{scope}
+    \clip (6.45, 48.90) rectangle (41.80, 68.50);                                        % 实测：上图蚌线左右裁切边界
+    \draw[zx thick, smooth, domain=18:162, samples=120, variable=\t]
+      plot ({\OxA + \aA/tan(\t) + \lA*cos(\t)}, {\OyA + \aA + \lA*sin(\t)});             % 公式：上图蚌线上支
+    \draw[zx thick, smooth, domain=18:162, samples=120, variable=\t]
+      plot ({\OxA + \aA/tan(\t) - \lA*cos(\t)}, {\OyA + \aA - \lA*sin(\t)});             % 公式：上图蚌线下支
+  \end{scope}
+  \node[zx dot] at (K1) {};                                                              % 原图：实心点 K
+  \node[zx dot] at (M1) {};                                                              % 原图：实心点 M
+  \node[zx dot] at (N1) {};                                                              % 原图：实心点 M1
+  \node[zx label] at (12.60, 64.50) {$a>l$};                                             % 实测：条件标注
+  \node[zx label] at (22.00, 67.30) {$y$};                                               % 实测：y 轴标
+  \node[zx label] at (5.35, 58.65) {$c$};                                                % 实测：直线 c 标
+  \node[zx label] at (22.15, 49.85) {$O$};                                               % 实测：原点标
+  \node[zx label] at (40.90, 49.90) {$x$};                                               % 实测：x 轴标
+  \node[zx label] at (31.10, 64.50) {$M$};                                               % 实测：点 M 标
+  \node[zx label] at (27.10, 60.55) {$K$};                                               % 实测：点 K 标
+  \node[zx label] at (27.75, 53.30) {$M_1$};                                             % 实测：点 M1 标
+
+  % ================= 中图（a = l）=================
+  \draw[zx main, ->] (6.00, \OyB) -- (41.70, \OyB);                                      % 实测：中图 x 轴
+  \draw[zx main, ->] (\OxB, 27.10) -- (\OxB, 46.10);                                     % 实测：中图 y 轴
+  \draw[zx main] (6.10, {\OyB+\aB}) -- (41.20, {\OyB+\aB});                              % 实测：中图直线 c
+  \draw[zx main] (O2) -- (M2);                                                           % 公式：中图割线 O2M2
+  \begin{scope}
+    \clip (6.50, 27.10) rectangle (40.90, 46.10);                                        % 实测：中图蚌线左右裁切边界
+    \draw[zx thick, smooth, domain=14:166, samples=120, variable=\t]
+      plot ({\OxB + \aB/tan(\t) + \aB*cos(\t)}, {\OyB + \aB + \aB*sin(\t)});             % 公式：中图蚌线上支
+    \draw[zx thick, smooth, domain=14:166, samples=140, variable=\t]
+      plot ({\OxB + \aB/tan(\t) - \aB*cos(\t)}, {\OyB + \aB - \aB*sin(\t)});             % 公式：中图蚌线下支（尖点 O2）
+  \end{scope}
+  \node[zx dot] at (K2) {};                                                              % 原图：实心点 K
+  \node[zx dot] at (M2) {};                                                              % 原图：实心点 M
+  \node[zx dot] at (N2) {};                                                              % 原图：实心点 M1
+  \node[zx label] at (13.80, 41.80) {$a=l$};                                             % 实测：条件标注
+  \node[zx label] at (22.35, 45.20) {$y$};                                               % 实测：y 轴标
+  \node[zx label] at (5.35, 35.85) {$c$};                                                % 实测：直线 c 标
+  \node[zx label] at (22.25, 28.45) {$O$};                                               % 实测：原点标
+  \node[zx label] at (40.50, 28.55) {$x$};                                               % 实测：x 轴标
+  \node[zx label] at (37.10, 40.50) {$M$};                                               % 实测：点 M 标
+  \node[zx label] at (31.90, 37.55) {$K$};                                               % 实测：点 K 标
+  \node[zx label] at (29.95, 31.45) {$M_1$};                                             % 实测：点 M1 标
+
+  % ================= 下图（a < l）=================
+  \draw[zx main, ->] (4.30, \OyC) -- (42.30, \OyC);                                      % 实测：下图 x 轴
+  \draw[zx main, ->] (\OxC, 1.00) -- (\OxC, 24.40);                                      % 实测：下图 y 轴
+  \draw[zx main] (5.45, {\OyC+\aC}) -- (42.45, {\OyC+\aC});                              % 实测：下图直线 c
+  \draw[zx main] (N3) -- (M3);                                                           % 公式：下图割线 N3-O3-K3-M3
+  \begin{scope}
+    \clip (5.40, 1.00) rectangle (42.50, 24.40);                                         % 实测：下图蚌线左右裁切边界
+    \draw[zx thick, smooth, domain=12:168, samples=130, variable=\t]
+      plot ({\OxC + \aC/tan(\t) + \lC*cos(\t)}, {\OyC + \aC + \lC*sin(\t)});             % 公式：下图蚌线上支
+    \draw[zx thick, smooth, domain=12:168, samples=160, variable=\t]
+      plot ({\OxC + \aC/tan(\t) - \lC*cos(\t)}, {\OyC + \aC - \lC*sin(\t)});             % 公式：下图蚌线下支（含绕扣）
+  \end{scope}
+  \node[zx dot] at (K3) {};                                                              % 原图：实心点 K
+  \node[zx dot] at (M3) {};                                                              % 原图：实心点 M
+  \node[zx dot] at (N3) {};                                                              % 原图：实心点 M1
+  \node[zx label] at (13.45, 20.10) {$a<l$};                                             % 实测：条件标注
+  \node[zx label] at (22.55, 23.25) {$y$};                                               % 实测：y 轴标
+  \node[zx label] at (4.50, 11.30) {$c$};                                                % 实测：直线 c 标
+  \node[zx label] at (26.20, 3.85) {$O$};                                                % 实测：原点标（在绕扣右侧）
+  \node[zx label] at (20.70, 3.80) {$M_1$};                                              % 实测：点 M1 标（在绕扣左侧）
+  \node[zx label] at (41.30, 3.80) {$x$};                                                % 实测：x 轴标
+  \node[zx label] at (27.10, 13.10) {$K$};                                               % 实测：点 K 标
+  \node[zx label] at (32.85, 19.65) {$M$};                                               % 实测：点 M 标
+\end{tikzpicture}

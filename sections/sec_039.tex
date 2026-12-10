@@ -9,41 +9,7 @@
 \begin{minipage}[t]{0.42\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
-    % 2a = 2.50, phi = 36 deg => A = (2.02, 0), B = (0, 1.47)
-    \def\lenAB{2.50}
-    \def\ang{36}
-    \pgfmathsetmacro{\Ax}{\lenAB*cos(\ang)}
-    \pgfmathsetmacro{\By}{\lenAB*sin(\ang)}
-    % M = (lenAB * sin^2 * cos, lenAB * sin * cos^2)
-    \pgfmathsetmacro{\Mx}{\lenAB*sin(\ang)*sin(\ang)*cos(\ang)}
-    \pgfmathsetmacro{\My}{\lenAB*sin(\ang)*cos(\ang)*cos(\ang)}
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\Ax, 0);
-    \coordinate (B) at (0, \By);
-    \coordinate (M) at (\Mx, \My);
-    \coordinate (P) at (\Mx, 0);
-
-    \draw[->] (-0.35, 0) -- (2.40, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -0.30) -- (0, 1.75) node[left, font=\footnotesize] {$y$};
-
-    \draw[thick] (B) -- (A);
-    \draw (O) -- (M);
-    \draw (M) -- (P);
-
-    % 直角符号（OM perp AB, MP perp OA）
-    \draw ($(M)!0.13!(O)$) -- ($($(M)!0.13!(O)$) + ($(M)!0.13!(A)$) - (M)$) -- ($(M)!0.13!(A)$);
-    \draw ($(P)+(0, 0.12)$) -- ++(0.12, 0) -- ++(0, -0.12);
-
-    \fill (O) circle (1.2pt) node[below left=-1pt, font=\footnotesize] {$O$};
-    \fill (A) circle (1.2pt) node[below, font=\footnotesize] {$A$};
-    \fill (B) circle (1.2pt) node[left, font=\footnotesize] {$B$};
-    \fill (M) circle (1.3pt) node[above right=-1pt, font=\footnotesize] {$M$};
-    \fill (P) circle (1.2pt) node[below, font=\footnotesize] {$P$};
-
-    \node[below, font=\scriptsize] at ({0.5*\Mx}, 0) {$x$};
-    \node[right, font=\scriptsize] at (\Mx, {0.5*\My}) {$y$};
-  \end{tikzpicture}
+  \input{figures/fig039_1}
   \captionof*{figure}{图\ 39.1}
 \end{minipage}
 \hfill

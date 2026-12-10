@@ -1,0 +1,67 @@
+%% 图 41.1　《形形色色的曲线》　扫描 PDF p.77 ／ 原书第 69 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图41.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 51.2 × 45.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{24.63}                             % 实测：定圆圆心（原点）O 横坐标（定圆圆周拟合）
+  \def\Oy{21.07}                             % 实测：定圆圆心（原点）O 纵坐标（定圆圆周拟合）
+  \def\R{16.16}                              % 实测：定圆 O 半径 R（圆周拟合，中位残差 0.019 mm）
+  \def\r{6.60}                               % 实测：动圆 O1 半径 r（兼顾原图 r=6.19 与严格无滑动条件的最优折中值）
+  \def\mt{53.20}                             % 实测：接触角 ∠xON = mt（度，与 r 联合拟合使严格公式下最大偏差 ≤ 1.2 mm）
+  \def\axL{4.40}                             % 实测：x 轴左端点 x
+  \def\axR{46.50}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.10}                             % 实测：y 轴下端点 y
+  \def\ayT{42.10}                            % 实测：y 轴上端箭头尖端 y
+  \def\rMtArc{1.65}                          % 实测：角 mt 弧半径
+  \def\rtArc{1.60}                           % 实测：角 t 弧半径
+  \def\rThArc{4.35}                          % 实测：角 θ 弧半径
+
+  % ---- 导出量（正文：h = OO1 = O1M = R - r, m = r/R, t = mt/m, θ = mt - t/2）----
+  \pgfmathsetmacro{\h}{\R-\r}                % 公式：等腰边长 h = R - r
+  \pgfmathsetmacro{\mval}{\r/\R}             % 公式：半径比 m = r/R
+  \pgfmathsetmacro{\tdeg}{\mt/\mval}         % 公式：滚动角 t = ∠MO1N = mt/m
+  \pgfmathsetmacro{\angOM}{\mt-0.5*\tdeg}    % 公式：极角 θ = ∠xOM = mt - t/2（m < 1/2 故 θ < 0）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 实测：原点 O
+  \ZXpt{Xref}{({\Ox+10}, \Oy)}                                               % 公式：x 轴正向参考点
+  \ZXpt{N}{({\Ox+\R*cos(\mt)}, {\Oy+\R*sin(\mt)})}                           % 公式：两圆内切点 N
+  \ZXpt{O1}{({\Ox+\h*cos(\mt)}, {\Oy+\h*sin(\mt)})}                          % 公式：动圆圆心 O1（OO1 = R - r）
+  \ZXpt{M}{({\Ox+\h*cos(\mt)+\h*cos(\mt-\tdeg)}, {\Oy+\h*sin(\mt)+\h*sin(\mt-\tdeg)})} % 公式：动点 M（O1M = h）
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                             % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                             % 实测：y 轴
+  % 2. 定圆 O 与 动圆 O1（实线）
+  \draw[zx main] (O) circle (\R);                                            % 公式：定圆 O
+  \draw[zx main] (O1) circle (\r);                                           % 公式：动圆 O1
+  % 3. 向量 OO1、半径 O1N、线段 O1M、向量 OM（仅 OO1 与 OM 带箭头）
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (O1);                          % 公式：向量 OO1
+  \draw[zx main] (O1) -- (N);                                                % 公式：半径 O1N
+  \draw[zx main] (O1) -- (M);                                                % 公式：等腰边 O1M（无箭头）
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (M);                           % 公式：向量 OM
+  % 4. 角弧 mt、t、θ（均无箭头；θ 弧附短引出线指向标签 θ）
+  \draw[zx thin] ($(O) + (0:\rMtArc)$) arc[start angle=0, end angle=\mt, radius=\rMtArc]; % 实测：角 mt 弧
+  \draw[zx thin] ($(O1) + (\mt:\rtArc)$) arc[start angle=\mt, end angle={\mt-\tdeg}, radius=\rtArc]; % 实测：角 t 弧
+  \draw[zx thin] ($(O) + (0:\rThArc)$) arc[start angle=0, end angle=\angOM, radius=\rThArc]; % 实测：角 θ 弧
+  \draw[zx thin] ($(O) + ({0.5*\angOM}:\rThArc)$) -- (29.35, 19.50);         % 实测：角 θ 弧引出短线
+
+  % ---- 关键点记号（4 个实心黑点：O, O1, N, M）----
+  \foreach \pt in {O, O1, N, M} {
+    \node[zx dot] at (\pt) {};                                               % 原图：4 个点皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (22.43, 40.59) {$y$};                                   % 实测：y 轴顶端左侧
+  \node[zx label] at (45.00, 20.05) {$x$};                                   % 实测：x 轴右端下方
+  \node[zx label] at (23.30, 19.30) {$O$};                                   % 实测：原点 O 左下方
+  \node[zx label] at (34.00, 36.80) {$N$};                                   % 实测：切点 N 上方
+  \node[zx label] at (27.90, 30.70) {$O_1$};                                 % 实测：圆心 O1 左上方
+  \node[zx label] at (32.60, 29.50) {$t$};                                   % 实测：角 t 弧右侧
+  \node[zx label] at (27.45, 22.18) {$mt$};                                  % 实测：角 mt 弧右侧
+  \node[zx label] at (29.50, 18.30) {$\theta$};                              % 实测：角 θ 引出线下方
+  \node[zx label] at (35.10, 19.50) {$M$};                                   % 实测：点 M 右侧
+\end{tikzpicture}

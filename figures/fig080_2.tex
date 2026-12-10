@@ -1,0 +1,56 @@
+%% 图 80.2　《形形色色的曲线》　扫描 PDF p.150 ／ 原书第 142 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图80.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 37.4 × 37.2 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{10.85}                             % 实测：坐标原点 O 横坐标
+  \def\Oy{16.05}                             % 实测：x 轴纵坐标（扫描歪斜约 0.6°，按 0° 取中）
+  \def\a{8.95}                               % 实测：单位长 OA（A 在 x 轴 19.80 mm 处；双曲线两端点也落在 x²−y²=a² 上）
+  \def\u{0.855}                              % 实测：M 点参数 u（由原图 M(23.0, 25.0) 反求，兼顾 ON 与 NM）
+  \def\uMin{-1.254}                          % 实测：右支下端参数（下端 y 偏移 −14.4 mm）
+  \def\uMax{1.283}                           % 实测：右支上端参数（上端 y 偏移 +14.9 mm）
+
+  % ---- 导出量（正文：x = ch u, y = sh u；AT = th u）----
+  \pgfmathsetmacro{\Mx}{\Ox + \a*cosh(\u)}   % 公式：ON = ch u
+  \pgfmathsetmacro{\My}{\Oy + \a*sinh(\u)}   % 公式：NM = sh u
+  \pgfmathsetmacro{\Ty}{\Oy + \a*tanh(\u)}   % 公式：AT = th u
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{(\Ox + \a, \Oy)}                  % 公式：顶点 A = (1, 0)
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：M = (ch u, sh u)
+  \ZXpt{N}{(\Mx, \Oy)}                       % 公式：N = (ch u, 0)
+  \ZXpt{T}{(\Ox + \a, \Ty)}                  % 公式：T = (1, th u)，OM 与 A 处切线交点
+
+  % ---- 坐标轴（2 个箭头：x 轴右端、y 轴上端）----
+  \draw[zx main, ->] (4.60, \Oy) -- (33.00, \Oy);   % 实测：x 轴起止端
+  \draw[zx main, ->] (\Ox, 1.80) -- (\Ox, 33.50);   % 实测：y 轴起止端
+  % ---- 渐近线 y = ±x（中虚线，均过 O）----
+  \draw[zx main, zx dash] ($(O)+(225:6.25)$) -- ($(O)+(45:17.45)$);   % 公式：y = x；两端实测
+  \draw[zx main, zx dash] ($(O)+(135:5.85)$) -- ($(O)+(-45:21.10)$);  % 公式：y = −x；两端实测
+  % ---- 双曲线右支（粗实线）----
+  \draw[zx thick, domain=\uMin:\uMax, samples=120, variable=\t]
+    plot ({\Ox + \a*cosh(\t)}, {\Oy + \a*sinh(\t)});                  % 公式：x = ch u, y = sh u
+  % ---- 线段 OM、AT、MN（中实线）----
+  \draw[zx main] (O) -- (M);                         % 公式：OM（过 T）
+  \draw[zx main] (A) -- (T);                         % 公式：A 处切线 AT ⊥ Ox
+  \draw[zx main] (M) -- (N);                         % 公式：MN ⊥ Ox
+
+  % ---- 实心黑点（原图 O、T、M、A、N 共 5 个）----
+  \node[zx dot] at (O) {};
+  \node[zx dot] at (T) {};
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (A) {};
+  \node[zx dot] at (N) {};
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (9.00, 32.00) {$y$};    % 实测
+  \node[zx label] at (25.20, 24.20) {$M$};   % 实测
+  \node[zx label] at (18.54, 19.72) {$T$};   % 实测（按 check 微调）
+  \node[zx label] at (18.15, 14.09) {$A$};   % 实测（按 check 微调）
+  \node[zx label] at (23.30, 14.00) {$N$};   % 实测（按 check 微调）
+  \node[zx label] at (31.50, 14.60) {$x$};   % 实测
+  \node[zx label] at (9.20, 12.80) {$O$};    % 实测
+\end{tikzpicture}

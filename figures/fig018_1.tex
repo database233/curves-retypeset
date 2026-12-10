@@ -1,0 +1,99 @@
+%% 图 18.1　《形形色色的曲线》　扫描 PDF p.36 ／ 原书第 28 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图18.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 78.0 × 49.1 mm（不含图注），原点在 orig.png 左下角。
+%% 注：上图滚转角 theta 与 OP=r*theta 存在三级偏差（已报 Q31-42），裁决前按 Q07-13 先例暂照原图位置绘制。
+\begin{tikzpicture}[zx]
+  % ---- 上图参数（短幅摆线，a < r）----
+  \def\OxA{14.31}                            % 实测：上图 y 轴横坐标（原点 O_1 x）
+  \def\OyA{29.85}                            % 实测：上图 x 轴纵坐标（原点 O_1 y）
+  \def\rA{6.80}                              % 拟合：短幅摆线拟合滚圆半径 (fit r=6.804)
+  \def\aA{3.51}                              % 拟合：短幅摆线拟合振幅 (fit a=3.508)
+  \def\rCircleA{6.75}                        % 实测：上图原图滚圆实测半径
+  \def\xCA{26.33}                            % 实测：上图滚圆圆心横坐标（P_1 处）
+  \def\tMA{2.11}                             % 实测：上图曲线上动点 M_1 对应的摆线参数（原图位置 (25.37, 38.46)）
+  \def\tMinA{-1.90}                          % 实测：上图曲线左端截断参数（x ≈ 4.66 mm）
+  \def\tMaxA{8.95}                           % 实测：上图曲线右端截断参数（x ≈ 73.49 mm）
+  \def\angRadA{1.65}                         % 实测：上图 theta 角弧半径 (mm)
+
+  % ---- 下图参数（长幅摆线，a > r）----
+  \def\OxB{14.26}                            % 拟合：下图原点 O_2 横坐标
+  \def\OyB{6.45}                             % 实测：下图 x 轴纵坐标（原点 O_2 y）
+  \def\rB{6.86}                              % 拟合：长幅摆线拟合滚圆半径 (fit r=6.861)
+  \def\aB{10.25}                             % 拟合：长幅摆线拟合振幅 (fit a=10.248)
+  \def\xCB{29.91}                            % 实测：下图滚圆圆心横坐标（P_2 处）
+  \pgfmathsetmacro{\tB}{(\xCB - \OxB)/\rB}   % 公式：下图滚转角 theta_2 = (x_C2 - Ox2)/r2
+  \def\tMinB{-2.41}                          % 实测：下图曲线左端截断参数（x ≈ 4.49 mm）
+  \def\tMaxB{9.08}                           % 实测：下图曲线右端截断参数（x ≈ 77.39 mm）
+  \def\angRadB{1.85}                         % 实测：下图 theta 角弧半径 (mm)
+
+  % ---- 关键点 ----
+  % 上图关键点
+  \ZXpt{O1}{(\OxA, \OyA)}                    % 实测：上图坐标原点 O
+  \ZXpt{P1}{(\xCA, \OyA)}                    % 实测：上图滚圆与 x 轴切点 P
+  \ZXpt{C1}{(\xCA, {\OyA + \rCircleA})}      % 实测：上图滚圆圆心 C（暂照原图位置，Q31-42 待裁决）
+  \ZXpt{M1}{({\OxA + \rA*\tMA - \aA*sin(\tMA r)}, {\OyA + \rA - \aA*cos(\tMA r)})} % 公式/实测：短幅摆线上对应原图位置的点 M
+  \ZXpt{End1}{({\OxA + \rA*\tMaxA - \aA*sin(\tMaxA r)}, {\OyA + \rA - \aA*cos(\tMaxA r)})} % 公式：上图右端黑点
+
+  % 下图关键点（严格满足滚动条件与参数方程）
+  \ZXpt{O2}{(\OxB, \OyB)}                    % 拟合：下图坐标原点 O_2
+  \ZXpt{P2}{(\xCB, \OyB)}                    % 实测：下图滚圆与 x 轴切点 P
+  \ZXpt{C2}{(\xCB, {\OyB + \rB})}            % 公式：下图滚圆圆心 C
+  \ZXpt{M2}{({\OxB + \rB*\tB - \aB*sin(\tB r)}, {\OyB + \rB - \aB*cos(\tB r)})} % 公式：下图长幅摆线动点 M
+
+  % ---- 上图线条 ----
+  \draw[zx main, ->] (4.49, \OyA) -- (73.49, \OyA);      % 实测：上图 x 轴
+  \draw[zx main, ->] (\OxA, 27.01) -- (\OxA, 47.41);     % 实测：上图 y 轴
+  \draw[zx thick]
+    plot[domain=\tMinA:\tMaxA, samples=160, variable=\t]
+      ({\OxA + \rA*\t - \aA*sin(\t r)}, {\OyA + \rA - \aA*cos(\t r)}); % 公式：短幅摆线
+  \draw[zx main] (C1) circle (\rCircleA);                % 实测：上图滚圆 C1
+  \draw[zx thin] (C1) -- (P1);                           % 公式：竖直半径 CP
+  \draw[zx thin, ->] (O1) -- (C1);                       % 原图：向量 OC（带箭头）
+  \draw[zx thin, ->] (C1) -- (M1);                       % 原图：向量 CM（带箭头）
+  \draw[zx thin, ->] (O1) -- (M1);                       % 原图：向量 OM（带箭头）
+  \pgfmathsetmacro{\angCMa}{atan2(\OyA + \rA - \aA*cos(\tMA r) - (\OyA + \rCircleA), \OxA + \rA*\tMA - \aA*sin(\tMA r) - \xCA)} % 公式：射线 C1M1 极角
+  \draw[zx thin] ({\xCA}, {\OyA + \rCircleA - \angRadA}) arc (270:\angCMa:\angRadA); % 公式：上图 theta 角弧（顺时针至 CM）
+
+  % ---- 上图实心点（仅 M1；据审校钉点“这里不需要点”删去右端多余点）----
+  \node[zx dot] at (M1) {};                              % 原图：上图动点 M 实心圆点
+
+  % 上图标注（位置照原图字框实测中心）
+  \node[zx label] at (13.16, 46.20) {$y$};               % 实测：上图 y 轴箭头左旁
+  \node[zx label] at (25.18, 40.20) {$M$};               % 实测：上图 M 点上方
+  \node[zx label] at (27.13, 38.00) {$a$};               % 实测：上图 CM 向量右旁
+  \node[zx label] at (27.63, 36.20) {$C$};               % 实测：上图圆心 C 右旁
+  \node[zx label] at (25.08, 34.35) {$\theta$};          % 实测：上图 theta 角弧左下避让 OC 与 CP 线
+  \node[zx label] at (27.21, 33.26) {$r$};               % 实测：上图半径 CP 右旁
+  \node[zx label] at (12.86, 28.40) {$O$};               % 实测：上图原点 O 左下方
+  \node[zx label] at (25.94, 28.53) {$P$};               % 实测：上图切点 P 下方
+  \node[zx label] at (72.41, 28.32) {$x$};               % 实测：上图 x 轴箭头下方
+
+  % ---- 下图线条 ----
+  \draw[zx main, ->] (4.40, \OyB) -- (73.07, \OyB);      % 实测：下图 x 轴
+  \draw[zx main, ->] (\OxB, 1.10) -- (\OxB, 24.55);      % 实测：下图 y 轴
+  \draw[zx thick]
+    plot[domain=\tMinB:\tMaxB, samples=220, variable=\t]
+      ({\OxB + \rB*\t - \aB*sin(\t r)}, {\OyB + \rB - \aB*cos(\t r)}); % 公式：长幅摆线
+  \draw[zx main] (C2) circle (\rB);                      % 公式：下图滚圆 C2
+  \draw[zx thin] (C2) -- (P2);                           % 公式：竖直半径 CP
+  \draw[zx thin, ->] (O2) -- (C2);                       % 原图：向量 OC（带箭头）
+  \draw[zx thin, ->] (C2) -- (M2);                       % 原图：向量 CM（带箭头）
+  \draw[zx thin, ->] (O2) -- (M2);                       % 原图：向量 OM（带箭头）
+  \pgfmathsetmacro{\angCMb}{270 - \tB*180/pi}            % 公式：射线 C2M2 极角（270 - theta_2_deg）
+  \draw[zx thin] ({\xCB}, {\OyB + \rB - \angRadB}) arc (270:\angCMb:\angRadB); % 公式：下图 theta 角弧
+
+  % 下图实心点（仅 M2；下图不标 O 且无 O 实心点）
+  \node[zx dot] at (M2) {};                              % 原图：下图动点 M 实心圆点
+
+  % 下图标注（位置照原图字框实测中心；下图原图无 O 标注）
+  \node[zx label] at (13.03, 24.34) {$y$};               % 实测：下图 y 轴箭头左旁
+  \node[zx label] at (21.84, 21.71) {$M$};               % 实测：下图 M 点上方
+  \node[zx label] at (27.53, 17.04) {$a$};               % 实测：下图 CM 向量右上方
+  \node[zx label] at (31.22, 13.93) {$C$};               % 实测：下图圆心 C 右旁
+  \node[zx label] at (27.15, 13.95) {$\theta$};          % 实测：下图 theta 角弧左侧避让 OC 箭头与弧线
+  \node[zx label] at (30.78, 10.07) {$r$};               % 实测：下图半径 CP 右旁
+  \node[zx label] at (29.61, 5.22) {$P$};                % 实测：下图切点 P 下方
+  \node[zx label] at (71.92, 4.71) {$x$};                % 实测：下图 x 轴箭头下方
+\end{tikzpicture}

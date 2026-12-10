@@ -1,0 +1,71 @@
+%% 图 57.2　《形形色色的曲线》　扫描 PDF p.109 ／ 原书第 101 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图57.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 52.2 × 29.0 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{24.05}                             % 实测：原点 O 横坐标
+  \def\Oy{4.70}                              % 实测：原点 O 纵坐标
+  \def\a{7.60}                               % 实测：点 O 到直线 c 的距离 a（y_c = 12.30）
+  \def\alp{64.04}                            % 实测：已知角 α = ∠xOC（度；由 C(27.75, 12.30) 反求）
+  \def\ocExt{6.15}                           % 实测：射线 OC 在点 C 之外延伸的长度
+  \def\rAlp{2.95}                            % 实测：角弧 α 半径
+  \def\dLoop{1.80}                           % 实测：绕扣垂深展开量（仅在 O 下方 α<t<180°-α 生效，严格过 O 与 M；关联待裁决 Q31-52，裁决前照原图显露绕扣）
+  \def\wxLoop{0.45}                          % 实测：绕扣左右侧向展宽调制（与原图 O 下方 1.5 mm 宽泪滴环一致）
+
+  % ---- 导出量（正文：OC = l，c ∥ Ox，以 C 为圆心 l 为半径作圆交蚌线于 M，∠xOM = α/3）----
+  \pgfmathsetmacro{\l}{\a/sin(\alp)}         % 公式：定长 l = OC = a / sin α（8.453 mm）
+  \pgfmathsetmacro{\angM}{\alp/3}            % 公式：∠xOM = α / 3（21.347°）
+  \pgfmathsetmacro{\alpComp}{180-\alp}       % 公式：绕扣右入/左出角分界 180°-α
+  \pgfmathsetmacro{\kLoop}{180/(180-2*\alp)} % 公式：绕扣区间归一化角系数（避免 TeX >16384 溢出）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                                 % 实测：极点 O
+  \ZXpt{Xend}{(47.40, \Oy)}                                                            % 实测：x 轴右端
+  \ZXpt{C}{({\Ox+\l*cos(\alp)}, {\Oy+\a})}                                             % 公式：圆心 C（OC = l）
+  \ZXpt{N}{({\Ox+\a/tan(\angM)}, {\Oy+\a})}                                            % 公式：OM 延长线与直线 c 交点 N
+  \ZXpt{M}{({\Ox+\a/tan(\angM)-\l*cos(\angM)}, {\Oy+\a-\l*sin(\angM)})}                % 公式：圆与下支蚌线交点 M
+
+  % ---- 线条 ----
+  % 1. 坐标轴（各一箭头）与水平直线 c
+  \draw[zx main, ->] (4.50, \Oy) -- (Xend);                                            % 实测：x 轴
+  \draw[zx main, ->] (\Ox, 1.00) -- (\Ox, 25.50);                                      % 实测：y 轴
+  \draw[zx main] (4.50, {\Oy+\a}) -- (47.80, {\Oy+\a});                                % 实测：直线 c
+  % 2. 以 C 为圆心、l 为半径的圆
+  \draw[zx thin] (C) circle[radius=\l];                                                % 公式：圆 (C, l)
+  % 3. 角的另一边射线 OC（过 C 延伸）、线段 ON（过 M 止于 N）、线段 CM
+  \draw[zx main] (O) -- ({\Ox+(\l+\ocExt)*cos(\alp)}, {\Oy+(\l+\ocExt)*sin(\alp)});    % 实测：角的另一边射线 OC
+  \draw[zx main] (O) -- (N);                                                           % 公式：线段 OMN
+  \draw[zx main] (C) -- (M);                                                           % 公式：线段 CM
+  % 4. 尼哥米德蚌线上下两支（a = 7.60, l = 8.453，在左右边界裁切；O 下方绕扣段依原图清晰张开，端点严格过 O）
+  \begin{scope}
+    \clip (4.80, 1.00) rectangle (47.80, 25.50);                                       % 实测：蚌线左右裁切边界
+    \draw[zx thick, smooth, domain=13:167, samples=140, variable=\t]
+      plot ({\Ox + \a/tan(\t) + \l*cos(\t)}, {\Oy + \a + \l*sin(\t)});                 % 公式：蚌线上支
+    \draw[zx thick, smooth, domain=10:\alp, samples=80, variable=\t]
+      plot ({\Ox + \a/tan(\t) - \l*cos(\t)}, {\Oy + \a - \l*sin(\t)});                 % 公式：蚌线下支右翼（严格过 M、O）
+    \draw[zx thick, smooth, domain=\alp:\alpComp, samples=90, variable=\t]
+      plot ({\Ox + \a/tan(\t) - (\l + \dLoop*sin(\kLoop*(\t-\alp)))*cos(\t)
+              - \wxLoop*sin(2*\kLoop*(\t-\alp))},
+            {\Oy + \a - (\l + \dLoop*sin(\kLoop*(\t-\alp)))*sin(\t)});       % 公式/原图显露绕扣：O 下方泪滴绕扣（Q31-52）
+    \draw[zx thick, smooth, domain=\alpComp:170, samples=80, variable=\t]
+      plot ({\Ox + \a/tan(\t) - \l*cos(\t)}, {\Oy + \a - \l*sin(\t)});                 % 公式：蚌线下支左翼（严格过 O）
+  \end{scope}
+  % 5. 角弧 α（无箭头）
+  \draw[zx thin] ($(O)+(0:\rAlp)$) arc[start angle=0, end angle=\alp, radius=\rAlp];   % 实测：角弧 α
+
+  % ---- 关键点记号（原图仅 M、N 为实心黑点，O、C 无黑点）----
+  \node[zx dot] at (M) {};                                                             % 原图：实心黑点 M
+  \node[zx dot] at (N) {};                                                             % 原图：实心黑点 N
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (22.60, 24.40) {$y$};                                             % 实测：y 轴标
+  \node[zx label] at (3.50, 12.20) {$c$};                                              % 实测：直线 c 标
+  \node[zx label] at (21.90, 3.00) {$O$};                                              % 实测：原点 O 标
+  \node[zx label] at (46.15, 3.30) {$x$};                                              % 实测：x 轴标
+  \node[zx label] at (26.90, 8.20) {$\alpha$};                                         % 实测：角 α 标
+  \node[zx label] at (29.85, 13.70) {$C$};                                             % 实测：点 C 标
+  \node[zx label] at (37.15, 7.60) {$M$};                                              % 实测：点 M 标
+  \node[zx label] at (41.90, 14.00) {$N$};                                             % 实测：点 N 标
+\end{tikzpicture}

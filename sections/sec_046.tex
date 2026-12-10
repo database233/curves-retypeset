@@ -5,44 +5,8 @@
 
 \begin{wrapfigure}[11]{l}{0.43\textwidth}
   \centering
-  \vspace{-4pt}
-  \begin{tikzpicture}[scale=0.90, line cap=round, line join=round]
-    \def\a{0.38}
-    \coordinate (D) at (0, 0);
-    \coordinate (C) at (\a, 0);
-    \coordinate (B) at (\a, \a);
-    \coordinate (A) at (0, \a);
-    \coordinate (E) at (\a, {2*\a});
-    \coordinate (F) at ({3*\a}, 0);
-    \coordinate (G) at (0, {-3*\a});
-    \coordinate (H) at ({-4*\a}, \a);
-
-    % 正方形 ABCD
-    \draw[thick] (D) -- (C) -- (B) -- (A) -- cycle;
-
-    % 虚线辅助线
-    \draw[densely dashed] (B) -- (E);
-    \draw[densely dashed] (C) -- (F);
-    \draw[densely dashed] (D) -- (G);
-    \draw[densely dashed] (A) -- (H);
-
-    % 渐伸线四段圆弧
-    \draw[very thick, curveblue]
-      (A) arc (180:90:\a)
-          arc (90:0:{2*\a})
-          arc (0:-90:{3*\a})
-          arc (-90:-180:{4*\a});
-
-    % 顶点与字母标签
-    \fill (A) circle (1.2pt) node[above left=-1pt, font=\scriptsize] {$A$};
-    \fill (B) circle (1.2pt) node[right, font=\scriptsize] {$B$};
-    \fill (C) circle (1.2pt) node[below right=-1pt, font=\scriptsize] {$C$};
-    \fill (D) circle (1.2pt) node[left, font=\scriptsize] {$D$};
-    \node[above, font=\scriptsize] at (E) {$E$};
-    \node[right, font=\scriptsize] at (F) {$F$};
-    \node[below, font=\scriptsize] at (G) {$G$};
-    \node[left, font=\scriptsize] at (H) {$H$};
-  \end{tikzpicture}
+  \vspace{-8pt}
+  \input{figures/fig046_1}
   \caption*{图\ 46.1}
 \end{wrapfigure}
 
@@ -52,40 +16,6 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[scale=1.12, line cap=round, line join=round]
-    % 宽阔平放的饱满蜗壳形四段圆弧螺旋，圆心顺次为 A, B, C, D
-    \def\hB{0.72}
-    \def\w{0.38}
-    \def\hD{0.38}
-    \pgfmathsetmacro{\rone}{2*\hB + \w}
-    \pgfmathsetmacro{\rtwo}{\rone - \hB}
-    \pgfmathsetmacro{\rthree}{\rtwo - \w}
-    \pgfmathsetmacro{\rfour}{\hD}
-
-    \coordinate (A) at (0, 0);
-    \coordinate (B) at (0, \hB);
-    \coordinate (C) at (\w, \hB);
-    \coordinate (D) at (\w, \hD);
-
-    % 水平底边及各段圆弧衔接半径辅助线
-    \draw[thin] (-\rone, 0) -- (\w, 0);
-    \draw[densely dashed, black!65] (A) -- (0, \rone);
-    \draw[densely dashed, black!65] (B) -- (\rtwo, \hB);
-    \draw[densely dashed, black!65] (C) -- (\w, 0);
-    \draw[densely dashed, black!65] (D) -- (0, \hD);
-
-    % 顺次以 A, B, C, D 为圆心光滑连接的四段 90° 圆弧螺旋
-    \draw[very thick, curveblue]
-      (-\rone, 0) arc (180:90:\rone)
-                  arc (90:0:\rtwo)
-                  arc (0:-90:\rthree)
-                  arc (-90:-180:\rfour);
-
-    % 圆心标记（全部置于清晰空白处，不压任何虚线与曲线）
-    \fill (A) circle (1.1pt) node[below=1.5pt, font=\scriptsize] {$A$};
-    \fill (B) circle (1.1pt) node[left=1.5pt, font=\scriptsize] {$B$};
-    \fill (C) circle (1.1pt) node[above=1.5pt, font=\scriptsize] {$C$};
-    \fill (D) circle (1.1pt) node[right=1.5pt, font=\scriptsize] {$D$};
-  \end{tikzpicture}
+  \input{figures/fig046_2}
   \caption*{图\ 46.2}
 \end{figure}

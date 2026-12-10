@@ -1,0 +1,56 @@
+%% 图 68.1　《形形色色的曲线》　扫描 PDF p.128 ／ 原书第 120 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图68.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 46.1 × 35.2 mm（已裁净底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{22.85}                             % 实测：坐标原点 O 横坐标
+  \def\Oy{15.75}                             % 实测：坐标原点 O 纵坐标
+  \def\a{4.22}                               % 实测：四叶玫瑰线 ρ = a sin(2θ) 叶长 a
+  \def\r{5.48}                               % 拟合：十字线参数 r（由四支十字线实测拟合，原图虚渐近线略内收约 0.7 mm）
+  \def\tmin{22.95}                           % 实测：十字线竖端参数角（度，|y| = 14.06 mm）
+  \def\tmax{71.20}                           % 实测：十字线横端参数角（度，|x| = 17.00 mm）
+
+  % ---- 导出量（正文：四叶玫瑰线 ρ = a sin2θ；十字线 ρ = h/sin2θ 即 1/x^2 + 1/y^2 = 1/r^2，h=2r）----
+  \pgfmathsetmacro{\vdiag}{\r*sqrt(2)}                              % 公式：十字线 45° 顶点横纵坐标 |x|=|y|=√2 r
+  \pgfmathsetmacro{\rtip}{\a*sqrt(2)/2}                             % 公式：四叶玫瑰线 45° 叶尖坐标 |x|=|y|=a/√2
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：坐标原点 O
+  \ZXpt{P1}{({\Ox+\rtip}, {\Oy+\rtip})}      % 公式：第一象限玫瑰线叶尖 (θ=45°)
+  \ZXpt{P2}{({\Ox-\rtip}, {\Oy+\rtip})}      % 公式：第二象限玫瑰线叶尖 (θ=135°)
+  \ZXpt{Q1}{({\Ox+\vdiag}, {\Oy+\vdiag})}    % 公式：第一象限十字线顶点 (√2 r, √2 r)
+  \ZXpt{Q2}{({\Ox-\vdiag}, {\Oy+\vdiag})}    % 公式：第二象限十字线顶点 (-√2 r, √2 r)
+  \ZXpt{Q3}{({\Ox-\vdiag}, {\Oy-\vdiag})}    % 公式：第三象限十字线顶点 (-√2 r, -√2 r)
+  \ZXpt{Q4}{({\Ox+\vdiag}, {\Oy-\vdiag})}    % 公式：第四象限十字线顶点 (√2 r, -√2 r)
+  \ZXpt{A1}{({\Ox+\r}, {\Oy+\r})}            % 公式：渐近线正方形右上角 (r, r)
+  \ZXpt{A2}{({\Ox-\r}, {\Oy+\r})}            % 公式：渐近线正方形左上角 (-r, r)
+
+  % ---- 线条 ----
+  % 1. 坐标轴 Ox、Oy（各 1 箭头）
+  \draw[zx main, ->] (4.50, \Oy) -- (41.80, \Oy);                   % 实测：x 轴起止横坐标
+  \draw[zx main, ->] (\Ox, 1.45) -- (\Ox, 31.85);                   % 实测：y 轴起止纵坐标
+  % 2. 四条虚线渐近线 x = ±r, y = ±r
+  \draw[zx main, zx dash] ({\Ox-\r}, 1.90) -- ({\Ox-\r}, 30.00);    % 公式/实测：左竖直渐近线 x = -r
+  \draw[zx main, zx dash] ({\Ox+\r}, 1.90) -- ({\Ox+\r}, 30.00);    % 公式/实测：右竖直渐近线 x = +r
+  \draw[zx main, zx dash] (5.75, {\Oy-\r}) -- (39.85, {\Oy-\r});    % 公式/实测：下水平渐近线 y = -r
+  \draw[zx main, zx dash] (5.75, {\Oy+\r}) -- (39.85, {\Oy+\r});    % 公式/实测：上水平渐近线 y = +r
+  % 3. 中心四叶玫瑰线 ρ = a sin(2θ)（粗实线）
+  \draw[zx thick, smooth, domain=0:360, samples=200, variable=\t]
+    plot ({\Ox + \a*sin(2*\t)*cos(\t)}, {\Oy + \a*sin(2*\t)*sin(\t)}); % 公式：四叶玫瑰线
+  % 4. 四支十字线 x = ±r/cos t, y = ±r/sin t（粗实线）
+  \draw[zx thick, smooth, domain=\tmin:\tmax, samples=70, variable=\t]
+    plot ({\Ox + \r/cos(\t)}, {\Oy + \r/sin(\t)});                  % 公式：第一象限十字线支
+  \draw[zx thick, smooth, domain=\tmin:\tmax, samples=70, variable=\t]
+    plot ({\Ox - \r/cos(\t)}, {\Oy + \r/sin(\t)});                  % 公式：第二象限十字线支
+  \draw[zx thick, smooth, domain=\tmin:\tmax, samples=70, variable=\t]
+    plot ({\Ox - \r/cos(\t)}, {\Oy - \r/sin(\t)});                  % 公式：第三象限十字线支
+  \draw[zx thick, smooth, domain=\tmin:\tmax, samples=70, variable=\t]
+    plot ({\Ox + \r/cos(\t)}, {\Oy - \r/sin(\t)});                  % 公式：第四象限十字线支
+
+  % ---- 标注（位置照原图实测中心；原图无实心/空心点）----
+  \node[zx label] at (21.40, 30.35) {$y$};   % 实测：y 轴标
+  \node[zx label] at (40.40, 14.30) {$x$};   % 实测：x 轴标
+  \node[zx label] at (21.65, 14.45) {$O$};   % 实测：原点 O 标（位于第三象限叶瓣内）
+\end{tikzpicture}

@@ -1,0 +1,91 @@
+%% 图 95.2　《形形色色的曲线》　扫描 PDF p.178 ／ 原书第 170 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图95.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 42.0 × 37.4 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\sqL{4.65}                             % 实测：外方框左边 x
+  \def\sqR{37.35}                            % 实测：外方框右边 x
+  \def\sqB{1.65}                             % 实测：外方框底边 y
+  \def\sqT{34.05}                            % 实测：外方框顶边 y
+  \def\Ox{21.25}                             % 实测/拟合：内圆与十字虚线、螺线极点 O 横坐标
+  \def\Oy{17.05}                             % 实测/拟合：内圆与十字虚线、螺线极点 O 纵坐标
+  \def\Rin{11.65}                            % 实测：内圆半径
+  \def\OoutX{20.95}                          % 实测：外圆圆心横坐标（微偏左下，与原版环宽一致）
+  \def\OoutY{17.25}                          % 实测：外圆圆心纵坐标
+  \def\Rout{15.55}                           % 实测：外圆半径
+  \def\OtxtX{20.85}                          % 实测：环形铭文中心横坐标
+  \def\OtxtY{17.20}                          % 实测：环形铭文中心纵坐标
+  \def\Rtxt{13.40}                           % 实测：环形铭文基线半径
+  \def\cScale{3.65}                          % 拟合：对数螺线 ρ = C·exp(mθ) 在 θ=0 处极径
+  \def\mRate{0.236}                          % 拟合：对数螺线增长率 m
+  \def\tMin{-7.50}                           % 实测：螺线内端止于 θ ≈ -430°
+  \def\tMax{4.918}                           % 公式：ln(Rin/cScale)/m，螺线外端切触内圆周（约 281.8°）
+  \def\thMdeg{205.80}                        % 实测：实线半径指向的螺线极角（度）
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\thMrad}{rad(\thMdeg)}                     % 公式：M 极角（弧度）
+  \pgfmathsetmacro{\rM}{\cScale*exp(\mRate*\thMrad)}          % 公式：M 极径 OM = C·exp(mθ_M)
+  \pgfmathsetmacro{\angQ}{deg(\tMax)}                         % 公式：螺线外端 Q 极角（度）
+
+  % ---- 关键点 ----
+  \ZXpt{SQbl}{(\sqL, \sqB)}                                   % 实测：外框左下角
+  \ZXpt{SQbr}{(\sqR, \sqB)}                                   % 实测：外框右下角
+  \ZXpt{SQtr}{(\sqR, \sqT)}                                   % 实测：外框右上角
+  \ZXpt{SQtl}{(\sqL, \sqT)}                                   % 实测：外框左上角
+  \ZXpt{O}{(\Ox, \Oy)}                                        % 实测：十字交点／螺线极点 O
+  \ZXpt{HL}{({\Ox - \Rin}, \Oy)}                              % 公式：水平虚线轴左端
+  \ZXpt{HR}{({\Ox + \Rin}, \Oy)}                              % 公式：水平虚线轴右端
+  \ZXpt{VB}{(\Ox, {\Oy - \Rin})}                              % 公式：竖直虚线轴下端
+  \ZXpt{VT}{(\Ox, {\Oy + \Rin})}                              % 公式：竖直虚线轴上端
+  \ZXpt{M}{({\Ox + \rM*cos(\thMdeg)}, {\Oy + \rM*sin(\thMdeg)})} % 公式：实线半径与螺线交点 M
+  \ZXpt{Q}{({\Ox + \Rin*cos(\angQ)}, {\Oy + \Rin*sin(\angQ)})}   % 公式：螺线外端落于内圆处
+
+  % ---- 外正方形边框（中实线）----
+  \draw[zx main] (SQbl) rectangle (SQtr);                     % 实测：印章外方框
+
+  % ---- 外圆与内圆（粗实线）----
+  \draw[zx thick] (\OoutX, \OoutY) circle (\Rout);            % 实测：外圆
+  \draw[zx thick] (O) circle (\Rin);                          % 实测：内圆
+
+  % ---- 内圆正交十字虚线轴（细虚线，无箭头）----
+  \draw[zx thin, zx dash] (HL) -- (HR);                       % 实测：水平虚线轴
+  \draw[zx thin, zx dash] (VB) -- (VT);                       % 实测：竖直虚线轴
+
+  % ---- 中心至约 205.8° 螺线点之实线半径（细／中实线，无箭头）----
+  \draw[zx main] (O) -- (M);                                  % 公式：实线半径 OM
+
+  % ---- 对数螺线（粗实线，按方程精确绘制）----
+  \draw[zx thick] plot[domain=\tMin:\tMax, samples=360, variable=\t]
+    ({\Ox + \cScale*exp(\mRate*\t)*cos(deg(\t))},
+     {\Oy + \cScale*exp(\mRate*\t)*sin(deg(\t))});           % 公式：ρ = C·exp(mθ)
+
+  % ---- 外圆左外缘月牙形斜线阴影（纯黑细短排线）----
+  \foreach \a in {128,131,...,242} {
+    \pgfmathsetmacro{\hlen}{0.85*sin(1.5789*(\a - 128))}          % 实测：两端渐缩月牙线长（180/114=1.5789 防乘积超 16383）
+    \pgfmathsetmacro{\hdir}{152 + 0.32*(\a - 180)}                % 实测：外指斜排线倾角
+    \draw[zx thin]
+      ({\OoutX + \Rout*cos(\a)}, {\OoutY + \Rout*sin(\a)})
+      -- ++({\hlen*cos(\hdir)}, {\hlen*sin(\hdir)});              % 实测/公式
+  }
+
+  % ---- 内圆右内缘月牙形斜线阴影（纯黑细短排线）----
+  \foreach \a in {-86,-83,...,54} {
+    \pgfmathsetmacro{\hlen}{0.95*sin(1.2857*(\a + 86))}           % 实测：两端渐缩月牙线长（180/140=1.2857）
+    \pgfmathsetmacro{\hdir}{148 + 0.25*\a}                        % 实测：内指斜排线倾角
+    \draw[zx thin]
+      ({\Ox + \Rin*cos(\a)}, {\Oy + \Rin*sin(\a)})
+      -- ++({\hlen*cos(\hdir)}, {\hlen*sin(\hdir)});              % 实测/公式
+  }
+
+  % ---- 环形拉丁铭文 EADEM MUTATA RESURGO（共 18 个字母，顶朝外顺时针绕行；参数为倾角/半径/字母）----
+  \foreach \ang/\rad/\ch in {
+    -98.7/13.27/E, -118/13.40/A, -135/13.40/D, -153/13.40/E, -167.5/13.25/M,
+    160.5/13.30/M, 143/13.40/U, 125.5/13.40/T, 109.5/13.40/A, 96/13.40/T, 80.7/13.75/A,
+    49/13.40/R, 31/13.40/E, 14.5/13.40/S, -1/13.40/U, -15.0/13.85/R, -33.5/13.40/G, -52/13.40/O%
+  } {
+    \node[inner sep=0pt, font=\fontsize{8.0}{8.5}\selectfont\rmfamily, rotate={\ang - 90}]
+      at ({\OtxtX + \rad*cos(\ang)}, {\OtxtY + \rad*sin(\ang)}) {\ch}; % 实测（按叠图微调字号与方位）
+  }
+\end{tikzpicture}

@@ -1,0 +1,69 @@
+%% 图 34.5　《形形色色的曲线》　扫描 PDF p.63 ／ 原书第 55 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图34.5.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 46.8 × 40.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.28}                             % 实测：定圆圆心（原点）O 横坐标（圆周拟合）
+  \def\Oy{14.84}                             % 实测：定圆圆心（原点）O 纵坐标（圆周拟合）
+  \def\R{11.14}                              % 实测：定圆 O 半径 R（圆周拟合，中位残差 0.029 mm）
+  \def\r{8.58}                               % 实测：动圆 O1 半径 r（圆周拟合，中位残差 0.043 mm）
+  \def\h{4.25}                               % 实测：动点距离 h = O1W = O1M（原图测得 4.31/4.18 mm 取均值）
+  \def\angAON{42.36}                         % 实测：接触角 ∠xOO1（度，由两圆心连线实测）
+  \def\axL{4.49}                             % 实测：x 轴左端点 x
+  \def\axR{42.42}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.02}                             % 实测：y 轴下端点 y
+  \def\ayT{40.13}                            % 实测：y 轴上端箭头尖端 y
+  \def\oHorizLen{6.43}                       % 实测：过 O1 水平向右参考实线长度
+  \def\rtArc{2.10}                           % 实测：角 t 弧半径
+  \def\rBetaArc{1.70}                        % 实测：角 beta 弧半径
+
+  % ---- 导出角度 ----
+  \pgfmathsetmacro{\tdeg}{(\R/\r)*\angAON}   % 公式：无滑动滚动角 t = (R/r)*angAON
+  \pgfmathsetmacro{\bet}{\angAON+\tdeg}      % 公式：向量 O1W 幅角 beta = t + (r/R)t
+  \pgfmathsetmacro{\alp}{\bet-180}           % 公式：点 M 与 W 关于 O1 对称，幅角 beta - 180
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 实测：原点 O
+  \ZXpt{Xref}{({\Ox+10}, \Oy)}                                               % 公式：x 轴正向参考点
+  \ZXpt{N}{({\Ox+\R*cos(\angAON)}, {\Oy+\R*sin(\angAON)})}                   % 公式：切点 N
+  \ZXpt{O1}{({\Ox+(\R+\r)*cos(\angAON)}, {\Oy+(\R+\r)*sin(\angAON)})}        % 公式：动圆圆心 O1
+  \ZXpt{W}{({\Ox+(\R+\r)*cos(\angAON)+\h*cos(\bet)}, {\Oy+(\R+\r)*sin(\angAON)+\h*sin(\bet)})} % 公式：动点 W
+  \ZXpt{M}{({\Ox+(\R+\r)*cos(\angAON)+\h*cos(\alp)}, {\Oy+(\R+\r)*sin(\angAON)+\h*sin(\alp)})} % 公式：关于 O1 对称点 M
+  \ZXpt{O1h}{({\Ox+(\R+\r)*cos(\angAON)+\oHorizLen}, {\Oy+(\R+\r)*sin(\angAON)})} % 实测：O1 水平向右参考线端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（带单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy);                             % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT);                             % 实测：y 轴
+  % 2. 定圆 O 与 动圆 O1（实线）
+  \draw[zx main] (O) circle (\R);                                            % 公式：定圆 O
+  \draw[zx main] (O1) circle (\r);                                           % 公式：动圆 O1
+  % 3. 向量 OO1、OW、O1W（带箭头），线段 O1M 及 O1 水平向右参考线（无箭头）
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (O1);                          % 公式：向量 OO1
+  \draw[zx main, ->, shorten >=0.48mm] (O) -- (W);                           % 公式：向量 OW
+  \draw[zx main, ->, shorten >=0.48mm] (O1) -- (W);                          % 公式：向量 O1W
+  \draw[zx main] (O1) -- (M);                                                % 公式：线段 O1M
+  \draw[zx main] (O1) -- (O1h);                                              % 实测：过 O1 水平向右参考实线
+  % 4. 角弧 t（由 O1O 至 O1M，无箭头）与 角弧 beta（由 O1h 逆时针至 O1W，带箭头）
+  \draw[zx thin]
+    ($(O1) + ({\angAON-180}:\rtArc)$) arc[start angle={\angAON-180}, end angle=\alp, radius=\rtArc]; % 实测：角 t 弧
+  \draw[zx thin, ->, >={Stealth[length=1.05mm, width=0.6mm]}]
+    ($(O1) + (0:\rBetaArc)$) arc[start angle=0, end angle=\bet, radius=\rBetaArc]; % 实测：角 beta 弧
+
+  % ---- 关键点记号（4 个实心黑点：O, O1, M, W）----
+  \foreach \pt in {O, O1, M, W} {
+    \node[zx dot] at (\pt) {};                                               % 原图：4 个点皆为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (16.70, 38.25) {$y$};                                   % 实测：y 轴顶端左侧
+  \node[zx label] at (41.02, 13.59) {$x$};                                   % 实测：x 轴右端下方
+  \node[zx label] at (16.93, 13.30) {$O$};                                   % 实测：原点 O 左下方
+  \node[zx label] at (31.30, 34.40) {$W$};                                   % 实测：点 W 上方
+  \node[zx label] at (34.80, 31.00) {$\beta$};                               % 实测：角 beta 弧上方
+  \node[zx label] at (35.15, 26.84) {$O_1$};                                 % 实测：点 O1 右下方
+  \node[zx label] at (32.15, 24.75) {$t$};                                   % 实测：角 t 弧下方
+  \node[zx label] at (34.92, 22.01) {$M$};                                   % 实测：点 M 下方
+\end{tikzpicture}

@@ -4,7 +4,7 @@
 \noindent
 \begin{minipage}[c]{0.41\textwidth}
   \centering
-  \includegraphics[width=\linewidth]{fig_021_1.png}
+  \input{figures/fig021_1.tex}
   \captionof*{figure}{图\ 21.1}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.56\textwidth}
@@ -23,48 +23,7 @@
 \end{minipage}\hfill
 \begin{minipage}[c]{0.47\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.68, >=Stealth, line cap=round, line join=round]
-    \def\r{1.0}
-    \def\th{52}
-    \coordinate (O) at (0,0);
-    \coordinate (G) at (-2*\r, 0);
-    \coordinate (A) at (2*\r, 0);
-    \coordinate (B) at ({2*\r*cos(\th)}, {2*\r*sin(\th)});
-    \coordinate (C) at ({\r*cos(\th)}, {\r*sin(\th)});
-    \coordinate (M) at ({2*\r*cos(\th)}, 0);
-
-    % 坐标轴
-    \draw[->] (-2.28, 0) -- (2.60, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -2.25) -- (0, 2.32) node[left, font=\footnotesize] {$y$};
-
-    % 定圆 O、初始位置虚线圆、动圆 C
-    \draw[thick] (O) circle (2*\r);
-    \draw[dashed] (\r, 0) circle (\r);
-    \draw[thick, curveblue] (C) circle (\r);
-
-    % 线段 OB, CM 及延长线
-    \draw (O) -- (B);
-    \draw (C) -- (M);
-    \draw[thin, dashed] (M) -- ++({-\th}:0.62);
-
-    % 角 theta, phi, -theta
-    \draw (0.40, 0) arc (0:\th:0.40);
-    \node[font=\scriptsize] at ({0.56*cos(0.5*\th)}, {0.56*sin(0.5*\th)}) {$\theta$};
-
-    \draw ($(C) + (\th:0.28)$) arc (\th:{-\th}:0.28);
-    \node[font=\scriptsize] at ($(C) + (0.44, 0.05)$) {$\phi$};
-
-    \draw ($(M) + (0:0.26)$) arc (0:{-\th}:0.26);
-    \node[font=\scriptsize, fill=white, inner sep=0.5pt] at ($(M) + (-26:0.50)$) {$-\theta$};
-
-    % 关键点与标签
-    \fill (O) circle (1.3pt) node[below left, font=\footnotesize] {$O$};
-    \fill (G) circle (1.3pt) node[below left, font=\footnotesize] {$G$};
-    \fill (A) circle (1.3pt) node[below right=-1pt, font=\footnotesize] {$A$};
-    \fill (B) circle (1.3pt) node[above right, font=\footnotesize] {$B$};
-    \fill (C) circle (1.3pt) node[above left=-1pt, font=\footnotesize] {$C$};
-    \fill (M) circle (1.4pt) node[below left=-1pt, font=\footnotesize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig021_2}
   \captionof*{figure}{图\ 21.2}
 \end{minipage}
 \[

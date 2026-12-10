@@ -6,49 +6,7 @@
 \noindent
 \begin{minipage}[c]{0.40\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
-    \def\angB{52}
-    \def\R{2.35}
-    \pgfmathsetmacro{\radB}{\angB*pi/180}
-    \pgfmathsetmacro{\a}{\R/\radB}
-    \coordinate (A) at (0, 0);
-    \coordinate (C) at (2.15, 0);
-    \coordinate (B) at (\angB:\R);
-    \coordinate (N1) at (\angB:{\R/3});
-    \coordinate (N2) at (\angB:{2*\R/3});
-    \coordinate (M1) at ({\angB/3}:{\R/3});
-    \coordinate (M2) at ({2*\angB/3}:{2*\R/3});
-
-    % 角的两边
-    \draw[thick] (A) -- (C);
-    \draw[thick] (A) -- (B);
-
-    % 线段 AB 上的三等分记号（双短线）
-    \foreach \frac in {1/6, 3/6, 5/6} {
-      \coordinate (T) at (\angB:{\frac*\R});
-      \draw ($(T)+(\angB:-0.025)+({\angB+90}:-0.06)$) -- ($(T)+(\angB:-0.025)+({\angB+90}:0.06)$);
-      \draw ($(T)+(\angB:0.025)+({\angB+90}:-0.06)$) -- ($(T)+(\angB:0.025)+({\angB+90}:0.06)$);
-    }
-
-    % 阿基米德螺线
-    \draw[very thick, curveblue, domain=0:\radB, samples=60, variable=\t]
-      plot ({\a*\t*cos(\t r)}, {\a*\t*sin(\t r)});
-
-    % 圆弧与连线（作图辅助圆弧原书为虚线）
-    \draw[densely dashed, thin] (N1) arc (\angB:{\angB/3}:{\R/3});
-    \draw[densely dashed, thin] (N2) arc (\angB:{2*\angB/3}:{2*\R/3});
-    \draw (A) -- (M1);
-    \draw (A) -- (M2);
-
-    % 标点
-    \fill (A) circle (1.1pt) node[below left=-2pt, font=\scriptsize] {$A$};
-    \fill (B) circle (1.2pt) node[right=1pt, font=\scriptsize] {$B$};
-    \node[below, font=\scriptsize] at (C) {$C$};
-    \fill (N1) circle (1.1pt) node[above left=-2pt, font=\scriptsize] {$N_1$};
-    \fill (N2) circle (1.1pt) node[above left=-2pt, font=\scriptsize] {$N_2$};
-    \fill (M1) circle (1.1pt) node[right=1pt, yshift=-1pt, font=\scriptsize] {$M_1$};
-    \fill (M2) circle (1.1pt) node[below right=-1pt, font=\scriptsize] {$M_2$};
-  \end{tikzpicture}
+  \input{figures/fig056_1.tex}
   \captionof*{figure}{图\ 56.1}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.57\textwidth}
@@ -73,36 +31,6 @@
 \hfill
 \begin{minipage}[c]{0.36\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.84, >=Stealth, line cap=round, line join=round]
-    \def\r{0.56}
-    \pgfmathsetmacro{\a}{\r/(2*pi)}
-    \pgfmathsetmacro{\oc}{2*pi*\r}
-    \coordinate (O) at (0, 0);
-    \coordinate (A) at (\r, 0);
-    \coordinate (C) at (0, -\oc);
-
-    % 极轴 OA 及其延长
-    \draw[->] (O) -- ({\r+0.36}, 0);
-    % 垂线 OC 与原点直角记号
-    \draw (O) -- (C);
-    \draw (0, -0.12) -- (0.12, -0.12) -- (0.12, 0);
-    % 切线 CA 及其延长
-    \draw[->] (C) -- ({\r+0.13}, {0.13*2*pi});
-
-    % 阿基米德螺线一圈 (0 到 2*pi)
-    \draw[very thick, curveblue, domain=0:{2*pi}, samples=90, variable=\t]
-      plot ({\a*\t*cos(\t r)}, {\a*\t*sin(\t r)});
-
-    % 角度 psi
-    \pgfmathsetmacro{\angAC}{180 + deg(atan(2*pi))}
-    \draw ($(A)+(180:0.22)$) arc (180:\angAC:0.22);
-    \node[font=\scriptsize, fill=white, inner sep=0.2pt] at ($(A)+(222:0.35)$) {$\psi$};
-
-    % 标点与标签
-    \fill (O) circle (1.1pt) node[left=3pt, yshift=2pt, fill=white, inner sep=0.3pt, font=\scriptsize] {$O$};
-    \fill (A) circle (1.2pt) node[above right=-1pt, font=\scriptsize] {$A$};
-    \fill (C) circle (1.1pt) node[below left=-2pt, font=\scriptsize] {$C$};
-    \node[above, font=\scriptsize] at (0.34, 0.02) {$r$};
-  \end{tikzpicture}
+  \input{figures/fig056_2.tex}
   \captionof*{figure}{图\ 56.2}
 \end{minipage}

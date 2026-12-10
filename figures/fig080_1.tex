@@ -1,0 +1,47 @@
+%% 图 80.1　《形形色色的曲线》　扫描 PDF p.149 ／ 原书第 141 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图80.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 36.9 × 36.0 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{19.40}                             % 实测：圆心（坐标原点）O 横坐标
+  \def\Oy{15.60}                             % 实测：x 轴纵坐标（扫描歪斜约 1°，按 0° 取中）
+  \def\r{10.95}                              % 实测：单位圆半径（左右 8.45–30.35、上下 4.6–26.5 mm 取均）
+  \def\th{41.5}                              % 实测：∠AOM = θ（度，由 M 点位置反求）
+
+  % ---- 关键点（正文：A 为圆与 x 轴正半轴交点，AT 切线交 OM 于 T，MN ⊥ OA）----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{(\Ox + \r, \Oy)}                  % 公式：A = (r, 0)
+  \pgfmathsetmacro{\Mx}{\Ox + \r*cos(\th)}  % 公式：x = r cosθ
+  \pgfmathsetmacro{\My}{\Oy + \r*sin(\th)}  % 公式：y = r sinθ
+  \pgfmathsetmacro{\Ty}{\Oy + \r*tan(\th)}  % 公式：AT = r tgθ
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：M = (r cosθ, r sinθ)
+  \ZXpt{N}{(\Mx, \Oy)}                       % 公式：N = (r cosθ, 0)
+  \ZXpt{T}{(\Ox + \r, \Ty)}                  % 公式：T = (r, r tgθ)，OM 延长与切线交点
+
+  % ---- 坐标轴（2 个箭头：x 轴右端、y 轴上端）----
+  \draw[zx main, ->] (4.60, \Oy) -- (36.90, \Oy);   % 实测：x 轴起止端
+  \draw[zx main, ->] (\Ox, 1.10) -- (\Ox, 32.40);   % 实测：y 轴起止端
+  % ---- 单位圆（粗实线）----
+  \draw[zx thick] (O) circle[radius=\r];             % 公式：圆心 O、半径 r
+  % ---- 线段 OT、MN、AT（中实线）----
+  \draw[zx main] (O) -- (T);                         % 公式：直线 OM 延至 T
+  \draw[zx main] (M) -- (N);                         % 公式：MN ⊥ OA
+  \draw[zx main] (A) -- (T);                         % 公式：切线 AT ⊥ OA
+
+  % ---- 实心黑点（原图 M、T、N、A 共 4 个）----
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (T) {};
+  \node[zx dot] at (N) {};
+  \node[zx dot] at (A) {};
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (17.40, 30.60) {$y$};   % 实测
+  \node[zx label] at (30.80, 27.20) {$T$};   % 实测
+  \node[zx label] at (27.76, 25.59) {$M$};   % 实测（按 check 微调）
+  \node[zx label] at (17.70, 13.80) {$O$};   % 实测
+  \node[zx label] at (27.50, 13.60) {$N$};   % 实测
+  \node[zx label] at (31.60, 13.70) {$A$};   % 实测
+  \node[zx label] at (35.40, 14.30) {$x$};   % 实测
+\end{tikzpicture}

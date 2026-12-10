@@ -1,0 +1,53 @@
+%% 图 94.1　《形形色色的曲线》　扫描 PDF p.175 ／ 原书第 167 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图94.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 44.5 × 42.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{20.60}                             % 实测：圆心 O 横坐标
+  \def\Oy{23.45}                             % 实测：圆心 O 纵坐标
+  \def\R{15.95}                              % 实测：外圆半径
+  \def\rOne{14.50}                           % 实测：起始点 M_1 极径 OM_1
+  \def\nDiv{12}                              % 正文/实测：圆周 12 等分（α = 360°/12 = 30°）
+
+  % ---- 关键点（第 94 节：12 等分射线与逐级作垂足点列 M_i, ρ_i = r_1·cos^{i-1}(30°)）----
+  \ZXpt{O}{(\Ox, \Oy)}                                           % 实测：圆心 O
+  \foreach \i in {1,...,16} {
+    \pgfmathsetmacro{\ang}{-((\i)-1)*(360/\nDiv)}                % 公式：第 i 条射线极角 -30°*(i-1)
+    \pgfmathsetmacro{\ri}{\rOne*(cos(360/\nDiv))^((\i)-1)}       % 公式：M_i 极径 ρ_i = r_1·cos^{i-1}(30°)
+    \ZXpt{M\i}{({\Ox + \ri*cos(\ang)}, {\Oy + \ri*sin(\ang)})}   % 公式：垂足点 M_\i
+  }
+  \foreach \i in {1,...,12} {
+    \pgfmathsetmacro{\ang}{-((\i)-1)*(360/\nDiv)}                % 公式：第 i 个等分点极角
+    \ZXpt{A\i}{({\Ox + \R*cos(\ang)}, {\Oy + \R*sin(\ang)})}     % 公式：圆周等分点 A_\i
+  }
+
+  % ---- 外圆与 12 条等分半径（中实线 / 细实线，无箭头）----
+  \draw[zx main] (O) circle (\R);                                % 实测：圆 O
+  \foreach \i in {1,...,12} {
+    \draw[zx main] (O) -- (A\i);                                 % 公式：12 等分半径 OA_\i
+  }
+
+  % ---- 垂足折线 M_1 M_2 ... M_{16}（粗实线）----
+  \draw[zx thick] (M1)
+    \foreach \i in {2,...,16} { -- (M\i) };                      % 公式：M_i M_{i+1} ⊥ OA_{i+1}
+
+  % ---- 关键点记号（O 与 M_2..M_{16} 为实心点，M_1 为空心圆圈）----
+  \node[zx dot, minimum size=0.80mm] at (O) {};                  % 实测：圆心黑点
+  \foreach \i in {2,...,16} {
+    \node[zx dot, minimum size=0.75mm] at (M\i) {};              % 实测：内圈点略小防粘连
+  }
+  \node[zx odot, minimum size=0.85mm] at (M1) {};                % 实测：起点 M_1 为空心小圈
+
+  % ---- 标注（共 9 处，位置照原图实测中心）----
+  \node[zx label] at (34.45, 26.04) {$M_1$};                     % 实测（按 check 微调）
+  \node[zx label] at (38.65, 23.84) {$A_1$};                     % 实测（按 check 微调）
+  \node[zx label] at (30.46, 20.35) {$M_2$};                     % 实测（按 check 微调）
+  \node[zx label] at (36.65, 15.20) {$A_2$};                     % 实测
+  \node[zx label] at (29.09, 13.32) {$M_3$};                     % 实测（按 check 微调）
+  \node[zx label] at (30.25, 7.60) {$A_3$};                      % 实测
+  \node[zx label] at (22.65, 12.15) {$M_4$};                     % 实测
+  \node[zx label] at (21.25, 5.55) {$A_4$};                      % 实测
+  \node[zx label, fill=white, inner sep=0.6pt] at (18.45, 21.91) {$O$}; % 实测（按 check 微调；留白防射线穿字，照原图断开效果）
+\end{tikzpicture}

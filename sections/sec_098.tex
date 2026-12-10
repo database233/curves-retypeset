@@ -6,51 +6,7 @@
 \par\medskip\noindent
 \begin{minipage}[c]{0.46\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.98]
-    % 箕舌线 y = a^3 / (x^2 + a^2), 取 a = 1.25
-    \def\a{1.25}
-    % 坐标轴
-    \draw[line width=0.6pt, -{Stealth[length=4pt]}] (-1.85,0) -- (1.85,0);
-    \draw[line width=0.6pt, -{Stealth[length=4pt]}] (0,-0.25) -- (0,1.65);
-
-    % 直线 y = a
-    \draw[line width=0.6pt] (-1.75,\a) -- (1.75,\a);
-    % 圆 x^2 + y^2 = a y
-    \draw[line width=0.65pt] (0,{\a/2}) circle ({\a/2});
-    % 箕舌线
-    \draw[line width=0.9pt, curveblue, domain=-1.72:1.72, samples=120, smooth]
-      plot (\x, {\a*\a*\a/(\x*\x + \a*\a)});
-
-    % 射线 OE（斜率 k = 1.35）
-    \def\k{1.35}
-    \pgfmathsetmacro{\xE}{\a/\k}
-    \pgfmathsetmacro{\yE}{\a}
-    \pgfmathsetmacro{\xD}{\a*\k/(1+\k*\k)}
-    \pgfmathsetmacro{\yD}{\a*\k*\k/(1+\k*\k)}
-    \coordinate (O) at (0,0);
-    \coordinate (C) at (0,\a);
-    \coordinate (E) at (\xE,\yE);
-    \coordinate (D) at (\xD,\yD);
-    \coordinate (B) at (0,\yD);
-    \coordinate (M) at (\xE,\yD);
-
-    \draw[line width=0.55pt] (O) -- ($(O)!1.15!(E)$);
-    \draw[line width=0.55pt] (B) -- (M);
-    \draw[line width=0.55pt] (E) -- (M);
-
-    \fill (D) circle (1.0pt);
-    \fill (E) circle (1.0pt);
-    \fill (M) circle (1.1pt);
-
-    \node[below left=-2pt] at (O) {\footnotesize $O$};
-    \node[below=1pt] at (1.78,0) {\footnotesize $x$};
-    \node[left=1pt] at (0,1.58) {\footnotesize $y$};
-    \node[above right=-1pt] at (C) {\footnotesize $C$};
-    \node[left=1pt] at (B) {\footnotesize $B$};
-    \node[above left=0.5pt, fill=white, inner sep=0.3pt] at (D) {\footnotesize $D$};
-    \node[above=1pt] at (E) {\footnotesize $E$};
-    \node[right=1pt] at (M) {\footnotesize $M$};
-  \end{tikzpicture}
+  \input{figures/fig098_1.tex}
   \par\vspace{3pt}{\footnotesize 图\ 98.1}
 \end{minipage}%
 \hfill

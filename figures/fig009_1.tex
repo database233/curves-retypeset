@@ -1,0 +1,84 @@
+%% 图 9.1　《形形色色的曲线》　扫描 PDF p.19 ／ 原书第 11 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图9.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{17.564}                             % 拟合：fit --xy 给出椭圆中心 x 坐标
+  \def\Oy{17.100}                             % 拟合：fit --xy 给出椭圆中心 y 坐标
+  \def\a{12.7892}                             % 拟合：fit --xy 给出半长轴（辅助圆半径）
+  \def\b{10.1962}                             % 拟合：fit --xy 给出半短轴
+  \pgfmathsetmacro{\c}{sqrt(\a*\a - \b*\b)}   % 公式：焦半距 c = sqrt(a^2 - b^2)
+  \def\thM{-34.5}                             % 实测：三角板直角顶点 M 在辅助圆上的极角（度）
+  \def\lenML{11.80}                           % 实测：三角板直角边 ML 长度
+  \def\lenMN{20.25}                           % 实测：三角板直角边 MN 长度
+
+  % ---- 关键点（全部由公式严格确定）----
+  \ZXpt{O}{(\Ox, \Oy)}                        % 拟合：辅助圆与椭圆中心 O
+  \pgfmathsetmacro{\Fx}{\Ox+\c}               % 公式：右焦点 F 的 x 坐标
+  \pgfmathsetmacro{\Fy}{\Oy}                  % 公式：右焦点 F 的 y 坐标
+  \ZXpt{F}{(\Fx, \Fy)}                        % 公式：右焦点 F
+  \pgfmathsetmacro{\Mx}{\Ox+\a*cos(\thM)}     % 公式：三角板直角顶点 M 的 x 坐标
+  \pgfmathsetmacro{\My}{\Oy+\a*sin(\thM)}     % 公式：三角板直角顶点 M 的 y 坐标
+  \ZXpt{M}{(\Mx, \My)}                        % 公式：辅助圆上点 M
+  % 沿 M->F 单位向量 (ux, uy) 与垂直切向 (-uy, ux)
+  \pgfmathsetmacro{\lenMF}{sqrt((\Fx-\Mx)^2 + (\Fy-\My)^2)} % 公式：|MF|
+  \pgfmathsetmacro{\ux}{(\Fx-\Mx)/\lenMF}     % 公式：射线 ML 单位方向 x
+  \pgfmathsetmacro{\uy}{(\Fy-\My)/\lenMF}     % 公式：射线 ML 单位方向 y
+  \pgfmathsetmacro{\vx}{-\uy}                 % 公式：射线 MN 单位方向 x
+  \pgfmathsetmacro{\vy}{\ux}                  % 公式：射线 MN 单位方向 y
+  \pgfmathsetmacro{\Lx}{\Mx+\lenML*\ux}       % 公式：三角板顶点 L 的 x 坐标
+  \pgfmathsetmacro{\Ly}{\My+\lenML*\uy}       % 公式：三角板顶点 L 的 y 坐标
+  \pgfmathsetmacro{\Nx}{\Mx+\lenMN*\vx}       % 公式：三角板顶点 N 的 x 坐标
+  \pgfmathsetmacro{\Ny}{\My+\lenMN*\vy}       % 公式：三角板顶点 N 的 y 坐标
+  \ZXpt{L}{(\Lx, \Ly)}                        % 公式：三角板顶点 L
+  \ZXpt{N}{(\Nx, \Ny)}                        % 公式：三角板顶点 N
+  % 切点 P = F1Q ∩ MN（其中 F1=(Ox-c, Oy), Q=2M-F）
+  \pgfmathsetmacro{\Fpx}{\Ox-\c}              % 公式：左焦点 F1 的 x 坐标
+  \pgfmathsetmacro{\Qx}{2*\Mx-\Fx}            % 公式：对称点 Q 的 x 坐标
+  \pgfmathsetmacro{\Qy}{2*\My-\Fy}            % 公式：对称点 Q 的 y 坐标
+  \pgfmathsetmacro{\sP}{((\Mx-\Fpx)*(\Mx-\Fx) + (\My-\Oy)*(\My-\Fy))/((\Qx-\Fpx)*(\Mx-\Fx) + (\Qy-\Oy)*(\My-\Fy))} % 公式：切点参数 s
+  \ZXpt{P}{({\Fpx+\sP*(\Qx-\Fpx)}, {\Oy+\sP*(\Qy-\Oy)})} % 公式：切点 P 在椭圆上且在 MN 上
+
+  % ---- 辅助圆（虚线）与椭圆（粗实线）----
+  \draw[zx main, zx dash] (O) circle (\a);    % 公式：辅助圆 O(a)
+  \draw[zx thick] (O) ellipse [x radius=\a, y radius=\b]; % 公式：椭圆 (a, b)
+
+  % ---- 上半圆 6 组虚线与椭圆切线弦 ----
+  % 对圆周上点 Mi，切线方向 ti 垂直于 FMi；沿 ti 至辅助圆另一交点的弦长 s = -2*(r_i . t_i)
+  \foreach \ang/\stopfrac in {117/0.81, 91/0.87, 66/1.00, 45.5/1.00, 30.5/1.00, 18.5/1.00} {
+    \pgfmathsetmacro{\rx}{\a*cos(\ang)}       % 公式：动点相对 O 的 x
+    \pgfmathsetmacro{\ry}{\a*sin(\ang)}       % 公式：动点相对 O 的 y
+    \pgfmathsetmacro{\mix}{\Ox+\rx}           % 公式：动点 M_i 的 x
+    \pgfmathsetmacro{\miy}{\Oy+\ry}           % 公式：动点 M_i 的 y
+    \pgfmathsetmacro{\dx}{\Fx-\mix}           % 公式：M_i->F 的 x 分量
+    \pgfmathsetmacro{\dy}{\Fy-\miy}           % 公式：M_i->F 的 y 分量
+    \pgfmathsetmacro{\dn}{sqrt(\dx*\dx+\dy*\dy)} % 公式：|M_i F|
+    \pgfmathsetmacro{\tx}{\dy/\dn}            % 公式：逆时针切向单位向量 x
+    \pgfmathsetmacro{\ty}{-\dx/\dn}           % 公式：逆时针切向单位向量 y
+    \pgfmathsetmacro{\chord}{-2*(\rx*\tx + \ry*\ty)} % 公式：辅圆切线弦长
+    \draw[zx thin, zx dash] (\mix, \miy) -- ({\mix+\stopfrac*\dx}, {\miy+\stopfrac*\dy}); % 公式：M_i 到 F 的作图虚线
+    \draw[zx thin] (\mix, \miy) -- ({\mix+\chord*\tx}, {\miy+\chord*\ty}); % 公式：过 M_i 垂直于 FM_i 的切线弦
+  }
+
+  % ---- 三角板外框与内部镂空三角形 ----
+  \draw[zx main] (M) -- (L) -- (N) -- cycle;  % 公式：三角板外轮廓 NML
+  \def\iuA{2.65}                              % 实测：内三角形直角顶点沿 ML 偏移
+  \def\ivA{2.75}                              % 实测：内三角形直角顶点沿 MN 偏移
+  \def\iuB{6.20}                              % 实测：内三角形上顶沿 ML 偏移
+  \def\ivC{8.55}                              % 实测：内三角形左顶沿 MN 偏移
+  \coordinate (M1) at ({\Mx+\iuA*\ux+\ivA*\vx}, {\My+\iuA*\uy+\ivA*\vy}); % 公式：内三角形直角顶点
+  \coordinate (L1) at ({\Mx+\iuB*\ux+\ivA*\vx}, {\My+\iuB*\uy+\ivA*\vy}); % 公式：内三角形上顶点
+  \coordinate (N1) at ({\Mx+\iuA*\ux+\ivC*\vx}, {\My+\iuA*\uy+\ivC*\vy}); % 公式：内三角形左顶点
+  \draw[zx main] (M1) -- (L1) -- (N1) -- cycle; % 公式：三角板内部镂空三角形
+
+  % ---- 圆心 O 空心小圆圈 ----
+  \node[zx odot] at (O) {};                   % 实测：圆心 O 处为空心小圆圈
+
+  % ---- 标注（位置照原图实测字框中心）----
+  \node[zx label] at (15.65, 16.90) {$O$};    % 实测：O 标在圆心左侧
+  \node[zx label] at (24.82, 22.42) {$L$};    % 实测：L 标在顶点 L 上方（微调避开虚线端点）
+  \node[zx label] at (27.39, 17.25) {$F$};    % 实测：F 标在焦点 F 右侧
+  \node[zx label] at (29.90, 8.86) {$M$};     % 实测：M 标在顶点 M 右侧
+  \node[zx label] at (7.64, 2.11) {$N$};      % 实测：N 标在顶点 N 左侧
+\end{tikzpicture}

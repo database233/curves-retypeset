@@ -1,0 +1,61 @@
+%% 图 24.1　《形形色色的曲线》　扫描 PDF p.45 ／ 原书第 37 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图24.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 52.4 × 48.3 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{24.59}                             % 实测：定圆圆心与坐标原点 O 横坐标
+  \def\Oy{23.28}                             % 实测：坐标原点 O 纵坐标
+  \def\R{17.14}                              % 实测：定圆 O 半径（由 OA = 17.15 mm 与 ON = 17.13 mm 取中）
+  \def\r{6.57}                               % 实测：动圆 O_1 半径（由 N - O_1 距离实测）
+  \def\angAON{56.19}                         % 实测：切点 N 极角 angle(AON)（由 N(34.12, 37.51) 实测，度）
+  \pgfmathsetmacro{\tDeg}{\R/\r*\angAON}     % 公式：无滑动滚动角 t = (R/r)*angle(AON) (146.59 度)
+  \pgfmathsetmacro{\alpDeg}{\angAON - \tDeg} % 公式：向量 O_1M 幅角 alpha = angle(AON) - t (-90.40 度)
+  \def\hRayLen{6.37}                         % 实测：O_1 向右水平参考射线长度 (mm)
+  \def\radT{1.75}                            % 实测：O_1 处角 t 圆弧半径 (mm)
+  \def\radAlp{3.50}                          % 实测：O_1 处角 alpha 圆弧半径 (mm)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：定圆圆心与原点 O
+  \ZXpt{A}{({\Ox + \R}, \Oy)}                % 公式：定圆与 x 轴正半轴交点 A(R, 0)
+  \ZXpt{N}{({\Ox + \R*cos(\angAON)}, {\Oy + \R*sin(\angAON)})}           % 公式：两圆切点 N
+  \ZXpt{O1}{({\Ox + (\R-\r)*cos(\angAON)}, {\Oy + (\R-\r)*sin(\angAON)})} % 公式：动圆圆心 O_1
+  \ZXpt{M}{({\Ox + (\R-\r)*cos(\angAON) + \r*cos(\alpDeg)}, {\Oy + (\R-\r)*sin(\angAON) + \r*sin(\alpDeg)})} % 公式：动点 M
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头）
+  \draw[zx main, ->] (4.32, \Oy) -- (47.84, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 2.46) -- (\Ox, 44.96);        % 实测：y 轴上下端点
+
+  % 定圆 O（半径 R）与动圆 O_1（半径 r）
+  \draw[zx thick] (O) circle (\R);                       % 公式：定圆 O
+  \draw[zx main] (O1) circle (\r);                       % 公式：动圆 O_1
+
+  % 线段 O_1N、O_1 向右水平参考射线及三条向量 OO_1, O_1M, OM（不增绘内摆线弧 AM）
+  \draw[zx thin] (O1) -- (N);                            % 公式：切点连线 O_1N
+  \draw[zx thin] (O1) -- ({\Ox + (\R-\r)*cos(\angAON) + \hRayLen}, {\Oy + (\R-\r)*sin(\angAON)}); % 实测：O_1 水平射线
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (O1);      % 原图：向量 OO_1（带箭头）
+  \draw[zx main, ->, shorten >=0.45mm] (O1) -- (M);      % 原图：向量 O_1M（带箭头）
+  \draw[zx main, ->, shorten >=0.45mm] (O) -- (M);       % 原图：向量 OM（带箭头）
+
+  % 角 t（O_1N 顺时针到 O_1M，无箭头）与角 alpha（水平向右顺时针到 O_1M，带箭头）
+  \draw[zx thin] ($(O1) + (\angAON:\radT)$) arc (\angAON:\alpDeg:\radT);       % 公式：角 t 圆弧（无箭头）
+  \draw[zx thin, ->] ($(O1) + (0:\radAlp)$) arc (0:\alpDeg:\radAlp);           % 公式：角 alpha 圆弧（带箭头）
+
+  % ---- 实心点（O, A, N, O_1, M 共 5 个）----
+  \foreach \P in {O, A, N, O1, M} {
+    \node[zx dot] at (\P) {};                            % 原图：5 个关键点均为实心圆点
+  }
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (23.08, 43.49) {$y$};               % 实测：y 轴箭头左旁
+  \node[zx label] at (35.24, 39.52) {$N$};               % 实测：切点 N 右上方
+  \node[zx label] at (28.95, 34.10) {$O_1$};             % 实测：动圆圆心 O_1 左上方
+  \node[zx label] at (33.13, 32.76) {$t$};               % 实测：角 t 右上方
+  \node[zx label] at (34.28, 29.31) {$\alpha$};          % 实测：角 alpha 右下方
+  \node[zx label] at (31.80, 24.92) {$M$};               % 实测：M 点右下方
+  \node[zx label] at (23.09, 21.64) {$O$};               % 实测：原点 O 左下方
+  \node[zx label] at (43.24, 21.69) {$A$};               % 实测：A 点右下方
+  \node[zx label] at (46.43, 21.85) {$x$};               % 实测：x 轴箭头下方
+\end{tikzpicture}

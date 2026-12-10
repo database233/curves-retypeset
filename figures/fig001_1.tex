@@ -1,0 +1,54 @@
+%% 图 1.1　《形形色色的曲线》　扫描 PDF p.9 ／ 原书第 1 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图1.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；关键点一律用 \ZXpt 定义，供数学校验。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\xL{4.644}                             % 实测：矩形左边 x 坐标
+  \def\xR{31.362}                            % 实测：矩形右边 x 坐标
+  \def\yB{3.213}                             % 实测：矩形底边（准线 a）y 坐标
+  \def\yT{22.112}                            % 实测：矩形顶边 y 坐标
+  \def\Fx{18.600}                            % 实测：焦点 F 的 x 坐标（兼顾点 F 中心与折痕上端 A2）
+  \def\Fy{9.450}                             % 实测：焦点 F 的 y 坐标
+  \def\Mx{27.040}                            % 实测：底边重合点 M 的 x 坐标
+
+  % ---- 关键点（全部由公式严格确定）----
+  \ZXpt{O0}{(\xL, \yB)}                      % 实测：矩形左下角
+  \ZXpt{TL}{(\xL, \yT)}                      % 实测：矩形左上角
+  \ZXpt{TR}{(\xR, \yT)}                      % 实测：矩形右上角
+  \ZXpt{C}{(\xR, \yB)}                       % 实测：矩形原右下角
+  \ZXpt{F}{(\Fx, \Fy)}                       % 拟合：焦点 F
+  \ZXpt{M}{(\Mx, \yB)}                       % 拟合：准线 a 上的点 M
+  % 折痕 l 为 FM 的垂直平分线：过中点 K，法向量 n = M - F
+  \pgfmathsetmacro{\Kx}{0.5*(\Fx+\Mx)}       % 公式：FM 中点 K 的 x 坐标
+  \pgfmathsetmacro{\Ky}{0.5*(\Fy+\yB)}       % 公式：FM 中点 K 的 y 坐标
+  \ZXpt{K}{(\Kx, \Ky)}                       % 公式：FM 中点 K
+  \pgfmathsetmacro{\nx}{\Mx-\Fx}             % 公式：法向量 n 的 x 分量
+  \pgfmathsetmacro{\ny}{\yB-\Fy}             % 公式：法向量 n 的 y 分量
+  \pgfmathsetmacro{\nsq}{\nx*\nx+\ny*\ny}    % 公式：|n|^2
+  % 折痕 l 交底边 y = yB 于 A1，交右边 x = xR 于 A2
+  \pgfmathsetmacro{\xAone}{\Kx-(\yB-\Ky)*\ny/\nx}  % 公式：A1 的 x 坐标
+  \pgfmathsetmacro{\yAtwo}{\Ky-(\xR-\Kx)*\nx/\ny}  % 公式：A2 的 y 坐标
+  \ZXpt{A1}{(\xAone, \yB)}                   % 公式：折痕下端点 A1
+  \ZXpt{A2}{(\xR, \yAtwo)}                   % 公式：折痕右端点 A2
+  % 右下角 C 关于折痕 l 的对称点 C'
+  \pgfmathsetmacro{\dotC}{((\xR-\Kx)*\nx+(\yB-\Ky)*\ny)/\nsq} % 公式：C 到 l 的有向投影参数
+  \pgfmathsetmacro{\Cpx}{\xR-2*\dotC*\nx}    % 公式：对称角点 C' 的 x 坐标
+  \pgfmathsetmacro{\Cpy}{\yB-2*\dotC*\ny}    % 公式：对称角点 C' 的 y 坐标
+  \ZXpt{Cp}{(\Cpx, \Cpy)}                    % 公式：右下角折起位置 C'
+
+  % ---- 线条（纯黑，无灰底填充）----
+  \draw[zx main] (A1) -- (O0) -- (TL) -- (TR) -- (A2);       % 公式：矩形保留边
+  \draw[zx main, zx dash] (A1) -- (C) -- (A2);               % 公式：被折起的原右下角虚线
+  \draw[zx main] (A1) -- (Cp) -- (A2) -- cycle;              % 公式：折起三角形与折痕 l
+  \draw[zx main, zx dash] (F) -- (M);                        % 公式：对称连线 FM
+
+  % ---- 点记号 ----
+  \node[zx dot] at (F) {};                                   % 原图：焦点 F 实心圆点
+  \node[zx dot] at (M) {};                                   % 原图：点 M 实心圆点
+
+  % ---- 标注（原图字框中心实测）----
+  \node[zx label] at (6.77, 1.74) {$a$};                     % 实测：准线标注 a
+  \node[zx label] at (16.72, 9.40) {$F$};                    % 实测：焦点标注 F
+  \node[zx label] at (25.49, 12.74) {$l$};                   % 实测：折痕标注 l
+  \node[zx label] at (27.47, 5.59) {$M$};                    % 实测：点标注 M
+\end{tikzpicture}

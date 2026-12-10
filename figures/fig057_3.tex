@@ -1,0 +1,48 @@
+%% 图 57.3　《形形色色的曲线》　扫描 PDF p.109 ／ 原书第 101 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图57.3.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 32.4 × 32.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ax{4.95}                              % 实测：定点 A 横坐标
+  \def\Ay{1.70}                              % 实测：定点 A 纵坐标（原图竖线微倾约 -0.8°<3°，按竖直画）
+  \def\a{17.15}                              % 实测：A 到竖直定直线距离 a（x_c = 22.10）
+  \def\l{5.45}                               % 实测：定长 QP = l
+  \def\yTop{30.35}                           % 实测：竖直定直线上端 y
+  \def\thSix{32.44}                          % 实测：标注 Q、P 所在射线的倾角（度）
+  \def\thTop{51.00}                          % 实测：最上方射线的倾角（度）
+
+  % ---- 关键点（由蚌线定义 QP = l 公式导出）----
+  \ZXpt{A}{(\Ax, \Ay)}                                                                   % 实测：定点 A
+  \ZXpt{Q1}{({\Ax+\a}, \Ay)}                                                             % 公式：底射线与竖线交点 Q1
+  \ZXpt{P1}{({\Ax+\a+\l}, \Ay)}                                                          % 公式：底射线轮廓点 P1
+  \ZXpt{Q}{({\Ax+\a}, {\Ay+\a*tan(\thSix)})}                                             % 公式：标注点 Q
+  \ZXpt{P}{({\Ax+\a+\l*cos(\thSix)}, {\Ay+(\a+\l*cos(\thSix))*tan(\thSix)})}             % 公式：标注点 P
+  \ZXpt{Qtop}{({\Ax+\a}, {\Ay+\a*tan(\thTop)})}                                          % 公式：顶射线与竖线交点 Q10
+  \ZXpt{Ptop}{({\Ax+\a+\l*cos(\thTop)}, {\Ay+(\a+\l*cos(\thTop))*tan(\thTop)})}          % 公式：顶射线轮廓点 P10
+
+  % ---- 线条 ----
+  % 1. 竖直定直线（起于 Q1，上延至 yTop）
+  \draw[zx main] (Q1) -- ({\Ax+\a}, \yTop);                                              % 实测：竖直定直线
+  % 2. 尼哥米德蚌线轮廓（0° ≤ θ ≤ 51.00°，粗实线）
+  \draw[zx thick, smooth, domain=0:\thTop, samples=80, variable=\t]
+    plot ({\Ax + \a + \l*cos(\t)}, {\Ay + (\a + \l*cos(\t))*tan(\t)});                   % 公式：柱子轮廓蚌线
+  % 3. 自 A 引出的 10 条射线（倾角逐条实测）及对应实心黑点
+  %    原图第 7 条射线（36.70°）在竖直定直线上未绘黑点，其余 9 条在竖线与轮廓上均绘黑点
+  \foreach \ang/\qdot in {0.00/1, 7.64/1, 12.33/1, 18.83/1, 22.92/1, 32.44/1, 36.70/0, 40.79/1, 43.90/1, 51.00/1} {
+    \coordinate (Qi) at ({\Ax+\a}, {\Ay+\a*tan(\ang)});                                  % 公式：交点 Qi
+    \coordinate (Pi) at ({\Ax+\a+\l*cos(\ang)}, {\Ay+(\a+\l*cos(\ang))*tan(\ang)});      % 公式：轮廓点 Pi
+    \draw[zx main] (A) -- (Pi);                                                          % 公式：射线 APi
+    \ifnum\qdot=1
+      \node[zx dot] at (Qi) {};                                                          % 原图：竖线上实心黑点
+    \fi
+    \node[zx dot] at (Pi) {};                                                            % 原图：轮廓上实心黑点
+  }
+  \node[zx dot] at (A) {};                                                               % 原图：定点 A 实心黑点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (4.05, 3.65) {$A$};                                                 % 实测：点 A 左上方
+  \node[zx label] at (23.50, 11.45) {$Q$};                                               % 实测：点 Q 右下方
+  \node[zx label] at (28.25, 15.80) {$P$};                                               % 实测：点 P 右侧
+\end{tikzpicture}

@@ -18,47 +18,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=1.12, >=Stealth, line cap=round, line join=round]
-    % R = 1.65, theta = 23 deg
-    \def\R{1.65}
-    \def\th{23}
-    \pgfmathsetmacro{\Ax}{2*\R*sin(\th)}
-    \pgfmathsetmacro{\Nx}{\R*sin(\th)}
-    \pgfmathsetmacro{\Ny}{\R*cos(\th)}
-    \pgfmathsetmacro{\Mx}{2*\R*sin(2*\th)*cos(\th)}
-    \pgfmathsetmacro{\My}{2*\R*sin(2*\th)*sin(\th)}
-    \pgfmathsetmacro{\Dx}{\R*sin(2*\th)*cos(\th)}
-    \pgfmathsetmacro{\Dy}{\R*sin(2*\th)*sin(\th)}
-
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\Ax, 0);
-    \coordinate (N) at (\Nx, \Ny);
-    \coordinate (M) at (\Mx, \My);
-    \coordinate (D) at (\Dx, \Dy);
-
-    % 极轴 OX
-    \draw (O) -- (2.15, 0);
-
-    % 四叶玫瑰线局部虚线轨迹 rho = 2R sin(2*t)
-    \draw[densely dashed, thick, curveblue, domain=0:28, samples=60, variable=\t]
-      plot ({2*\R*sin(2*\t)*cos(\t)}, {2*\R*sin(2*\t)*sin(\t)});
-
-    % 四边形与对角线
-    \draw[thick] (O) -- (N) -- (M) -- (A) -- cycle;
-    \draw (N) -- (A);
-    \draw (O) -- (M);
-
-    % 角度 theta
-    \draw (0.44, 0) arc (0:\th:0.44);
-    \node[font=\scriptsize] at ({0.52*\th}:0.68) {$\theta$};
-
-    \fill (O) circle (1.1pt) node[below left=-1pt, font=\footnotesize] {$O$};
-    \fill (A) circle (1.1pt) node[below, font=\footnotesize] {$A$};
-    \fill (N) circle (1.1pt) node[above, font=\footnotesize] {$N$};
-    \fill (M) circle (1.1pt) node[right, font=\footnotesize] {$M$};
-    \fill (D) circle (1.1pt) node[above left=-2pt, font=\footnotesize] {$D$};
-    \node[below, font=\footnotesize] at (2.10, 0) {$X$};
-  \end{tikzpicture}
+  \input{figures/fig040_1}
   \captionof*{figure}{图\ 40.1}
 \end{minipage}
 \hfill

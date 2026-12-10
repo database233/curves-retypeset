@@ -8,54 +8,7 @@
 \begin{wrapfigure}{r}{0.40\textwidth}
   \centering
   \vspace{-4pt}
-  \begin{tikzpicture}[scale=0.67, >=Stealth, font=\footnotesize]
-    \def\r{0.58}
-    \def\th{1.32}
-    \pgfmathsetmacro{\mx}{\r*(\th - sin(\th r))}
-    \pgfmathsetmacro{\my}{-\r*(1 - cos(\th r))}
-    \pgfmathsetmacro{\nx}{\r*(\th + sin(\th r))}
-    \pgfmathsetmacro{\ny}{-2*\r - \r*(1 + cos(\th r))}
-
-    % 左侧摆线挡板
-    \fill[pattern=north east lines, pattern color=mutedgray!75]
-      ({-\r*pi}, 0) -- (0, 0)
-      plot[domain=0:pi, samples=50] ({-\r*(\x - sin(\x r))}, {-\r*(1 - cos(\x r))})
-      -- ({-\r*pi}, 0);
-    \draw[thick] ({-\r*pi}, 0) -- (0, 0);
-    \draw[thick] ({-\r*pi}, 0) -- ({-\r*pi}, {-2*\r});
-    \draw[thick, curveblue, smooth, domain=0:pi, samples=50]
-      plot ({-\r*(\x - sin(\x r))}, {-\r*(1 - cos(\x r))});
-
-    % 右侧摆线挡板
-    \fill[pattern=north east lines, pattern color=mutedgray!75]
-      (0, 0) -- ({\r*pi}, 0) -- ({\r*pi}, {-2*\r})
-      plot[domain=pi:0, samples=50] ({\r*(\x - sin(\x r))}, {-\r*(1 - cos(\x r))})
-      -- cycle;
-    \draw[thick] (0, 0) -- ({\r*pi}, 0) -- ({\r*pi}, {-2*\r});
-    \draw[thick, curveblue, smooth, domain=0:pi, samples=50]
-      plot ({\r*(\x - sin(\x r))}, {-\r*(1 - cos(\x r))});
-
-    % 左侧 2r 高度标记
-    \draw[thin] ({-\r*pi - 0.12}, 0) -- ({-\r*pi - 0.48}, 0);
-    \draw[thin] ({-\r*pi - 0.12}, {-2*\r}) -- ({-\r*pi - 0.48}, {-2*\r});
-    \draw[<->, thin] ({-\r*pi - 0.30}, 0) -- ({-\r*pi - 0.30}, {-2*\r})
-      node[midway, fill=white, inner sep=1pt] {$2r$};
-
-    % 摆锤虚线摆线轨迹
-    \draw[thick, dashed, curveblue, smooth, domain=-pi:pi, samples=80]
-      plot ({\r*(\x + sin(\x r))}, {-2*\r - \r*(1 + cos(\x r))});
-
-    % 铅垂悬线（长 4r）与最低点摆锤
-    \draw[thick] (0, 0) -- (0, {-4*\r});
-    \node[left, inner sep=2pt] at (0, {-2.3*\r}) {$4r$};
-    \filldraw[fill=white, draw=black, thick] (0, {-4*\r}) circle (0.09);
-
-    % 摆向右方的贴合段与切线细线与摆锤
-    \draw[thick, smooth, domain=0:\th, samples=25]
-      plot ({\r*(\x - sin(\x r))}, {-\r*(1 - cos(\x r))});
-    \draw[thick] (\mx, \my) -- (\nx, \ny);
-    \filldraw[fill=white, draw=black, thick] (\nx, \ny) circle (0.09);
-  \end{tikzpicture}
+  \input{figures/fig017_1.tex}
   \captionof*{figure}{图 17.1}
   \vspace{-6pt}
 \end{wrapfigure}

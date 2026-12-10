@@ -1,0 +1,54 @@
+%% 图 53.1　《形形色色的曲线》　扫描 PDF p.102 ／ 原书第 94 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图53.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 43.0 × 35.5 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.19}                             % 拟合：极点 O 横坐标（fit 中位残差 0.081 mm）
+  \def\Oy{16.34}                             % 拟合：极点 O 纵坐标
+  \def\a{0.8517}                             % 拟合：阿基米德螺线参数 a（ρ = aθ，导程 2πa = 5.351 mm）
+  \def\tMaxDeg{1146.0}                       % 实测：螺线终角（度，约 3 圈 + 66°）
+  \def\angL{45.5}                            % 实测：旋转射线 l 极角（度）
+  \def\lenL{19.45}                           % 实测：射线 l 绘制长度
+  \def\axR{38.30}                            % 实测：极轴 Ox 右端箭头尖端 x
+  \def\rRot{5.10}                            % 实测：射线 l 逆时针旋转指示弧半径
+  \def\angRotEnd{72.5}                       % 实测：旋转指示弧末端极角（度）
+
+  % ---- 导出量（正文：ρ = aθ，每转一周 ρ 增导程 2πa）----
+  \pgfmathsetmacro{\radL}{\angL*pi/180}      % 公式：射线 l 极角（弧度）
+  \pgfmathsetmacro{\rhoOne}{\a*(\radL+2*pi)} % 公式：射线 l 与螺线第 1 外圈交点（动点 M）极径
+  \pgfmathsetmacro{\rhoTwo}{\a*(\radL+4*pi)} % 公式：射线 l 与螺线第 2 外圈交点 P2 极径
+  \pgfmathsetmacro{\rhoThr}{\a*(\radL+6*pi)} % 公式：射线 l 与螺线第 3 外圈交点 P3 极径
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：极点 O
+  \ZXpt{M}{({\Ox+\rhoOne*cos(\angL)}, {\Oy+\rhoOne*sin(\angL)})}   % 公式：动点 M（第 1 外圈交点）
+  \ZXpt{P2}{({\Ox+\rhoTwo*cos(\angL)}, {\Oy+\rhoTwo*sin(\angL)})}  % 公式：射线 l 与第 2 圈交点
+  \ZXpt{P3}{({\Ox+\rhoThr*cos(\angL)}, {\Oy+\rhoThr*sin(\angL)})}  % 公式：射线 l 与第 3 圈交点
+  \ZXpt{Lend}{({\Ox+\lenL*cos(\angL)}, {\Oy+\lenL*sin(\angL)})}    % 实测：射线 l 外端点
+
+  % ---- 线条 ----
+  % 1. 极轴 Ox（右端单向箭头）与旋转射线 l（无箭头）
+  \draw[zx main, ->] (O) -- (\axR, \Oy);     % 实测：极轴 Ox
+  \draw[zx main] (O) -- (Lend);              % 实测：旋转射线 l
+  % 2. 阿基米德螺线 ρ = aθ（0 ≤ θ ≤ 1146°）
+  \draw[zx thick, smooth, domain=0:\tMaxDeg, samples=260, variable=\t]
+    plot ({\Ox + \a*(\t*pi/180)*cos(\t)},
+          {\Oy + \a*(\t*pi/180)*sin(\t)});   % 公式：阿基米德螺线 ρ = aθ
+  % 3. 两个运动方向指示箭头：射线 l 逆时针旋转弧箭头 + 动点 M 沿 l 外移直箭头
+  \draw[zx thin, ->] ($(O)+(\angL:\rRot)$) arc[start angle=\angL, end angle=\angRotEnd, radius=\rRot]; % 实测：旋转方向弧箭头
+  \draw[zx thin, ->] ($(M)+({\angL+90}:0.85)+(\angL:0.45)$) -- ++(\angL:3.55); % 实测：点 M 沿 l 外移方向箭头
+
+  % ---- 关键点记号（仅 M 为实心黑点；原图 O 无黑点）----
+  \node[zx dot] at (M) {};                   % 原图：动点 M 为实心黑点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (17.90, 14.55) {$O$};   % 实测：极点 O 下方
+  \node[zx label] at (37.00, 14.25) {$x$};   % 实测：极轴右端下方
+  \node[zx label] at (32.65, 30.25) {$l$};   % 实测：射线 l 顶端右侧
+  \node[zx label] at (22.15, 23.60) {$M$};   % 实测：动点 M 上方
+  \node[zx label, rotate=\angL] at (21.55, 17.45) {$2\!\pi\!a$}; % 实测：内段导程标注
+  \node[zx label, rotate=\angL] at (25.45, 21.35) {$2\!\pi\!a$}; % 实测：中段导程标注
+  \node[zx label, rotate=\angL] at (29.20, 25.15) {$2\!\pi\!a$}; % 实测：外段导程标注
+\end{tikzpicture}

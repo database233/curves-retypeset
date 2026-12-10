@@ -1,0 +1,77 @@
+%% 图 69.1　《形形色色的曲线》　扫描 PDF p.130 ／ 原书第 122 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图69.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 41.1 × 18.5 mm（已补全右端 B 并裁净底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{4.80}                              % 实测：固定铰链 O 横坐标
+  \def\Oy{9.40}                              % 实测：对称轴 OB 纵坐标（原图微倾 0.5° < 3° 按 0° 画）
+  \def\OM{24.20}                             % 实测：O 至菱形中心 M 距离
+  \def\aDiag{7.05}                           % 实测：菱形 ACBD 半横对角线 MA = MB
+  \def\bDiag{5.35}                           % 实测：菱形 ACBD 半纵对角线 MC = MD
+  \def\bw{0.34}                              % 实测：双线连杆半宽（杆宽约 0.68 mm）
+  \def\rPin{0.20}                            % 实测：铰链轴销圆半径
+
+  % ---- 导出量（正文：OC = OD，AC = AD = BC = BD，故 O、A、B 共线且垂直平分 CD）----
+  \pgfmathsetmacro{\Mx}{\Ox + \OM}                                  % 公式：对角线交点 M 横坐标
+  \pgfmathsetmacro{\Ax}{\Mx - \aDiag}                               % 公式：铰链 A 横坐标
+  \pgfmathsetmacro{\Bx}{\Mx + \aDiag}                               % 公式：铰链 B 横坐标
+  \pgfmathsetmacro{\Cy}{\Oy + \bDiag}                               % 公式：铰链 C 纵坐标
+  \pgfmathsetmacro{\Dy}{\Oy - \bDiag}                               % 公式：铰链 D 纵坐标
+  \pgfmathsetmacro{\angOC}{atan2(\bDiag, \OM)}                      % 公式：杆 OC 倾角（度）
+  \pgfmathsetmacro{\angAC}{atan2(\bDiag, \aDiag)}                   % 公式：杆 AC 倾角（度）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：固定铰链 O
+  \ZXpt{A}{(\Ax, \Oy)}                       % 公式：菱形左顶点 A
+  \ZXpt{B}{(\Bx, \Oy)}                       % 公式：菱形右顶点 B
+  \ZXpt{C}{(\Mx, \Cy)}                       % 公式：菱形上顶点 C
+  \ZXpt{D}{(\Mx, \Dy)}                       % 公式：菱形下顶点 D
+
+  % ---- 线条（六根双线连杆，先画长杆 OC、OD，再画菱形四杆 AC、AD、BC、BD）----
+  \draw[zx thin, fill=white]
+    ($(O)+(\angOC+90:\bw)$) -- ($(C)+(\angOC+90:\bw)$)
+    arc[start angle=\angOC+90, end angle=\angOC-90, radius=\bw]
+    -- ($(O)+(\angOC-90:\bw)$)
+    arc[start angle=\angOC-90, end angle=\angOC-270, radius=\bw] -- cycle; % 公式：连杆 OC
+  \draw[zx thin, fill=white]
+    ($(O)+(-\angOC+90:\bw)$) -- ($(D)+(-\angOC+90:\bw)$)
+    arc[start angle=-\angOC+90, end angle=-\angOC-90, radius=\bw]
+    -- ($(O)+(-\angOC-90:\bw)$)
+    arc[start angle=-\angOC-90, end angle=-\angOC-270, radius=\bw] -- cycle; % 公式：连杆 OD
+  \draw[zx thin, fill=white]
+    ($(A)+(\angAC+90:\bw)$) -- ($(C)+(\angAC+90:\bw)$)
+    arc[start angle=\angAC+90, end angle=\angAC-90, radius=\bw]
+    -- ($(A)+(\angAC-90:\bw)$)
+    arc[start angle=\angAC-90, end angle=\angAC-270, radius=\bw] -- cycle; % 公式：连杆 AC
+  \draw[zx thin, fill=white]
+    ($(A)+(-\angAC+90:\bw)$) -- ($(D)+(-\angAC+90:\bw)$)
+    arc[start angle=-\angAC+90, end angle=-\angAC-90, radius=\bw]
+    -- ($(A)+(-\angAC-90:\bw)$)
+    arc[start angle=-\angAC-90, end angle=-\angAC-270, radius=\bw] -- cycle; % 公式：连杆 AD
+  \draw[zx thin, fill=white]
+    ($(B)+(180-\angAC+90:\bw)$) -- ($(C)+(180-\angAC+90:\bw)$)
+    arc[start angle=270-\angAC, end angle=90-\angAC, radius=\bw]
+    -- ($(B)+(180-\angAC-90:\bw)$)
+    arc[start angle=90-\angAC, end angle=-90-\angAC, radius=\bw] -- cycle; % 公式：连杆 BC
+  \draw[zx thin, fill=white]
+    ($(B)+(180+\angAC+90:\bw)$) -- ($(D)+(180+\angAC+90:\bw)$)
+    arc[start angle=270+\angAC, end angle=90+\angAC, radius=\bw]
+    -- ($(B)+(180+\angAC-90:\bw)$)
+    arc[start angle=90+\angAC, end angle=-90+\angAC, radius=\bw] -- cycle; % 公式：连杆 BD
+
+  % ---- 铰链轴销小空心圈（O、A、B、C、D 共 5 处）----
+  \draw[zx thin, fill=white] (O) circle (\rPin); % 实测：铰链 O 轴销
+  \draw[zx thin, fill=white] (A) circle (\rPin); % 实测：铰链 A 轴销
+  \draw[zx thin, fill=white] (B) circle (\rPin); % 实测：铰链 B 轴销
+  \draw[zx thin, fill=white] (C) circle (\rPin); % 实测：铰链 C 轴销
+  \draw[zx thin, fill=white] (D) circle (\rPin); % 实测：铰链 D 轴销
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (3.20, 9.25) {$O$};     % 实测：铰链 O 标
+  \node[zx label] at (20.60, 9.45) {$A$};    % 实测：铰链 A 标
+  \node[zx label] at (28.90, 16.35) {$C$};   % 实测：铰链 C 标
+  \node[zx label] at (29.00, 2.35) {$D$};    % 实测：铰链 D 标
+  \node[zx label] at (37.45, 9.45) {$B$};    % 实测：铰链 B 标
+\end{tikzpicture}

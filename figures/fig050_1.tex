@@ -1,0 +1,68 @@
+%% 图 50.1　《形形色色的曲线》　扫描 PDF p.95 ／ 原书第 87 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图50.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 43.8 × 31.2 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+%% 注：原图 N(mθ=35.2°) 与 M(31.65, 16.05) 存在三级矛盾（|NM|>arc BN），已记 Q31-44，裁决前照原图画。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{17.35}                             % 实测：定圆圆心（原点）O 横坐标
+  \def\Oy{13.45}                             % 实测：定圆圆心（原点）O 纵坐标
+  \def\R{9.70}                               % 实测：定圆半径 R
+  \def\mthdeg{35.20}                         % 实测：∠BON = mθ（度，由点 N 坐标反求）
+  \def\Mx{31.65}                             % 实测：曲线上动点 M 横坐标（三级偏差，裁决前照原图）
+  \def\My{16.05}                             % 实测：曲线上动点 M 纵坐标（三级偏差，裁决前照原图）
+  \def\axL{4.45}                             % 实测：x 轴左端点 x
+  \def\axR{39.20}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.00}                             % 实测：y 轴下端点 y
+  \def\ayT{27.60}                            % 实测：y 轴上端箭头尖端 y
+  \def\rArc{2.90}                            % 实测：O 处角 mθ 弧半径
+  \def\tBotLen{7.85}                         % 实测：切线向 M 左下方延伸长度
+  \def\tTopLen{12.10}                        % 实测：切线向 M 右上方延伸长度
+
+  % ---- 导出量（正文：N=(R cos mθ, R sin mθ)，MN ⊥ MT）----
+  \pgfmathsetmacro{\Nx}{\Ox+\R*cos(\mthdeg)} % 公式：定圆上点 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy+\R*sin(\mthdeg)} % 公式：定圆上点 N 纵坐标
+  \pgfmathsetmacro{\angMN}{atan2(\My-\Ny, \Mx-\Nx)} % 公式：法线 NM 方向角（度）
+  \pgfmathsetmacro{\angMT}{\angMN+90}        % 公式：切线 MT 方向角（严格 MN ⊥ MT）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{B}{({\Ox+\R}, \Oy)}                  % 公式：定圆与 x 轴正半轴交点 B(R, 0)
+  \ZXpt{N}{(\Nx, \Ny)}                       % 公式：圆周上点 N(R cos mθ, R sin mθ)
+  \ZXpt{M}{(\Mx, \My)}                       % 实测：曲线上动点 M
+  \ZXpt{Tbot}{({\Mx-\tBotLen*cos(\angMT)}, {\My-\tBotLen*sin(\angMT)})} % 公式：切线 MT 下端点
+  \ZXpt{Ttop}{({\Mx+\tTopLen*cos(\angMT)}, {\My+\tTopLen*sin(\angMT)})} % 公式：切线 MT 上端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（单向箭头，无刻度）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy); % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT); % 实测：y 轴
+  % 2. 定圆 O
+  \draw[zx main] (O) circle (\R);            % 公式：定圆 O（半径 R）
+  % 3. 外摆线示意弧 BM 及上延段（三级偏差裁决前照原图轮廓，在 B 水平相切、在 M 与 MT 严格相切）
+  \draw[zx thick] (B) .. controls (29.20, \Oy) and ({\Mx-1.45*cos(\angMT)}, {\My-1.45*sin(\angMT)}) .. (M)
+                  .. controls ({\Mx+1.25*cos(\angMT)}, {\My+1.25*sin(\angMT)}) and (32.35, 18.25) .. (32.00, 19.75); % 实测：原图曲线弧（过 B、M 且在 M 切于 MT）
+  % 4. 半径 ON、法线 NM、切线 MT
+  \draw[zx main] (O) -- (N);                 % 公式：半径 ON
+  \draw[zx main] (N) -- (M);                 % 公式：法线 NM
+  \draw[zx main] (Tbot) -- (Ttop);           % 公式：切线 MT（严格垂直 NM）
+  % 5. 角弧 mθ（在 O 处，无箭头）
+  \draw[zx thin] ($(O)+(0:\rArc)$) arc[start angle=0, end angle=\mthdeg, radius=\rArc]; % 实测：角 mθ 弧
+
+  % ---- 关键点记号（4 个实心黑点：O, B, N, M）----
+  \foreach \pt in {O, B, N, M} {
+    \node[zx dot] at (\pt) {};               % 原图：O, B, N, M 为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (16.00, 26.55) {$y$};   % 实测：y 轴上端左侧
+  \node[zx label] at (37.80, 11.75) {$x$};   % 实测：x 轴右端下方
+  \node[zx label] at (15.90, 11.75) {$O$};   % 实测：原点 O 左下方
+  \node[zx label] at (25.55, 11.65) {$B$};   % 实测：点 B 左下方
+  \node[zx label] at (26.25, 20.90) {$N$};   % 实测：点 N 上方
+  \node[zx label] at (20.75, 17.65) {$R$};   % 实测：半径 ON 上方
+  \node[zx label] at (22.55, 14.65) {$m\theta$}; % 实测：角 mθ 弧右侧
+  \node[zx label] at (33.50, 15.65) {$M$};   % 实测：点 M 右侧
+  \node[zx label] at (29.75, 8.20) {$T$};    % 实测：切线 T 端右侧
+\end{tikzpicture}

@@ -1,0 +1,110 @@
+%% 图 3.1　《形形色色的曲线》　扫描 PDF p.12 ／ 原书第 4 页
+%% 按 review/插图复刻标准.md（v1.1 路线 A：纯 TikZ 矢量精绘椭圆形纸盒、钢笔套、四孔钮扣与精确焦点反射路径）复刻；复刻卡：review/复刻卡/图3.1.md
+%% 原图裁片 46.40 × 23.28 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (4.2, 0.4) rectangle (41.6, 20.1); % 原图：椭圆形纸盒与钢笔套外接框
+
+  % ---- 参数（椭圆形硬纸盒透视轮廓与盒底内壁椭圆拟合）----
+  \def\Ox{22.850}                                % 拟合：椭圆中心横坐标
+  \def\OyTop{11.450}                         % 拟合：盒口椭圆中心纵坐标
+  \def\Oy{9.300}                                % 拟合：盒底内壁椭圆中心纵坐标
+  \def\hOut{2.650}                           % 拟合：纸盒外壁高
+  \def\rxO{18.150}                             % 拟合：盒口外缘长半轴
+  \def\ryO{7.850}                             % 拟合：盒口外缘短半轴
+  \def\rxI{17.580}                             % 拟合：盒底内壁长半轴
+  \def\ryI{7.480}                             % 拟合：盒底内壁短半轴
+  \def\cfoc{14.150}                               % 拟合：盒底焦点半焦距 c
+  \def\tOcc{8.263}                            % 公式：盒底内壁与盒口内缘交点参数角（度）
+  \def\rxBtn{1.550}                           % 实测：四孔黑钮扣横半轴
+  \def\ryBtn{1.100}                           % 实测：四孔黑钮扣纵半轴
+  \def\xPen{10.350}                          % 实测：反射路径止于钢笔套右侧 x
+  \def\tOne{115.80}                          % 拟合：第 1 反射点 W1 参数角（度）
+  \def\tTwo{90.50}                          % 拟合：第 2 反射点 W2 参数角（度）
+  \def\tThree{68.00}                        % 拟合：第 3 反射点 W3 参数角（度）
+  \def\tFour{51.00}                         % 拟合：第 4 反射点 W4 参数角（度）
+
+  % ---- 关键点（全部由椭圆方程与焦点共线关系严格算出）----
+  \ZXpt{O}{(\Ox, \Oy)}                             % 拟合：盒底椭圆中心 O
+  \ZXpt{F1}{({\Ox-\cfoc}, \Oy)}                  % 公式：左焦点 F1（钢笔套底心）
+  \ZXpt{F2}{({\Ox+\cfoc}, \Oy)}                  % 公式：右焦点 F2（钮扣中心）
+  \pgfmathsetmacro{\WxOne}{\Ox+\rxI*cos(\tOne)} % 公式：W1 横坐标
+  \pgfmathsetmacro{\WyOne}{\Oy+\ryI*sin(\tOne)} % 公式：W1 纵坐标
+  \ZXpt{W1}{(\WxOne, \WyOne)}                 % 公式：第 1 反射点 W1
+  \pgfmathsetmacro{\sBOne}{1/sqrt(((\WxOne-(\Ox+\cfoc))/\rxBtn)^2+((\WyOne-\Oy)/\ryBtn)^2)} % 公式：S1 截断比例
+  \ZXpt{S1}{({\Ox+\cfoc+\sBOne*(\WxOne-(\Ox+\cfoc))}, {\Oy+\sBOne*(\WyOne-\Oy)})} % 公式：入射段 1 起点
+  \pgfmathsetmacro{\sPOne}{(\xPen-\WxOne)/((\Ox-\cfoc)-\WxOne)} % 公式：E1 截断比例
+  \ZXpt{E1}{(\xPen, {\WyOne+\sPOne*(\Oy-\WyOne)})} % 公式：反射段 1 终点
+  \pgfmathsetmacro{\WxTwo}{\Ox+\rxI*cos(\tTwo)} % 公式：W2 横坐标
+  \pgfmathsetmacro{\WyTwo}{\Oy+\ryI*sin(\tTwo)} % 公式：W2 纵坐标
+  \ZXpt{W2}{(\WxTwo, \WyTwo)}                 % 公式：第 2 反射点 W2
+  \pgfmathsetmacro{\sBTwo}{1/sqrt(((\WxTwo-(\Ox+\cfoc))/\rxBtn)^2+((\WyTwo-\Oy)/\ryBtn)^2)} % 公式：S2 截断比例
+  \ZXpt{S2}{({\Ox+\cfoc+\sBTwo*(\WxTwo-(\Ox+\cfoc))}, {\Oy+\sBTwo*(\WyTwo-\Oy)})} % 公式：入射段 2 起点
+  \pgfmathsetmacro{\sPTwo}{(\xPen-\WxTwo)/((\Ox-\cfoc)-\WxTwo)} % 公式：E2 截断比例
+  \ZXpt{E2}{(\xPen, {\WyTwo+\sPTwo*(\Oy-\WyTwo)})} % 公式：反射段 2 终点
+  \pgfmathsetmacro{\WxThree}{\Ox+\rxI*cos(\tThree)} % 公式：W3 横坐标
+  \pgfmathsetmacro{\WyThree}{\Oy+\ryI*sin(\tThree)} % 公式：W3 纵坐标
+  \ZXpt{W3}{(\WxThree, \WyThree)}                 % 公式：第 3 反射点 W3
+  \pgfmathsetmacro{\sBThree}{1/sqrt(((\WxThree-(\Ox+\cfoc))/\rxBtn)^2+((\WyThree-\Oy)/\ryBtn)^2)} % 公式：S3 截断比例
+  \ZXpt{S3}{({\Ox+\cfoc+\sBThree*(\WxThree-(\Ox+\cfoc))}, {\Oy+\sBThree*(\WyThree-\Oy)})} % 公式：入射段 3 起点
+  \pgfmathsetmacro{\sPThree}{(\xPen-\WxThree)/((\Ox-\cfoc)-\WxThree)} % 公式：E3 截断比例
+  \ZXpt{E3}{(\xPen, {\WyThree+\sPThree*(\Oy-\WyThree)})} % 公式：反射段 3 终点
+  \pgfmathsetmacro{\WxFour}{\Ox+\rxI*cos(\tFour)} % 公式：W4 横坐标
+  \pgfmathsetmacro{\WyFour}{\Oy+\ryI*sin(\tFour)} % 公式：W4 纵坐标
+  \ZXpt{W4}{(\WxFour, \WyFour)}                 % 公式：第 4 反射点 W4
+  \pgfmathsetmacro{\sBFour}{1/sqrt(((\WxFour-(\Ox+\cfoc))/\rxBtn)^2+((\WyFour-\Oy)/\ryBtn)^2)} % 公式：S4 截断比例
+  \ZXpt{S4}{({\Ox+\cfoc+\sBFour*(\WxFour-(\Ox+\cfoc))}, {\Oy+\sBFour*(\WyFour-\Oy)})} % 公式：入射段 4 起点
+  \pgfmathsetmacro{\sPFour}{(\xPen-\WxFour)/((\Ox-\cfoc)-\WxFour)} % 公式：E4 截断比例
+  \ZXpt{E4}{(\xPen, {\WyFour+\sPFour*(\Oy-\WyFour)})} % 公式：反射段 4 终点
+
+  % ---- 1. 椭圆形硬纸盒外壁与底边（纯 TikZ 立体透视）----
+  % 外壁左右立边与底部前弧
+  \draw[zx thick] ({\Ox-\rxO}, \OyTop) -- ({\Ox-\rxO}, {\OyTop-\hOut})
+    arc[start angle=180, end angle=360, x radius=\rxO, y radius=\ryO]
+    -- ({\Ox+\rxO}, \OyTop); % 公式：纸盒外壁轮廓
+  % 盒底内壁可见后弧（精确止于与盒口内缘交点 tOcc .. 180-tOcc）
+  \draw[zx thick] ({\Ox+\rxI*cos(\tOcc)}, {\Oy+\ryI*sin(\tOcc)})
+    arc[start angle=\tOcc, end angle={180-\tOcc}, x radius=\rxI, y radius=\ryI]; % 公式：盒底内壁后弧
+  % 盒口外缘与内缘双线（体现硬纸板壁厚）
+  \draw[zx thick] (\Ox, \OyTop) ellipse [x radius=\rxO, y radius=\ryO]; % 拟合：盒口外缘椭圆
+  \draw[zx main]  (\Ox, \OyTop) ellipse [x radius=\rxI, y radius=\ryI]; % 拟合：盒口内缘椭圆
+
+  % ---- 2. 数学层：4 条精确椭圆焦点反射虚线路径与 8 个方向箭头 ----
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.88 with {\arrow{>}}}}] (S1) -- (W1); % 公式：入射段 1
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.82 with {\arrow{>}}}}] (W1) -- (E1); % 公式：反射段 1
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.86 with {\arrow{>}}}}] (S2) -- (W2); % 公式：入射段 2
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.80 with {\arrow{>}}}}] (W2) -- (E2); % 公式：反射段 2
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.84 with {\arrow{>}}}}] (S3) -- (W3); % 公式：入射段 3
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.78 with {\arrow{>}}}}] (W3) -- (E3); % 公式：反射段 3
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.56 with {\arrow{>}}}}] (S4) -- (W4); % 公式：入射段 4
+  \draw[zx main, zx dash, postaction={decorate, decoration={markings, mark=at position 0.78 with {\arrow{>}}}}] (W4) -- (E4); % 公式：反射段 4
+
+  % ---- 3. 右焦点 F2：实心黑四孔钮扣 ----
+  \fill[black] (F2) ellipse [x radius=\rxBtn, y radius=\ryBtn]; % 实测：四孔黑钮扣主体
+  \fill[white] ({\Ox+\cfoc-0.42}, {\Oy+0.26}) circle (0.19);    % 实测：钮扣左上孔
+  \fill[white] ({\Ox+\cfoc+0.36}, {\Oy+0.34}) circle (0.19);    % 实测：钮扣右上孔
+  \fill[white] ({\Ox+\cfoc-0.36}, {\Oy-0.30}) circle (0.19);    % 实测：钮扣左下孔
+  \fill[white] ({\Ox+\cfoc+0.42}, {\Oy-0.22}) circle (0.19);    % 实测：钮扣右下孔
+
+  % ---- 4. 左焦点 F1：竖立带笔夹钢笔盖（白底前景遮挡盒壁后缘；微锥收束圆筒＋弧肩接缝＋扁椭圆帽头＋右侧弧形笔夹）----
+  \begin{scope}[shift={(F1)}]
+    % 钢笔盖主体（微上收圆筒，底面弧形，顶部收束圆肩至帽头下方）
+    \path[fill=white, draw=black, zx thick]
+      (-1.32, -0.45) arc[start angle=180, end angle=360, x radius=1.32, y radius=0.48]
+      -- (1.06, 8.22)
+      .. controls (1.04, 8.72) and (0.78, 8.98) .. (0.00, 9.02)
+      .. controls (-0.78, 8.98) and (-1.04, 8.72) .. (-1.06, 8.22) -- cycle; % 实测：钢笔盖主体微锥收束轮廓
+    % 盖肩单道弧形接缝环（仅一道细缝线，弧线微微下凸）
+    \draw[zx main] (-1.04, 8.28) .. controls (-0.42, 8.12) and (0.42, 8.12) .. (1.04, 8.28); % 实测：笔盖肩部接缝环线
+    % 顶部小扁椭圆帽头细节（紧贴肩顶居中微微凸起）
+    \draw[zx main, fill=white] (0.00, 9.06) ellipse [x radius=0.52, y radius=0.14]; % 实测：笔盖顶部帽头椭圆
+    % 右侧金属笔夹（自帽头右肩顺弧贴出并垂至约 60% 筒高，下端微圆头收口）
+    \path[fill=white, draw=black, zx main]
+      (0.42, 9.06)
+      .. controls (0.98, 9.06) and (1.34, 8.88) .. (1.38, 8.42)
+      -- (1.35, 3.85)
+      .. controls (1.33, 3.55) and (1.14, 3.55) .. (1.12, 3.85)
+      -- (1.14, 8.32)
+      .. controls (1.14, 8.65) and (0.94, 8.85) .. (0.40, 8.88)
+      -- cycle; % 实测：右侧弧肩垂下金属笔夹
+  \end{scope}
+\end{tikzpicture}

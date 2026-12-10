@@ -13,40 +13,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.84, >=Stealth, line cap=round, line join=round]
-    % R = 1.52, r = 0.66, h = 0.40, angle(AON) = 52 deg
-    \def\R{1.52}
-    \def\r{0.66}
-    \def\h{0.40}
-    \def\angAON{52}
-    \pgfmathsetmacro{\tdeg}{\R/\r*\angAON}
-    \pgfmathsetmacro{\alp}{\angAON - \tdeg}
-    \coordinate (O) at (0,0);
-    \coordinate (N) at ({\R*cos(\angAON)}, {\R*sin(\angAON)});
-    \coordinate (O1) at ({(\R-\r)*cos(\angAON)}, {(\R-\r)*sin(\angAON)});
-    \coordinate (M) at ({(\R-\r)*cos(\angAON) + \h*cos(\alp)}, {(\R-\r)*sin(\angAON) + \h*sin(\alp)});
-
-    \draw[->] (-1.70, 0) -- (1.88, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -1.70) -- (0, 1.88) node[left, font=\footnotesize] {$y$};
-
-    \draw[thick] (O) circle (\R);
-    \draw (O1) circle (\r);
-
-    \draw (O) -- (N);
-    \draw (O1) -- (M);
-    \draw[thin] (O1) -- ++(0.72, 0);
-
-    % 角 t 与 角 alpha
-    \draw ($(O1) + (\angAON:0.24)$) arc (\angAON:\alp:0.24);
-    \node[font=\scriptsize] at ($(O1) + (26:0.38)$) {$t$};
-    \draw ($(O1) + (0:0.32)$) arc (0:\alp:0.32);
-    \node[font=\scriptsize] at ($(O1) + ({0.5*\alp}:0.48)$) {$\alpha$};
-
-    \fill (O) circle (1.2pt) node[below left, font=\footnotesize] {$O$};
-    \fill (N) circle (1.2pt) node[above right=-1pt, font=\footnotesize] {$N$};
-    \fill (O1) circle (1.2pt) node[above left=-1pt, font=\footnotesize] {$O_1$};
-    \fill (M) circle (1.3pt) node[right=2pt, font=\footnotesize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig035_1}
   \captionof*{figure}{图\ 35.1}
 \end{minipage}
 \hfill
@@ -81,67 +48,19 @@
   \centering
   \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.08, line cap=round, line join=round]
-      % m = 1/4, R = 1, r = 0.25, h = 0.45 (长幅内摆线)
-      \def\R{1.0}
-      \def\r{0.25}
-      \def\h{0.45}
-      \def\ang{38}
-      \pgfmathsetmacro{\tdeg}{\R/\r*\ang}
-      \pgfmathsetmacro{\alp}{\ang - \tdeg}
-      \draw (0,0) circle (\R);
-      \draw ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) circle (\r);
-      \draw ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) -- ({(\R-\r)*cos(\ang)+\h*cos(\alp)}, {(\R-\r)*sin(\ang)+\h*sin(\alp)});
-      \fill ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) circle (0.9pt);
-      \fill ({(\R-\r)*cos(\ang)+\h*cos(\alp)}, {(\R-\r)*sin(\ang)+\h*sin(\alp)}) circle (1.1pt);
-      \draw[very thick, curveblue, domain=0:1440, samples=260, variable=\s]
-        plot ({(\R-\r)*cos(0.25*\s) + \h*cos(0.75*\s)},
-              {(\R-\r)*sin(0.25*\s) - \h*sin(0.75*\s)});
-    \end{tikzpicture}
+    \input{figures/fig035_2}
     \caption*{图\ 35.2}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.08, line cap=round, line join=round]
-      % m = 1/4, R = 1, r = 0.25, h = 0.25 (内摆线/星形线)
-      \def\R{1.0}
-      \def\r{0.25}
-      \def\h{0.25}
-      \def\ang{38}
-      \pgfmathsetmacro{\tdeg}{\R/\r*\ang}
-      \pgfmathsetmacro{\alp}{\ang - \tdeg}
-      \draw (0,0) circle (\R);
-      \draw ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) circle (\r);
-      \draw ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) -- ({(\R-\r)*cos(\ang)+\h*cos(\alp)}, {(\R-\r)*sin(\ang)+\h*sin(\alp)});
-      \fill ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) circle (0.9pt);
-      \fill ({(\R-\r)*cos(\ang)+\h*cos(\alp)}, {(\R-\r)*sin(\ang)+\h*sin(\alp)}) circle (1.1pt);
-      \draw[very thick, curveblue, domain=0:1440, samples=260, variable=\s]
-        plot ({(\R-\r)*cos(0.25*\s) + \h*cos(0.75*\s)},
-              {(\R-\r)*sin(0.25*\s) - \h*sin(0.75*\s)});
-    \end{tikzpicture}
+    \input{figures/fig035_3}
     \caption*{图\ 35.3}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.08, line cap=round, line join=round]
-      % m = 1/4, R = 1, r = 0.25, h = 0.13 (短幅内摆线)
-      \def\R{1.0}
-      \def\r{0.25}
-      \def\h{0.13}
-      \def\ang{38}
-      \pgfmathsetmacro{\tdeg}{\R/\r*\ang}
-      \pgfmathsetmacro{\alp}{\ang - \tdeg}
-      \draw (0,0) circle (\R);
-      \draw ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) circle (\r);
-      \draw ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) -- ({(\R-\r)*cos(\ang)+\h*cos(\alp)}, {(\R-\r)*sin(\ang)+\h*sin(\alp)});
-      \fill ({(\R-\r)*cos(\ang)}, {(\R-\r)*sin(\ang)}) circle (0.9pt);
-      \fill ({(\R-\r)*cos(\ang)+\h*cos(\alp)}, {(\R-\r)*sin(\ang)+\h*sin(\alp)}) circle (1.1pt);
-      \draw[very thick, curveblue, domain=0:1440, samples=260, variable=\s]
-        plot ({(\R-\r)*cos(0.25*\s) + \h*cos(0.75*\s)},
-              {(\R-\r)*sin(0.25*\s) - \h*sin(0.75*\s)});
-    \end{tikzpicture}
+    \input{figures/fig035_4}
     \caption*{图\ 35.4}
   \end{minipage}
 \end{figure}

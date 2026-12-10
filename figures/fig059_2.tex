@@ -1,0 +1,40 @@
+%% 图 59.2　《形形色色的曲线》　扫描 PDF p.114 ／ 原书第 106 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图59.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 39.9 × 32.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{8.70}                              % 拟合：极点 O 横坐标（与 fit [8.82, 14.75]、a=19.52 兼顾外廓对称微调）
+  \def\Oy{15.10}                             % 实测：极点 O 纵坐标（外圈上下对称中心）
+  \def\a{19.35}                              % 拟合：蜗牛线参数 a（ρ = a sin(θ)/θ，总宽 1.217a=23.55、总高 1.449a=28.04）
+  \def\axR{35.50}                            % 实测：极轴 OP 右端箭头尖端 x
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                           % 拟合：极点 O
+  \ZXpt{V}{({\Ox+\a}, \Oy)}                                      % 公式：曲线与极轴右交点（θ → 0, ρ = a）
+  \ZXpt{Qtop}{(\Ox, {\Oy + 2*\a/pi})}                            % 公式：θ = π/2 处点（ρ = 2a/π，正文第 59 节末段）
+  \ZXpt{Pend}{(\axR, \Oy)}                                       % 实测：极轴 OP 右端
+
+  % ---- 线条 ----
+  % 1. 极轴 OP（自 O 向右延伸，右端单向箭头）
+  \draw[zx main, ->] (O) -- (Pend);                              % 实测：极轴 OP
+  % 2. 蜗牛线 ρ = a sin(θ)/θ（外圈 θ ∈ (-π, π) 及上下各 3 圈内环，即 |θ| ≤ 4π，粗实线）
+  \draw[zx thick, smooth, domain=0.01:3.1416, samples=90, variable=\t]
+    plot ({\Ox + \a*sin(\t r)/\t*cos(\t r)}, {\Oy + \a*sin(\t r)/\t*sin(\t r)});  % 公式：外圈上半支
+  \draw[zx thick, smooth, domain=0.01:3.1416, samples=90, variable=\t]
+    plot ({\Ox + \a*sin(\t r)/\t*cos(\t r)}, {\Oy - \a*sin(\t r)/\t*sin(\t r)});  % 公式：外圈下半支
+  \draw[zx thick] ({\Ox + \a*sin(0.01 r)/0.01*cos(0.01 r)}, {\Oy - \a*sin(0.01 r)/0.01*sin(0.01 r)})
+               -- (V)
+               -- ({\Ox + \a*sin(0.01 r)/0.01*cos(0.01 r)}, {\Oy + \a*sin(0.01 r)/0.01*sin(0.01 r)}); % 公式：衔接右顶点 V
+  \foreach \tA/\tB in {3.1416/6.2832, 6.2832/9.4248, 9.4248/12.5664} {
+    \draw[zx main, smooth, domain=\tA:\tB, samples=70, variable=\t]
+      plot ({\Ox + \a*sin(\t r)/\t*cos(\t r)}, {\Oy + \a*sin(\t r)/\t*sin(\t r)}); % 公式：上方第 1–3 内环
+    \draw[zx main, smooth, domain=\tA:\tB, samples=70, variable=\t]
+      plot ({\Ox + \a*sin(\t r)/\t*cos(\t r)}, {\Oy - \a*sin(\t r)/\t*sin(\t r)}); % 公式：下方第 1–3 内环
+  }
+
+  % ---- 标注（位置照原图实测中心；原图无实心黑点）----
+  \node[zx label] at (4.65, 14.95) {$O$};                        % 实测：极点 O 左侧
+  \node[zx label] at (33.75, 13.20) {$P$};                       % 实测：极轴右端箭头下方
+\end{tikzpicture}

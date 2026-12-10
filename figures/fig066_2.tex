@@ -1,0 +1,59 @@
+%% 图 66.2　《形形色色的曲线》　扫描 PDF p.126 ／ 原书第 118 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图66.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 39.5 × 34.6 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{5.15}                              % 实测：反演极（极点）O 横坐标
+  \def\Oy{13.95}                             % 实测：反演极（极点）O 纵坐标
+  \def\r{8.50}                               % 实测：反形圆 C1 半径（直径 ON = 17.00 mm）
+  \def\a{23.10}                              % 实测：极点 O 到直线 C 距离 OM = a
+  \def\th{28.23}                             % 实测：射线 OA 极角 θ（度；由原图 A 反求）
+  \def\rTh{4.35}                             % 实测：角弧 θ 半径
+
+  % ---- 导出量（正文：直线 C 为 ρ = a/cosθ，其反形圆 C1 为 ρ = (R^2/a)cosθ = 2r cosθ）----
+  \pgfmathsetmacro{\Kx}{\Ox + \r}                                   % 公式：圆心 K 横坐标（ON 中点）
+  \pgfmathsetmacro{\Nx}{\Ox + 2*\r}                                 % 公式：直径端点 N 横坐标
+  \pgfmathsetmacro{\Mx}{\Ox + \a}                                   % 公式：垂足 M 横坐标
+  \pgfmathsetmacro{\rB}{2*\r*cos(\th)}                              % 公式：OB = 2r cosθ
+  \pgfmathsetmacro{\Bx}{\Ox + \rB*cos(\th)}                         % 公式：点 B 横坐标
+  \pgfmathsetmacro{\By}{\Oy + \rB*sin(\th)}                         % 公式：点 B 纵坐标
+  \pgfmathsetmacro{\Ay}{\Oy + \a*tan(\th)}                          % 公式：点 A 纵坐标（A 在直线 x = Mx 上）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：反演极 O
+  \ZXpt{K}{(\Kx, \Oy)}                       % 公式：圆 C1 圆心（原图无字母、有实心黑点）
+  \ZXpt{N}{(\Nx, \Oy)}                       % 公式：圆 C1 直径右端点 N
+  \ZXpt{M}{(\Mx, \Oy)}                       % 公式：垂足 M（OM = a）
+  \ZXpt{B}{(\Bx, \By)}                       % 公式：射线 OA 与圆 C1 交点 B
+  \ZXpt{A}{(\Mx, \Ay)}                       % 公式：射线 OA 与直线 C 交点 A
+
+  % ---- 线条 ----
+  % 1. 极轴（右端 1 个箭头）与线段 OA
+  \draw[zx main, ->] (O) -- (35.05, \Oy);                           % 实测：极轴（止于右端箭头）
+  \draw[zx main] (O) -- (A);                                        % 公式：射线线段 OA（过 B）
+  % 2. 角弧 θ（无箭头）
+  \draw[zx thin] ($(O)+(0:\rTh)$) arc[start angle=0, end angle=\th, radius=\rTh]; % 实测：角弧 θ
+  % 3. 圆 C1（粗实线）与直线 C（粗实线）
+  \draw[zx thick] (K) circle (\r);                                  % 公式：反形圆 C1（过 O、直径 ON）
+  \draw[zx thick] (\Mx, 1.40) -- (\Mx, 31.10);                      % 实测：直线 C 起止纵坐标
+
+  % ---- 关键点记号（原图 O、圆心、N、M、B、A 共 6 个实心黑点）----
+  \node[zx dot] at (O) {};                   % 原图：实心黑点 O
+  \node[zx dot] at (K) {};                   % 原图：圆 C1 圆心实心黑点
+  \node[zx dot] at (N) {};                   % 原图：实心黑点 N
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (B) {};                   % 原图：实心黑点 B
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (3.10, 14.00) {$O$};    % 实测：点 O 标
+  \node[zx label] at (10.85, 15.65) {$\theta$}; % 实测：角 θ 标
+  \node[zx label] at (18.30, 23.30) {$B$};   % 实测：点 B 标
+  \node[zx label] at (30.25, 26.35) {$A$};   % 实测：点 A 标
+  \node[zx label] at (23.45, 12.10) {$N$};   % 实测：点 N 标
+  \node[zx label] at (30.00, 12.10) {$M$};   % 实测：点 M 标
+  \node[zx label] at (19.45, 5.45) {$C_1$};  % 实测：圆 C1 标
+  \node[zx label] at (29.85, 4.10) {$C$};    % 实测：直线 C 标
+\end{tikzpicture}

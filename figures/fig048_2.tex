@@ -1,0 +1,113 @@
+%% 图 48.2　《形形色色的曲线》　扫描 PDF p.91 ／ 原书第 83 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图48.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 25.9 × 44.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ocx{13.72}                            % 实测：凸轮轮毂圆心 Oc 横坐标
+  \def\Ocy{17.22}                            % 实测：凸轮轮毂圆心 Oc 纵坐标
+  \def\Rout{5.58}                            % 实测：凸轮轮毂外圆半径
+  \def\Rin{3.22}                             % 实测：凸轮轴孔内圆半径
+  \def\a{5.05}                               % 拟合：鹦鹉嘴外凸圆渐伸线基圆半径 a
+  \def\yStep{31.05}                          % 实测：捣杆台阶底面纵坐标
+  \def\rodL{6.10}                            % 实测：垂直捣杆左边界 x
+  \def\rodR{10.60}                           % 实测：垂直捣杆右边界 x
+  \def\rodTop{41.30}                         % 实测：捣杆顶部断口基线 y
+  \def\rodBot{3.10}                          % 实测：捣杆底部断口基线 y
+  \def\stepL{4.55}                           % 实测：台阶筒身左边界 x
+  \def\stepR{12.60}                          % 实测：台阶筒身右边界 x
+  \def\flangeR{0.68}                         % 实测：台阶上下凸缘圆弧半径（半厚）
+  \def\flangeL{4.25}                         % 实测：台阶凸缘左侧圆心 x
+  \def\flangeX{12.75}                        % 实测：台阶凸缘右侧圆心 x
+  \def\yFlangeT{39.15}                       % 实测：上凸缘中心 y
+  \def\yFlangeB{31.73}                       % 实测：下凸缘中心 y（底面 yFlangeB - flangeR = 31.05）
+  \def\phiStart{26.9}                        % 公式：渐伸线与轮毂外圆交点展开角（度，a*sqrt(1+phi^2)=Rout）
+  \def\phiEnd{159.0}                         % 实测：渐伸线至鹦鹉嘴尖端的终止展开角（度）
+  \def\yRodHitUp{28.20}                      % 实测：捣杆右边线与上叶内凹线交点 y
+  \def\yRodHitLo{6.25}                       % 实测：捣杆右边线与下叶外凸渐伸线交点 y
+
+  % ---- 导出量（正文：台阶底面垂直于捣杆中心线，并与凸轮渐伸线相切）----
+  \pgfmathsetmacro{\phiTopRad}{(\yStep-\Ocy)/\a}               % 公式：水平切点处渐伸线参数 φ_top（弧度）
+  \pgfmathsetmacro{\thZeroDeg}{180-\phiTopRad*180/pi}          % 公式：渐伸线起始方位角 θ_0（度）
+  \pgfmathsetmacro{\yHubRod}{\Ocy+sqrt(\Rout*\Rout-(\rodR-\Ocx)*(\rodR-\Ocx))} % 公式：捣杆右边线与轮毂外圆上交点 y
+  \pgfmathsetmacro{\Tux}{\Ocx+\a*(cos(\thZeroDeg+\phiEnd)+(\phiEnd*pi/180)*sin(\thZeroDeg+\phiEnd))} % 公式：上叶尖端 T1 x
+  \pgfmathsetmacro{\Tuy}{\Ocy+\a*(sin(\thZeroDeg+\phiEnd)-(\phiEnd*pi/180)*cos(\thZeroDeg+\phiEnd))} % 公式：上叶尖端 T1 y
+  \pgfmathsetmacro{\Tdx}{2*\Ocx-\Tux}                          % 公式：下叶尖端 T2 x（关于 Oc 中心对称）
+  \pgfmathsetmacro{\Tdy}{2*\Ocy-\Tuy}                          % 公式：下叶尖端 T2 y（关于 Oc 中心对称）
+  \pgfmathsetmacro{\KtopX}{\Ocx-\a}                            % 公式：渐伸线与台阶底面水平切点 Ktop x
+  \pgfmathsetmacro{\rodMid}{0.5*(\rodL+\rodR)}                 % 公式：捣杆中心线 x
+
+  % ---- 关键点 ----
+  \ZXpt{Oc}{(\Ocx, \Ocy)}                    % 实测：凸轮轮毂中心 Oc
+  \ZXpt{HubR}{({\Ocx+\Rout}, \Ocy)}          % 公式：轮毂外圆右端点
+  \ZXpt{InR}{({\Ocx+\Rin}, \Ocy)}            % 公式：轮毂内圆右端点
+  \ZXpt{Ktop}{(\KtopX, \yStep)}              % 公式：上叶渐伸线与台阶底面水平切点
+  \ZXpt{StepBL}{(\flangeL, \yStep)}          % 实测：台阶底面左平段端点
+  \ZXpt{StepBR}{(\flangeX, \yStep)}          % 实测：台阶底面右平段端点
+  \ZXpt{RodTopC}{(\rodMid, \rodTop)}         % 公式：捣杆中心线上端
+  \ZXpt{RodBotC}{(\rodMid, \rodBot)}         % 公式：捣杆中心线下端
+  \ZXpt{T1}{(\Tux, \Tuy)}                    % 公式：上叶鹦鹉嘴尖端
+  \ZXpt{T2}{(\Tdx, \Tdy)}                    % 公式：下叶鹦鹉嘴尖端
+
+  % ---- 1. 捣杆（实线与被遮挡虚线分段）----
+  % 左边界：顶部实线、台阶内虚线、台阶下至底端实线
+  \draw[zx thick] (\rodL, \rodTop) -- (\rodL, {\yFlangeT+\flangeR}); % 实测：捣杆左上实线
+  \draw[zx main, zx dash] (\rodL, {\yFlangeT+\flangeR}) -- (\rodL, \yStep); % 实测：捣杆左线穿过台阶虚线
+  \draw[zx thick] (\rodL, \yStep) -- (\rodL, \rodBot);               % 实测：捣杆左下实线
+  % 右边界：顶部实线、台阶及上叶遮挡虚线、中段露出实线、轮毂及下叶遮挡虚线、底部露出实线
+  \draw[zx thick] (\rodR, \rodTop) -- (\rodR, {\yFlangeT+\flangeR}); % 实测：捣杆右上实线
+  \draw[zx main, zx dash] (\rodR, {\yFlangeT+\flangeR}) -- (\rodR, \yRodHitUp); % 实测：台阶与上叶内虚线
+  \draw[zx thick] (\rodR, \yRodHitUp) -- (\rodR, \yHubRod);          % 实测：上叶与轮毂间露出实线
+  \draw[zx main, zx dash] (\rodR, \yHubRod) -- (\rodR, \yRodHitLo);  % 实测：轮毂与下叶内虚线
+  \draw[zx thick] (\rodR, \yRodHitLo) -- (\rodR, \rodBot);           % 实测：下叶至底端露出实线
+  % 捣杆顶部圆柱断裂线
+  \draw[zx thick] (\rodL, \rodTop) .. controls (6.80, 42.05) and (7.80, 41.75) .. (8.60, 41.15)
+                  .. controls (9.35, 40.65) and (10.10, 40.90) .. (\rodR, \rodTop); % 实测：顶部断裂线下波
+  \draw[zx thick] (8.60, 41.15) .. controls (9.20, 41.75) and (10.10, 41.80) .. (\rodR, \rodTop); % 实测：顶部断裂线右闭环
+  % 捣杆底部圆柱断裂线
+  \draw[zx thick] (\rodL, \rodBot) .. controls (6.85, 3.65) and (7.85, 3.55) .. (8.65, 3.05)
+                  .. controls (9.35, 2.55) and (10.10, 2.55) .. (\rodR, \rodBot); % 实测：底部断裂线主波
+  \draw[zx thick] (\rodL, \rodBot) .. controls (6.80, 2.45) and (7.85, 2.55) .. (8.65, 3.05); % 实测：底部左闭环
+  \draw[zx thick] (8.65, 3.05) .. controls (9.35, 3.45) and (10.05, 3.45) .. (\rodR, \rodBot); % 实测：底部右闭环
+
+  % ---- 2. 固定在捣杆上的台阶（带上下圆弧凸缘的套筒）----
+  \draw[zx thick] (\stepL, {\yFlangeB+\flangeR}) -- (\stepL, {\yFlangeT-\flangeR}); % 实测：台阶筒身左壁
+  \draw[zx thick] (\stepR, {\yFlangeB+\flangeR}) -- (\stepR, {\yFlangeT-\flangeR}); % 实测：台阶筒身右壁
+  % 上凸缘胶囊轮廓
+  \draw[zx thick] (\flangeL, {\yFlangeT+\flangeR}) -- (\flangeX, {\yFlangeT+\flangeR})
+                  arc[start angle=90, end angle=-90, radius=\flangeR]
+                  -- (\flangeL, {\yFlangeT-\flangeR})
+                  arc[start angle=270, end angle=90, radius=\flangeR] -- cycle; % 实测：上凸缘
+  % 下凸缘胶囊轮廓（底面 y = yStep）
+  \draw[zx thick] (\flangeL, {\yFlangeB+\flangeR}) -- (\flangeX, {\yFlangeB+\flangeR})
+                  arc[start angle=90, end angle=-90, radius=\flangeR]
+                  -- (\flangeL, \yStep)
+                  arc[start angle=270, end angle=90, radius=\flangeR] -- cycle; % 实测：下凸缘
+
+  % ---- 3. 双叶“鹦鹉嘴”渐伸线凸轮（关于 Oc 中心对称 180°）----
+  % 上叶外凸轮廓（圆的渐伸线，与台阶底面在 Ktop 处水平相切）
+  \draw[zx thick, smooth, domain=\phiStart:\phiEnd, samples=60, variable=\t]
+    plot ({\Ocx + \a*(cos(\thZeroDeg+\t) + (\t*pi/180)*sin(\thZeroDeg+\t))},
+          {\Ocy + \a*(sin(\thZeroDeg+\t) - (\t*pi/180)*cos(\thZeroDeg+\t))}); % 公式：上叶圆渐伸线
+  % 上叶内凹轮廓与中间加强筋
+  \draw[zx thick] (T1) .. controls (10.50, 29.00) and (12.15, 25.80) ..
+                  ({\Ocx+\Rout*cos(109)}, {\Ocy+\Rout*sin(109)}); % 实测：上叶内凹弧
+  \draw[zx main]  (10.30, 28.75) .. controls (13.25, 28.05) and (15.35, 25.60) ..
+                  ({\Ocx+\Rout*cos(72)}, {\Ocy+\Rout*sin(72)});   % 实测：上叶加强筋弧
+  % 下叶外凸轮廓（上叶渐伸线关于 Oc 旋转 180°）
+  \draw[zx thick, smooth, domain=\phiStart:\phiEnd, samples=60, variable=\t]
+    plot ({\Ocx - \a*(cos(\thZeroDeg+\t) + (\t*pi/180)*sin(\thZeroDeg+\t))},
+          {\Ocy - \a*(sin(\thZeroDeg+\t) - (\t*pi/180)*cos(\thZeroDeg+\t))}); % 公式：下叶圆渐伸线
+  % 下叶内凹轮廓与中间加强筋（关于 Oc 中心对称）
+  \draw[zx thick] (T2) .. controls ({2*\Ocx-10.50}, {2*\Ocy-29.00}) and ({2*\Ocx-12.15}, {2*\Ocy-25.80}) ..
+                  ({\Ocx+\Rout*cos(289)}, {\Ocy+\Rout*sin(289)}); % 公式：下叶内凹弧（中心对称）
+  \draw[zx main]  ({2*\Ocx-10.30}, {2*\Ocy-28.75}) .. controls ({2*\Ocx-13.25}, {2*\Ocy-28.05}) and ({2*\Ocx-15.35}, {2*\Ocy-25.60}) ..
+                  ({\Ocx+\Rout*cos(252)}, {\Ocy+\Rout*sin(252)}); % 公式：下叶加强筋弧（中心对称）
+
+  % ---- 4. 凸轮轮毂（双同心圆）与十字中心点划线 ----
+  \draw[zx thick] (Oc) circle (\Rout);       % 实测：轮毂外圆
+  \draw[zx thick] (Oc) circle (\Rin);        % 实测：轴孔内圆
+  \draw[zx thin, dash dot] (7.05, \Ocy) -- (21.30, \Ocy); % 实测：水平中心点划线
+  \draw[zx thin, dash dot] (\Ocx, 10.45) -- (\Ocx, 24.45); % 实测：竖直中心点划线
+\end{tikzpicture}

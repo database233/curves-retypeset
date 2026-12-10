@@ -1,0 +1,42 @@
+%% 图 26.1　《形形色色的曲线》　扫描 PDF p.48 ／ 原书第 40 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图26.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 44.0 × 27.7 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{8.78}                              % 实测：原点 O 横坐标（y 轴中心 x=8.81 与 O 空心圆心 8.75 联合取）
+  \def\Oy{6.82}                              % 实测：原点 O 纵坐标（x 轴中心 y=6.82）
+  \def\a{13.45}                              % 实测：半扇车门长 a = OA = AB = AC（由 B、C 实测联合定）
+  \def\ang{21.2}                             % 实测：门扇 OA 与 x 轴倾角（度，由 C 截距 9.73 mm 反求）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                               % 实测：门轴（坐标原点）O
+  \ZXpt{A}{({\Ox + \a*cos(\ang)}, {\Oy + \a*sin(\ang)})}             % 公式：铰链连接点 A(a cos θ, a sin θ)
+  \ZXpt{B}{({\Ox + 2*\a*cos(\ang)}, \Oy)}                            % 公式：滑槽端 B(2a cos θ, 0)
+  \ZXpt{C}{(\Ox, {\Oy + 2*\a*sin(\ang)})}                            % 公式：BA 延长线与 y 轴交点 C(0, 2a sin θ)
+
+  % ---- 线条 ----
+  % 坐标轴 x, y（带箭头，无刻度）
+  \draw[zx main, ->] (4.32, \Oy) -- (39.54, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.10) -- (\Ox, 24.30);        % 实测：y 轴上下端点
+
+  % 折迭式车门 O-A-B 与延长虚线 A-C
+  \draw[zx thick] (O) -- (A) -- (B);                     % 公式：半扇车门 OA 与 AB
+  \draw[zx main, zx dash] (A) -- (C);                    % 公式：BA 延长线 AC 交 y 轴于 C
+
+  % ---- 点记号（O, A, B 为空心小圆圈；C 无圈）----
+  \node[zx odot, minimum size=0.80mm] at (O) {};         % 原图：门轴 O 为空心圆圈
+  \node[zx odot, minimum size=0.80mm] at (A) {};         % 原图：铰链 A 为空心圆圈
+  \node[zx odot, minimum size=0.80mm] at (B) {};         % 原图：滑槽端 B 为空心圆圈
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (7.55, 22.94) {$y$};                % 实测：y 轴箭头左侧
+  \node[zx label] at (7.20, 16.62) {$C$};                % 实测：点 C 左侧
+  \node[zx label] at (21.04, 13.62) {$A$};               % 实测：点 A 上方
+  \node[zx label] at (14.11, 10.65) {$a$};               % 实测：线段 OA 上方
+  \node[zx label] at (27.44, 10.66) {$a$};               % 实测：线段 AB 上方
+  \node[zx label] at (7.28, 5.23) {$O$};                 % 实测：原点 O 左下方
+  \node[zx label] at (34.01, 4.59) {$B$};                % 实测：点 B 下方
+  \node[zx label] at (38.41, 4.75) {$x$};                % 实测：x 轴箭头下方（微避箭头翼掩膜）
+\end{tikzpicture}

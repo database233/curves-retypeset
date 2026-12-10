@@ -26,51 +26,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
-    \def\a{1.65}
-    \def\th{33}
-    \pgfmathsetmacro{\Bx}{\a}
-    \pgfmathsetmacro{\By}{\a*tan(\th)}
-    \pgfmathsetmacro{\Cx}{\a*cos(\th)*cos(\th)}
-    \pgfmathsetmacro{\Cy}{\a*sin(\th)*cos(\th)}
-    \pgfmathsetmacro{\Mx}{\a*sin(\th)*sin(\th)}
-    \pgfmathsetmacro{\My}{\a*sin(\th)*sin(\th)*tan(\th)}
-
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\a, 0);
-    \coordinate (B) at (\Bx, \By);
-    \coordinate (C) at (\Cx, \Cy);
-    \coordinate (M) at (\Mx, \My);
-
-    % 坐标轴与渐近线 l
-    \draw[->] (-0.35, 0) -- (2.05, 0) node[below, font=\scriptsize] {$x$};
-    \draw[->] (0, -1.55) -- (0, 1.55) node[left, font=\scriptsize] {$y$};
-    \draw (\a, -1.45) -- (\a, 1.45);
-    \node[right, font=\scriptsize] at (\a, -1.25) {$l$};
-
-    % 定圆
-    \draw ({0.5*\a}, 0) circle ({0.5*\a});
-
-    % 蔓叶线 y^2 = x^3/(a-x) 参数化: x = a t^2/(1+t^2), y = a t^3/(1+t^2)
-    \draw[very thick, curveblue, domain=-1.32:1.32, samples=120, variable=\t]
-      plot ({\a*\t*\t/(1+\t*\t)}, {\a*\t*\t*\t/(1+\t*\t)});
-
-    % 射线 OB 与垂线 AC
-    \draw (O) -- ({1.12*\Bx}, {1.12*\By});
-    \draw[densely dashed] (A) -- (C);
-
-    % 角度 theta 与长度 a
-    \draw (0.38, 0) arc (0:\th:0.38);
-    \node[font=\scriptsize] at ({0.5*\th}:0.53) {$\theta$};
-    \node[below, font=\scriptsize] at ({0.5*\a}, 0) {$a$};
-
-    % 关键点
-    \fill (O) circle (1.1pt) node[below left=-1pt, font=\scriptsize] {$O$};
-    \fill (A) circle (1.1pt) node[below right=-1pt, font=\scriptsize] {$A$};
-    \fill (B) circle (1.1pt) node[right, font=\scriptsize] {$B$};
-    \fill (C) circle (1.1pt) node[above left=-1pt, font=\scriptsize] {$C$};
-    \fill (M) circle (1.1pt) node[above left=-1pt, font=\scriptsize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig061_1.tex}
   \captionof*{figure}{图\ 61.1}
 \end{minipage}
 
@@ -96,58 +52,7 @@
 \begin{wrapfigure}[11]{l}{0.41\textwidth}
   \centering
   \vspace{-4pt}
-  \begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
-    \def\R{1.10}
-    \def\alp{34}
-    \pgfmathsetmacro{\Px}{-\R*sin(\alp)}
-    \pgfmathsetmacro{\Py}{\R*cos(\alp)}
-    \pgfmathsetmacro{\Nx}{\R*sin(\alp)}
-    \pgfmathsetmacro{\Ny}{\R*cos(\alp)}
-    \pgfmathsetmacro{\Kx}{\R}
-    \pgfmathsetmacro{\Ky}{2*\R*cos(\alp)/(1+sin(\alp))}
-    \pgfmathsetmacro{\Mx}{-\R*sin(\alp)}
-    \pgfmathsetmacro{\My}{\R*(1-sin(\alp))*cos(\alp)/(1+sin(\alp))}
-
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (-\R, 0);
-    \coordinate (B) at (\R, 0);
-    \coordinate (C) at (0, \R);
-    \coordinate (D) at (0, -\R);
-    \coordinate (P) at (\Px, \Py);
-    \coordinate (N) at (\Nx, \Ny);
-    \coordinate (S) at (\Px, 0);
-    \coordinate (Q) at (\Nx, 0);
-    \coordinate (K) at (\Kx, \Ky);
-    \coordinate (M) at (\Mx, \My);
-
-    % 定圆及直径 AB, CD
-    \draw (O) circle (\R);
-    \draw (A) -- (B);
-    \draw (C) -- (D);
-
-    % 辅助线段 PS, NQ, BK, AK
-    \draw (P) -- (S);
-    \draw (N) -- (Q);
-    \draw (B) -- (K);
-    \draw (A) -- (K);
-
-    % 圆内蔓叶线弧 CMAD
-    \draw[very thick, curveblue, domain=-1:1, samples=90, variable=\t]
-      plot ({-\R + 2*\R*\t*\t/(1+\t*\t)}, {2*\R*\t*\t*\t/(1+\t*\t)});
-
-    % 关键点与标注
-    \fill (O) circle (1.0pt) node[below left=-1pt, font=\scriptsize] {$O$};
-    \fill (A) circle (1.0pt) node[left, font=\scriptsize] {$A$};
-    \fill (B) circle (1.0pt) node[right, font=\scriptsize] {$B$};
-    \fill (C) circle (1.0pt) node[above, font=\scriptsize] {$C$};
-    \fill (D) circle (1.0pt) node[below, font=\scriptsize] {$D$};
-    \fill (P) circle (1.0pt) node[above left=-1pt, font=\scriptsize] {$P$};
-    \fill (N) circle (1.0pt) node[above=1pt, font=\scriptsize] {$N$};
-    \fill (S) circle (1.0pt) node[below right=-1pt, font=\scriptsize] {$S$};
-    \fill (Q) circle (1.0pt) node[below=-1pt, font=\scriptsize] {$Q$};
-    \fill (K) circle (1.0pt) node[above right=-1pt, font=\scriptsize] {$K$};
-    \fill (M) circle (1.0pt) node[above left=-1pt, font=\scriptsize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig061_2.tex}
   \caption*{图\ 61.2}
 \end{wrapfigure}
 
@@ -158,12 +63,7 @@
 \begin{wrapfigure}[9]{r}{0.36\textwidth}
   \centering
   \vspace{-4pt}
-  \begin{tikzpicture}[scale=0.95, line cap=round, line join=round]
-    \def\R{0.98}
-    \draw[very thick, curveblue, domain=-1:1, samples=80, variable=\t]
-      plot ({-\R + 2*\R*\t*\t/(1+\t*\t)}, {2*\R*\t*\t*\t/(1+\t*\t)})
-      arc (90:-90:\R);
-  \end{tikzpicture}
+  \input{figures/fig061_3.tex}
   \caption*{图\ 61.3}
 \end{wrapfigure}
 

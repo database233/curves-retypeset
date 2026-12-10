@@ -11,43 +11,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
-    % R = 1.10, r = 0.68, h = 0.45, angle(AON) = 48 deg
-    \def\R{1.10}
-    \def\r{0.68}
-    \def\h{0.45}
-    \def\angAON{48}
-    \pgfmathsetmacro{\tdeg}{\R/\r*\angAON}
-    \pgfmathsetmacro{\alp}{\angAON - 180 + \tdeg}
-    \coordinate (O) at (0,0);
-    \coordinate (N) at ({\R*cos(\angAON)}, {\R*sin(\angAON)});
-    \coordinate (O1) at ({(\R+\r)*cos(\angAON)}, {(\R+\r)*sin(\angAON)});
-    \coordinate (M) at ({(\R+\r)*cos(\angAON) + \h*cos(\alp)}, {(\R+\r)*sin(\angAON) + \h*sin(\alp)});
-
-    \draw[->] (-1.35, 0) -- (2.15, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -1.35) -- (0, 2.20) node[left, font=\footnotesize] {$y$};
-
-    % 定圆 O 与当前动圆 O1（忠实原书，不画多余初始虚线圆）
-    \draw[thick] (O) circle (\R);
-    \draw (O1) circle (\r);
-
-    % 连线与半径标示（R 严谨标于 ON 中点，r 指向左上方空旷区）
-    \draw (O) -- (N) node[midway, above left=-1pt, font=\scriptsize] {$R$};
-    \draw (N) -- (O1);
-    \draw (O1) -- (M);
-    \draw[thin] (O1) -- ++(0.76, 0);
-    \draw (O1) -- ($(O1) + (145:\r)$) node[midway, below left=-1pt, font=\scriptsize] {$r$};
-
-    % 角 t 与 角 alpha
-    \draw ($(O1) + ({\angAON-180}:0.24)$) arc ({\angAON-180}:\alp:0.24);
-    \node[font=\scriptsize] at ($(O1) + ({0.5*(\angAON-180+\alp)}:0.38)$) {$t$};
-    \draw ($(O1) + (0:0.30)$) arc (0:\alp:0.30);
-    \node[font=\scriptsize] at ($(O1) + ({0.5*\alp}:0.46)$) {$\alpha$};
-
-    \fill (O) circle (1.3pt) node[below left, font=\footnotesize] {$O$};
-    \fill (O1) circle (1.3pt) node[above=1pt, font=\footnotesize] {$O_1$};
-    \fill (M) circle (1.4pt) node[below right=2.5pt, font=\footnotesize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig034_1}
   \captionof*{figure}{图\ 34.1}
 \end{minipage}
 \hfill
@@ -77,67 +41,19 @@
   \centering
   \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.72, line cap=round, line join=round]
-      % m = 1/4, R = 1, r = 0.25, h = 0.42 (长幅外摆线)
-      \def\R{1.0}
-      \def\r{0.25}
-      \def\h{0.42}
-      \def\ang{28}
-      \pgfmathsetmacro{\tdeg}{\R/\r*\ang}
-      \pgfmathsetmacro{\alp}{\ang - 180 + \tdeg}
-      \draw (0,0) circle (\R);
-      \draw ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) circle (\r);
-      \draw ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) -- ({(\R+\r)*cos(\ang)+\h*cos(\alp)}, {(\R+\r)*sin(\ang)+\h*sin(\alp)});
-      \fill ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) circle (0.9pt);
-      \fill ({(\R+\r)*cos(\ang)+\h*cos(\alp)}, {(\R+\r)*sin(\ang)+\h*sin(\alp)}) circle (1.3pt);
-      \draw[very thick, curveblue, domain=0:1440, samples=260, variable=\s]
-        plot ({(\R+\r)*cos(0.25*\s) - \h*cos(1.25*\s)},
-              {(\R+\r)*sin(0.25*\s) - \h*sin(1.25*\s)});
-    \end{tikzpicture}
+    \input{figures/fig034_2}
     \caption*{图\ 34.2}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.72, line cap=round, line join=round]
-      % m = 1/4, R = 1, r = 0.25, h = 0.25 (外摆线)
-      \def\R{1.0}
-      \def\r{0.25}
-      \def\h{0.25}
-      \def\ang{28}
-      \pgfmathsetmacro{\tdeg}{\R/\r*\ang}
-      \pgfmathsetmacro{\alp}{\ang - 180 + \tdeg}
-      \draw (0,0) circle (\R);
-      \draw ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) circle (\r);
-      \draw ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) -- ({(\R+\r)*cos(\ang)+\h*cos(\alp)}, {(\R+\r)*sin(\ang)+\h*sin(\alp)});
-      \fill ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) circle (0.9pt);
-      \fill ({(\R+\r)*cos(\ang)+\h*cos(\alp)}, {(\R+\r)*sin(\ang)+\h*sin(\alp)}) circle (1.3pt);
-      \draw[very thick, curveblue, domain=0:1440, samples=260, variable=\s]
-        plot ({(\R+\r)*cos(0.25*\s) - \h*cos(1.25*\s)},
-              {(\R+\r)*sin(0.25*\s) - \h*sin(1.25*\s)});
-    \end{tikzpicture}
+    \input{figures/fig034_3}
     \caption*{图\ 34.3}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.32\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.72, line cap=round, line join=round]
-      % m = 1/4, R = 1, r = 0.25, h = 0.14 (短幅外摆线)
-      \def\R{1.0}
-      \def\r{0.25}
-      \def\h{0.14}
-      \def\ang{28}
-      \pgfmathsetmacro{\tdeg}{\R/\r*\ang}
-      \pgfmathsetmacro{\alp}{\ang - 180 + \tdeg}
-      \draw (0,0) circle (\R);
-      \draw ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) circle (\r);
-      \draw ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) -- ({(\R+\r)*cos(\ang)+\h*cos(\alp)}, {(\R+\r)*sin(\ang)+\h*sin(\alp)});
-      \fill ({(\R+\r)*cos(\ang)}, {(\R+\r)*sin(\ang)}) circle (0.9pt);
-      \fill ({(\R+\r)*cos(\ang)+\h*cos(\alp)}, {(\R+\r)*sin(\ang)+\h*sin(\alp)}) circle (1.3pt);
-      \draw[very thick, curveblue, domain=0:1440, samples=260, variable=\s]
-        plot ({(\R+\r)*cos(0.25*\s) - \h*cos(1.25*\s)},
-              {(\R+\r)*sin(0.25*\s) - \h*sin(1.25*\s)});
-    \end{tikzpicture}
+    \input{figures/fig034_4}
     \caption*{图\ 34.4}
   \end{minipage}
 \end{figure}
@@ -157,40 +73,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.80, >=Stealth, line cap=round, line join=round]
-    % R = 1.15, r = 0.55, h = 0.34, angle(AON) = 45 deg
-    \def\R{1.15}
-    \def\r{0.55}
-    \def\h{0.34}
-    \def\angAON{45}
-    \pgfmathsetmacro{\tdeg}{\R/\r*\angAON}
-    \pgfmathsetmacro{\alp}{\angAON - 180 + \tdeg}
-    \pgfmathsetmacro{\bet}{\angAON + \tdeg}
-    \coordinate (O) at (0,0);
-    \coordinate (O1) at ({(\R+\r)*cos(\angAON)}, {(\R+\r)*sin(\angAON)});
-    \coordinate (M) at ({(\R+\r)*cos(\angAON) + \h*cos(\alp)}, {(\R+\r)*sin(\angAON) + \h*sin(\alp)});
-    \coordinate (W) at ({(\R+\r)*cos(\angAON) + \h*cos(\bet)}, {(\R+\r)*sin(\angAON) + \h*sin(\bet)});
-
-    \draw[->] (-1.30, 0) -- (2.40, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -1.30) -- (0, 2.00) node[left, font=\footnotesize] {$y$};
-
-    \draw[thick] (O) circle (\R);
-    \draw (O1) circle (\r);
-    \draw (O) -- (O1);
-    \draw (M) -- (W);
-    \draw[thin] (O1) -- ++(0.68, 0);
-
-    % 角 t 与 角 beta
-    \draw ($(O1) + ({\angAON-180}:0.20)$) arc ({\angAON-180}:\alp:0.20);
-    \node[font=\scriptsize] at ($(O1) + ({0.5*(\angAON-180+\alp)}:0.32)$) {$t$};
-    \draw ($(O1) + (0:0.25)$) arc (0:\bet:0.25);
-    \node[font=\scriptsize] at ($(O1) + ({0.5*\bet}:0.38)$) {$\beta$};
-
-    \fill (O) circle (1.2pt) node[below left, font=\footnotesize] {$O$};
-    \fill (O1) circle (1.2pt) node[left=1pt, font=\footnotesize] {$O_1$};
-    \fill (M) circle (1.2pt) node[below, font=\footnotesize] {$M$};
-    \fill (W) circle (1.3pt) node[above left=-1pt, font=\footnotesize] {$W$};
-  \end{tikzpicture}
+  \input{figures/fig034_5}
   \captionof*{figure}{图\ 34.5}
 \end{minipage}
 

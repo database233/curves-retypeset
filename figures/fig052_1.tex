@@ -1,0 +1,49 @@
+%% 图 52.1　《形形色色的曲线》　扫描 PDF p.99 ／ 原书第 91 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图52.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 37.9 × 34.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{18.69}                             % 实测：内圆柱截面圆心 O 横坐标
+  \def\Oy{15.96}                             % 实测：内圆柱截面圆心 O 纵坐标
+  \def\r{7.00}                               % 实测：内圆柱截面圆半径 r
+  \def\nBlades{40}                           % 实测：原图圆周矽钢片总数 n = 40
+  \def\dAng{9.0}                             % 公式：单片所占圆心角 360 / 40 = 9°
+  \def\angZero{0.5}                          % 拟合：初始相位角 α_0（度）
+  \def\phiMax{104.5}                         % 拟合：每片渐伸线外端最大展开角 φ_max（度，对应外径约 14.56 mm）
+
+  % ---- 导出量 ----
+  \pgfmathsetmacro{\phiIn}{\phiMax-\dAng}    % 公式：相邻渐伸线在公法线端面处的展开角 φ_max - Δα（度）
+  \pgfmathsetmacro{\Rtip}{\r*sqrt(1+(\phiMax*pi/180)^2)} % 公式：锯齿外尖端半径 r*sqrt(1+φ_max^2)
+  \pgfmathsetmacro{\Rval}{\r*sqrt(1+(\phiIn*pi/180)^2)}  % 公式：锯齿凹谷半径 r*sqrt(1+(φ_max-Δα)^2)
+  \pgfmathsetmacro{\phiRad}{\phiMax*pi/180}  % 公式：最大展开角（弧度）
+  \pgfmathsetmacro{\phiInRad}{\phiIn*pi/180} % 公式：内侧端展开角（弧度）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：内圆圆心 O
+  \ZXpt{A0}{({\Ox+\r*cos(\angZero)}, {\Oy+\r*sin(\angZero)})} % 公式：第 0 片渐伸线起点
+  \ZXpt{Tip0}{({\Ox+\r*(cos(\angZero+\phiMax)+\phiRad*sin(\angZero+\phiMax))},
+               {\Oy+\r*(sin(\angZero+\phiMax)-\phiRad*cos(\angZero+\phiMax))})} % 公式：第 0 片外尖端
+  \ZXpt{Val1}{({\Ox+\r*(cos(\angZero+\dAng+\phiIn)+\phiInRad*sin(\angZero+\dAng+\phiIn))},
+               {\Oy+\r*(sin(\angZero+\dAng+\phiIn)-\phiInRad*cos(\angZero+\dAng+\phiIn))})} % 公式：公法线端面在内侧相邻片上的交点
+
+  % ---- 线条 ----
+  % 1. 40 片圆的渐伸线矽钢片及其外端公法线平截锯齿
+  \foreach \k in {0,1,...,39} {
+    \pgfmathsetmacro{\ak}{\angZero + \k*\dAng} % 公式：第 k 片起始角
+    % 第 k 条渐伸线边界（展开角 0 -> φ_max）
+    \draw[zx main, smooth, domain=0:\phiMax, samples=26, variable=\t]
+      plot ({\Ox + \r*(cos(\ak+\t) + (\t*pi/180)*sin(\ak+\t))},
+            {\Oy + \r*(sin(\ak+\t) - (\t*pi/180)*cos(\ak+\t))}); % 公式：第 k 片圆渐伸线
+    % 外端垂直平切线：由第 k 片外尖端 Tip_k 沿公法线连至第 k+1 片的 Val_{k+1}
+    \draw[zx thick]
+      ({\Ox + \r*(cos(\ak+\phiMax) + \phiRad*sin(\ak+\phiMax))},
+       {\Oy + \r*(sin(\ak+\phiMax) - \phiRad*cos(\ak+\phiMax))})
+      --
+      ({\Ox + \r*(cos(\ak+\dAng+\phiIn) + \phiInRad*sin(\ak+\dAng+\phiIn))},
+       {\Oy + \r*(sin(\ak+\dAng+\phiIn) - \phiInRad*cos(\ak+\dAng+\phiIn))}); % 公式：外端公法线截边
+  }
+  % 2. 内圆柱截面圆（半径 r）
+  \draw[zx thick] (O) circle (\r);           % 公式：内圆柱截面圆
+\end{tikzpicture}

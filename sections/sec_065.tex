@@ -8,135 +8,30 @@
 \begin{figure}[htbp]
   \centering
   % 图 65.1: a = 2r
-  \begin{minipage}[b]{0.24\textwidth}
+  \begin{minipage}[b]{0.22\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.52, >=Stealth, line cap=round, line join=round]
-      \def\r{0.75}
-      \def\a{1.50}
-      \def\th{35}
-      \pgfmathsetmacro{\Nx}{2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\Ny}{2*\r*cos(\th)*sin(\th)}
-      \pgfmathsetmacro{\Kx}{\a}
-      \pgfmathsetmacro{\Ky}{\a*tan(\th)}
-      \pgfmathsetmacro{\Mx}{\a - 2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\My}{(\a - 2*\r*cos(\th)*cos(\th))*tan(\th)}
-
-      \draw (-0.35, 0) -- (1.85, 0);
-      \draw (\r, 0) circle (\r);
-      \draw (\a, -1.35) -- (\a, 1.35);
-      \node[right, font=\tiny] at (\a, -1.15) {$l$};
-
-      \draw[very thick, curveblue, domain=-52:52, samples=90, variable=\t]
-        plot ({\a - 2*\r*cos(\t)*cos(\t)}, {(\a - 2*\r*cos(\t)*cos(\t))*tan(\t)});
-
-      \draw (0,0) -- ({\Kx*1.12}, {\Ky*1.12});
-      \fill (0,0) circle (1.5pt) node[below left=-2pt, font=\tiny] {$O$};
-      \fill (\r,0) circle (1.5pt) node[below, font=\tiny] {$C$};
-      \fill (\a,0) circle (1.5pt) node[below right=-2pt, font=\tiny] {$D$};
-      \fill (\Mx,\My) circle (1.5pt) node[left=1pt, font=\tiny] {$M$};
-      \fill (\Nx,\Ny) circle (1.5pt) node[above=1pt, font=\tiny] {$N$};
-      \fill (\Kx,\Ky) circle (1.5pt) node[right, font=\tiny] {$K$};
-    \end{tikzpicture}
+    \input{figures/fig065_1.tex}
     \caption*{图\ 65.1}
   \end{minipage}
   \hfill
   % 图 65.2: 0 < a < 2r
-  \begin{minipage}[b]{0.24\textwidth}
+  \begin{minipage}[b]{0.27\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.52, >=Stealth, line cap=round, line join=round]
-      \def\r{0.75}
-      \def\a{1.00}
-      \def\th{21}
-      \pgfmathsetmacro{\Nx}{2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\Ny}{2*\r*cos(\th)*sin(\th)}
-      \pgfmathsetmacro{\Kx}{\a}
-      \pgfmathsetmacro{\Ky}{\a*tan(\th)}
-      \pgfmathsetmacro{\Mx}{\a - 2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\My}{(\a - 2*\r*cos(\th)*cos(\th))*tan(\th)}
-
-      \draw (-0.75, 0) -- (1.85, 0);
-      \draw (\r, 0) circle (\r);
-      \draw (\a, -1.35) -- (\a, 1.35);
-      \node[right, font=\tiny] at (\a, -1.15) {$l$};
-
-      \draw[very thick, curveblue, domain=-58:58, samples=100, variable=\t]
-        plot ({\a - 2*\r*cos(\t)*cos(\t)}, {(\a - 2*\r*cos(\t)*cos(\t))*tan(\t)});
-
-      \draw ({\Mx*1.25}, {\My*1.25}) -- ({\Nx*1.12}, {\Ny*1.12});
-      \fill (0,0) circle (1.5pt);
-      \node[below=1pt, xshift=3.5pt, font=\tiny] at (0,0) {$O$};
-      \fill (\r,0) circle (1.5pt) node[below, font=\tiny] {$C$};
-      \fill (\a,0) circle (1.5pt) node[below right=-2pt, font=\tiny] {$D$};
-      \fill (\Mx,\My) circle (1.5pt) node[below=1pt, font=\tiny] {$M$};
-      \fill (\Nx,\Ny) circle (1.5pt) node[above right=-1pt, font=\tiny] {$N$};
-      \fill (\Kx,\Ky) circle (1.5pt) node[below right=-1pt, fill=white, inner sep=0.2pt, font=\tiny] {$K$};
-    \end{tikzpicture}
+    \input{figures/fig065_2.tex}
     \caption*{图\ 65.2}
   \end{minipage}
   \hfill
   % 图 65.3: a > 2r
-  \begin{minipage}[b]{0.24\textwidth}
+  \begin{minipage}[b]{0.22\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.52, >=Stealth, line cap=round, line join=round]
-      \def\r{0.68}
-      \def\a{1.75}
-      \def\th{28}
-      \pgfmathsetmacro{\Nx}{2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\Ny}{2*\r*cos(\th)*sin(\th)}
-      \pgfmathsetmacro{\Kx}{\a}
-      \pgfmathsetmacro{\Ky}{\a*tan(\th)}
-      \pgfmathsetmacro{\Mx}{\a - 2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\My}{(\a - 2*\r*cos(\th)*cos(\th))*tan(\th)}
-
-      \draw (-0.25, 0) -- (2.05, 0);
-      \draw (\r, 0) circle (\r);
-      \draw (\a, -1.35) -- (\a, 1.35);
-      \node[right, font=\tiny] at (\a, -1.15) {$l$};
-
-      \draw[very thick, curveblue, domain=-46:46, samples=90, variable=\t]
-        plot ({\a - 2*\r*cos(\t)*cos(\t)}, {(\a - 2*\r*cos(\t)*cos(\t))*tan(\t)});
-
-      \draw (0,0) -- ({\Kx*1.12}, {\Ky*1.12});
-      \fill (0,0) circle (1.5pt) node[below, font=\tiny] {$O$};
-      \fill (\r,0) circle (1.5pt) node[below, font=\tiny] {$C$};
-      \fill (\a,0) circle (1.5pt) node[below right=-2pt, font=\tiny] {$D$};
-      \fill (\Mx,\My) circle (1.5pt) node[below right=-2pt, font=\tiny] {$M$};
-      \fill (\Nx,\Ny) circle (1.5pt) node[above left=-1pt, font=\tiny] {$N$};
-      \fill (\Kx,\Ky) circle (1.5pt) node[right, font=\tiny] {$K$};
-    \end{tikzpicture}
+    \input{figures/fig065_3.tex}
     \caption*{图\ 65.3}
   \end{minipage}
   \hfill
   % 图 65.4: a < 0
-  \begin{minipage}[b]{0.24\textwidth}
+  \begin{minipage}[b]{0.27\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.52, >=Stealth, line cap=round, line join=round]
-      \def\r{0.58}
-      \def\a{-0.52}
-      \def\th{35}
-      \pgfmathsetmacro{\Nx}{2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\Ny}{2*\r*cos(\th)*sin(\th)}
-      \pgfmathsetmacro{\Kx}{\a}
-      \pgfmathsetmacro{\Ky}{\a*tan(\th)}
-      \pgfmathsetmacro{\Mx}{\a - 2*\r*cos(\th)*cos(\th)}
-      \pgfmathsetmacro{\My}{(\a - 2*\r*cos(\th)*cos(\th))*tan(\th)}
-
-      \draw (-1.85, 0) -- (1.40, 0);
-      \draw (\r, 0) circle (\r);
-      \draw (\a, -1.35) -- (\a, 1.35);
-      \node[right, font=\tiny] at (\a, -1.15) {$l$};
-
-      \draw[very thick, curveblue, domain=-52:52, samples=90, variable=\t]
-        plot ({\a - 2*\r*cos(\t)*cos(\t)}, {(\a - 2*\r*cos(\t)*cos(\t))*tan(\t)});
-
-      \draw ({\Mx*1.15}, {\My*1.15}) -- ({\Nx*1.18}, {\Ny*1.18});
-      \fill (0,0) circle (1.5pt) node[above right=-2pt, font=\tiny] {$O$};
-      \fill (\r,0) circle (1.5pt) node[below, font=\tiny] {$C$};
-      \fill (\a,0) circle (1.5pt) node[above left=-2pt, font=\tiny] {$D$};
-      \fill (\Mx,\My) circle (1.5pt) node[below left=-2pt, font=\tiny] {$M$};
-      \fill (\Nx,\Ny) circle (1.5pt) node[above right=-2pt, font=\tiny] {$N$};
-      \fill (\Kx,\Ky) circle (1.5pt) node[below right=-2pt, font=\tiny] {$K$};
-    \end{tikzpicture}
+    \input{figures/fig065_4.tex}
     \caption*{图\ 65.4}
   \end{minipage}
 \end{figure}

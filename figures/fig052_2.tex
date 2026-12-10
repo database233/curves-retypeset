@@ -1,0 +1,82 @@
+%% 图 52.2　《形形色色的曲线》　扫描 PDF p.100 ／ 原书第 92 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图52.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 45.0 × 25.5 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{13.10}                             % 实测：圆柱截面圆心（极点）O 横坐标
+  \def\Oy{9.70}                              % 实测：圆柱截面圆心（极点）O 纵坐标
+  \def\r{8.45}                               % 实测：圆柱截面圆半径 r
+  \def\deltaW{1.44}                          % 实测：矽钢片厚度 δ
+  \def\phiM{88.0}                            % 实测：动点 M 处渐伸线参数角 φ_M（度）
+  \def\phiEnd{102.0}                         % 实测：弯曲矽钢片外端封口处参数角（度，弧长约 13.4 mm）
+  \def\phiTip{105.5}                         % 实测：中心线略伸出顶端的终止角（度）
+  \def\axR{40.40}                            % 实测：极轴右端箭头尖端 x
+  \def\rTheta{1.65}                          % 实测：O 处角 θ 弧半径
+
+  % ---- 导出量（正文：弯曲中心线为圆渐伸线，平直矩形与弯曲中心线等长）----
+  \pgfmathsetmacro{\halfD}{0.5*\deltaW}      % 公式：半片厚 δ/2
+  \pgfmathsetmacro{\phiMrad}{\phiM*pi/180}   % 公式：φ_M（弧度）
+  \pgfmathsetmacro{\phiErad}{\phiEnd*pi/180} % 公式：φ_end（弧度）
+  \pgfmathsetmacro{\Mx}{\Ox+\r*(cos(\phiM)+\phiMrad*sin(\phiM))} % 公式：动点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy+\r*(sin(\phiM)-\phiMrad*cos(\phiM))} % 公式：动点 M 纵坐标
+  \pgfmathsetmacro{\rhoM}{\r*sqrt(1+\phiMrad*\phiMrad)}          % 公式：极径 ρ = r*sqrt(1+φ_M^2)
+  \pgfmathsetmacro{\thM}{atan2(\My-\Oy, \Mx-\Ox)}                % 公式：极角 θ = φ_M - arctg(φ_M)
+  \pgfmathsetmacro{\Lstrip}{0.5*\r*\phiErad*\phiErad}            % 公式：弯曲中心线总弧长 L = r*φ_end^2/2
+  \pgfmathsetmacro{\xRectR}{\Ox+\r+\Lstrip}                      % 公式：平直虚线矩形右端 x（等弧长）
+  \pgfmathsetmacro{\xEnd}{\Ox+\r*(cos(\phiEnd)+\phiErad*sin(\phiEnd))} % 公式：顶封口中心 x
+  \pgfmathsetmacro{\yEnd}{\Oy+\r*(sin(\phiEnd)-\phiErad*cos(\phiEnd))} % 公式：顶封口中心 y
+  \pgfmathsetmacro{\xCircleTop}{\Ox+sqrt(\r*\r-\halfD*\halfD)}   % 公式：±δ/2 水平线与圆周交点 x
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：极点 O
+  \ZXpt{A}{({\Ox+\r}, \Oy)}                  % 公式：极轴与圆周交点 A(r, 0)
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：渐伸线动点 M(ρ, θ)
+  \ZXpt{Rtop}{(\xRectR, {\Oy+\halfD})}       % 公式：平直矽钢片右上角
+  \ZXpt{Rbot}{(\xRectR, {\Oy-\halfD})}       % 公式：平直矽钢片右下角
+
+  % ---- 线条 ----
+  % 1. 圆柱截面圆 O
+  \draw[zx main] (O) circle (\r);            % 公式：圆柱截面圆 O（半径 r）
+  % 2. 极轴 OA 向右延伸（带单向箭头）与极径 OM（无箭头）
+  \draw[zx main, ->] (O) -- (\axR, \Oy);     % 实测：极轴
+  \draw[zx main] (O) -- (M);                 % 公式：极径 OM
+  % 3. 弯曲前平直矽钢片（水平虚线长条，长 Lstrip、厚 δ）及右端厚度实线端帽
+  \draw[zx main, zx dash] (\xCircleTop, {\Oy+\halfD}) -- (Rtop); % 公式：平直矽钢片上虚边
+  \draw[zx main, zx dash] (\xCircleTop, {\Oy-\halfD}) -- (Rbot); % 公式：平直矽钢片下虚边
+  \draw[zx main] (Rtop) -- (Rbot);           % 公式：右端面竖线段（长 δ）
+  \draw[zx thin] ({\xRectR-0.45}, {\Oy+\halfD}) -- (Rtop);       % 实测：右端上短帽
+  \draw[zx thin] ({\xRectR-0.45}, {\Oy-\halfD}) -- (Rbot);       % 实测：右端下短帽
+  % 4. 弯曲后矽钢片（中心线照原图在标注 s 处断开，及法向偏置 ±δ/2 两条等距轮廓与顶封口线）
+  \draw[zx main, smooth, domain=0:54, samples=30, variable=\t]
+    plot ({\Ox + \r*(cos(\t) + (\t*pi/180)*sin(\t))},
+          {\Oy + \r*(sin(\t) - (\t*pi/180)*cos(\t))}); % 公式：矽钢片中心线下段（至 s 前）
+  \draw[zx main, smooth, domain=71:\phiTip, samples=30, variable=\t]
+    plot ({\Ox + \r*(cos(\t) + (\t*pi/180)*sin(\t))},
+          {\Oy + \r*(sin(\t) - (\t*pi/180)*cos(\t))}); % 公式：矽钢片中心线上段（s 后至顶端）
+  \draw[zx main, smooth, domain=0:\phiEnd, samples=50, variable=\t]
+    plot ({\Ox + \r*(cos(\t) + (\t*pi/180)*sin(\t)) - \halfD*sin(\t)},
+          {\Oy + \r*(sin(\t) - (\t*pi/180)*cos(\t)) + \halfD*cos(\t)}); % 公式：弯曲片内侧轮廓
+  \draw[zx main, smooth, domain=0:\phiEnd, samples=50, variable=\t]
+    plot ({\Ox + \r*(cos(\t) + (\t*pi/180)*sin(\t)) + \halfD*sin(\t)},
+          {\Oy + \r*(sin(\t) - (\t*pi/180)*cos(\t)) - \halfD*cos(\t)}); % 公式：弯曲片外侧轮廓
+  \draw[zx main]
+    ({\xEnd - \halfD*sin(\phiEnd)}, {\yEnd + \halfD*cos(\phiEnd)})
+    -- ({\xEnd + \halfD*sin(\phiEnd)}, {\yEnd - \halfD*cos(\phiEnd)}); % 公式：弯曲片顶端法向封口线
+  % 5. O 处角 θ 弧（无箭头）
+  \draw[zx thin] ($(O)+(0:\rTheta)$) arc[start angle=0, end angle=\thM, radius=\rTheta]; % 实测：角 θ 弧
+
+  % ---- 关键点记号（仅 M 为实心黑点；原图 O、A 无点）----
+  \node[zx dot] at (M) {};                   % 原图：点 M 为实心黑点
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (12.70, 8.30) {$O$};    % 实测：极点 O 下方
+  \node[zx label] at (16.65, 8.20) {$r$};    % 实测：半径 OA 下方
+  \node[zx label] at (20.10, 8.20) {$A$};    % 实测：点 A 左下方
+  \node[zx label] at (17.50, 10.90) {$\theta$}; % 实测：角 θ 弧右侧
+  \node[zx label] at (21.05, 15.80) {$\rho$}; % 实测：极径 OM 上方
+  \node[zx label] at (25.40, 13.20) {$s$};   % 实测：弧 AM 上（中心线于此处断开）
+  \node[zx label] at (32.55, 17.50) {$M(\rho,\theta)$}; % 实测：点 M 右侧
+  \node[zx label] at (36.75, 11.45) {$\delta$}; % 实测：虚线矩形右端上方
+\end{tikzpicture}

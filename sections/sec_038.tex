@@ -7,45 +7,11 @@
 \[
   \rho = a\sin b\theta,
 \]
-其中常数 $a$ 和 $b$ 都是任意正数。玫瑰线的形状由 $b$ 的数值决定。图 38.1 中分别画出了 $b=3$、$2$、$\frac{5}{3}$、$\frac{4}{3}$ 时的玫瑰线\footnote{重排校订：原书图 38.1(3)（$b=\frac{5}{3}$）五叶玫瑰线方位上下颠倒（竖直一瓣朝上）；按极坐标方程 $\rho = a\sin\frac{5}{3}\theta$，$\theta=\frac{3\pi}{2}$ 时 $\rho=a$ 对应正下方（$270^\circ$），本版据方程真实方位重绘。}。
+其中常数 $a$ 和 $b$ 都是任意正数。玫瑰线的形状由 $b$ 的数值决定。图 38.1 中分别画出了 $b=3$、$2$、$\frac{5}{3}$、$\frac{4}{3}$ 时的玫瑰线。
 
 \begin{figure}[htbp]
   \centering
-  \begin{minipage}[b]{0.23\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.92, line cap=round, line join=round]
-      \draw[thick, curveblue, domain=0:180, samples=180, variable=\t]
-        plot ({sin(3*\t)*cos(\t)}, {sin(3*\t)*sin(\t)});
-    \end{tikzpicture}
-    \\[2pt]{\footnotesize (1)}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.23\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.92, line cap=round, line join=round]
-      \draw[thick, curveblue, domain=0:360, samples=240, variable=\t]
-        plot ({sin(2*\t)*cos(\t)}, {sin(2*\t)*sin(\t)});
-    \end{tikzpicture}
-    \\[2pt]{\footnotesize (2)}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.23\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.92, line cap=round, line join=round]
-      \draw[thick, curveblue, domain=0:540, samples=300, variable=\t]
-        plot ({sin(5/3*\t)*cos(\t)}, {sin(5/3*\t)*sin(\t)});
-    \end{tikzpicture}
-    \\[2pt]{\footnotesize (3)}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.23\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.92, line cap=round, line join=round]
-      \draw[thick, curveblue, domain=0:1080, samples=420, variable=\t]
-        plot ({sin(4/3*\t)*cos(\t)}, {sin(4/3*\t)*sin(\t)});
-    \end{tikzpicture}
-    \\[2pt]{\footnotesize (4)}
-  \end{minipage}
+  \input{figures/fig038_1}
   \caption*{图\ 38.1}
 \end{figure}
 

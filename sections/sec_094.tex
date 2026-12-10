@@ -10,53 +10,7 @@
 \hfill
 \begin{minipage}[c]{0.47\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.98]
-    % 圆 O 周分成 n=12 等分，半径 R=1.55
-    \def\R{1.55}
-    \def\rone{1.32} % OM_1
-    \def\calpha{0.8660254} % cos(30 deg)
-    \def\mval{0.2747175} % -ln(cos(pi/6))/(pi/6)
-
-    \coordinate (O) at (0,0);
-    \draw[line width=0.75pt] (O) circle (\R);
-    % 12 等分半径
-    \foreach \k in {0,1,...,11} {
-      \draw[line width=0.5pt] (0,0) -- ({-30*\k}:\R);
-    }
-
-    % 折线 M_1 M_2 M_3 ... (垂直作图)
-    \coordinate (M1) at (0:\rone);
-    \foreach \k in {2,...,16} {
-      \pgfmathsetmacro{\rk}{\rone * pow(\calpha, \k-1)}
-      \pgfmathsetmacro{\ak}{-30 * (\k-1)}
-      \pgfmathsetmacro{\prev}{int(\k-1)}
-      \coordinate (M\k) at (\ak:\rk);
-      \draw[line width=0.65pt] (M\prev) -- (M\k);
-    }
-    % M2, M3 处直角记号
-    \draw[line width=0.45pt] ($(M2)!0.11cm!(O)$) -- ($($(M2)!0.11cm!(O)$) + ($(M2)!0.11cm!(M1)$) - (M2)$) -- ($(M2)!0.11cm!(M1)$);
-    \draw[line width=0.45pt] ($(M3)!0.11cm!(O)$) -- ($($(M3)!0.11cm!(O)$) + ($(M3)!0.11cm!(M2)$) - (M3)$) -- ($(M3)!0.11cm!(M2)$);
-
-    % 光滑对数螺线经过 M_1, M_2, ...
-    \draw[line width=0.9pt, curveblue, domain=0:-9.5, samples=160, smooth]
-      plot ({\rone*exp(\mval*\x)*cos(\x r)}, {\rone*exp(\mval*\x)*sin(\x r)});
-
-    % 标记点与名称
-    \fill (0,0) circle (1.2pt);
-    \node[below left=-1pt, fill=white, inner sep=0.3pt] at (-0.04,-0.02) {\footnotesize $O$};
-    \foreach \i in {1,2,3,4} {
-      \fill (M\i) circle (1.2pt);
-    }
-    \node[right=1pt] at (0:\R) {\footnotesize $A_1$};
-    \node[below right=-1pt] at (-30:\R) {\footnotesize $A_2$};
-    \node[below right=-1pt] at (-60:\R) {\footnotesize $A_3$};
-    \node[below=1pt] at (-90:\R) {\footnotesize $A_4$};
-
-    \node[above left=-1pt, fill=white, inner sep=0.2pt] at (M1) {\footnotesize $M_1$};
-    \node[above right=0.5pt, fill=white, inner sep=0.2pt] at (M2) {\footnotesize $M_2$};
-    \node[right=1.5pt, fill=white, inner sep=0.2pt] at (M3) {\footnotesize $M_3$};
-    \node[below left=-1pt, fill=white, inner sep=0.2pt] at (M4) {\footnotesize $M_4$};
-  \end{tikzpicture}
+  \input{figures/fig094_1.tex}
   \par\vspace{3pt}{\footnotesize 图\ 94.1}
 \end{minipage}
 \par\medskip

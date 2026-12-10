@@ -1,0 +1,53 @@
+%% 图 71.1　《形形色色的曲线》　扫描 PDF p.132 ／ 原书第 124 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图71.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 32.1 × 46.0 mm（已切图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Fx{15.30}                             % 实测：焦点 F 横坐标（配合 p 使顶点 A 落于原图 x=20.43）
+  \def\Fy{21.95}                             % 实测：极轴 Fx 纵坐标
+  \def\p{10.25}                              % 拟合：抛物线焦参数 p（配合上下两支实测端微调）
+  \def\yM{4.35}                              % 实测：动点 M 在直线 b 上距 A 高度
+  \def\yTop{40.50}                           % 实测：切线 MP 左上端纵坐标
+
+  % ---- 导出量（正文：抛物线 ρ = p/(1+cosθ)，顶点 A 在 b 上且 FA ⊥ b，MP ⊥ FM 为切线）----
+  \pgfmathsetmacro{\Ax}{\Fx + \p/2}                                 % 公式：顶点 A 横坐标（FA = p/2）
+  \pgfmathsetmacro{\My}{\Fy + \yM}                                  % 公式：动点 M 纵坐标
+  \pgfmathsetmacro{\Px}{\Ax - 2*\yM*\yM/\p}                         % 公式：切点 P 横坐标
+  \pgfmathsetmacro{\Py}{\Fy + 2*\yM}                                % 公式：切点 P 纵坐标
+  \pgfmathsetmacro{\sTop}{(\yTop - \My)/(\Py - \My)}                % 公式：切线左上端相对 MP 比例
+  \pgfmathsetmacro{\Tx}{\Ax + \sTop*(\Px - \Ax)}                    % 公式：切线左上端横坐标
+
+  % ---- 关键点 ----
+  \ZXpt{F}{(\Fx, \Fy)}                       % 实测：抛物线焦点 F
+  \ZXpt{A}{(\Ax, \Fy)}                       % 公式：抛物线顶点 A
+  \ZXpt{M}{(\Ax, \My)}                       % 公式：垂足直线 b 上动点 M
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：切线 MP 与抛物线切点 P
+  \ZXpt{T}{(\Tx, \yTop)}                     % 公式：切线 MP 左上延伸端点
+
+  % ---- 线条 ----
+  % 1. 极轴 Fx（右端 1 个箭头）与顶点切线 b（竖直，无箭头）
+  \draw[zx main, ->] (4.35, \Fy) -- (27.75, \Fy);                   % 实测：极轴 Fx 起止横坐标
+  \draw[zx main] (\Ax, 2.25) -- (\Ax, 42.55);                       % 实测：直线 b 起止纵坐标
+  % 2. 线段 FM 与切线 MT（过 P，MP ⊥ FM，无箭头）
+  \draw[zx main] (F) -- (M);                                        % 公式：线段 FM
+  \draw[zx main] (M) -- (T);                                        % 公式：切线 MP（延伸至 T）
+  % 3. 抛物线 x = Ax - t^2/(2p)（粗实线）
+  \draw[zx thick, smooth, domain=-16.15:17.35, samples=120, variable=\t]
+    plot ({\Ax - \t*\t/(2*\p)}, {\Fy + \t});                        % 公式：抛物线（起止纵坐标原图实测）
+
+  % ---- 关键点记号（原图 F、A、M、P 共 4 个实心黑点）----
+  \node[zx dot] at (F) {};                   % 原图：实心黑点 F
+  \node[zx dot] at (A) {};                   % 原图：实心黑点 A
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (P) {};                   % 原图：实心黑点 P
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (17.65, 33.25) {$P$};   % 实测：切点 P 标
+  \node[zx label] at (22.65, 26.25) {$M$};   % 实测：点 M 标
+  \node[zx label] at (14.95, 19.70) {$F$};   % 实测：焦点 F 标
+  \node[zx label] at (22.15, 20.00) {$A$};   % 实测：顶点 A 标
+  \node[zx label] at (26.05, 19.85) {$x$};   % 实测：极轴 x 标
+  \node[zx label] at (19.25, 4.40) {$b$};    % 实测：直线 b 标
+\end{tikzpicture}

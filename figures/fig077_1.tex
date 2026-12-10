@@ -1,0 +1,92 @@
+%% 图 77.1　《形形色色的曲线》　扫描 PDF p.142 ／ 原书第 134 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图77.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑（不用 pattern，重物斜排线用纯黑细线绘制）；
+%%       每个点要么由公式算出（注释写“公式”），要么是原图实测（注释写“实测”或“拟合”）；
+%%       关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 42.2 × 27.7 mm（已修框裁净底部图注并补全左上虚线顶端），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{13.15}                             % 拟合：结点 O 横坐标（零转角拟合；扫描歪斜 1.97° < 3° 按 0° 画）
+  \def\Oy{17.65}                             % 拟合/实测：天花板水平线与结点 O 纵坐标
+  \def\a{14.55}                              % 实测/拟合：滑绳线特例 l = a（OD 长度；拟合 14.28 mm，实测 OD = 14.8 mm）
+  \def\tA{-0.29}                             % 实测：小环 A 在下半环上的参数 t
+  \def\tmin{-1.56}                           % 实测：左上虚线支截断参数 t
+  \def\tmax{1.66}                            % 实测：左下虚线支截断参数 t
+  \def\Mx{33.15}                             % 实测：定滑轮 M 圆心横坐标
+  \def\rpul{0.85}                            % 实测：定滑轮外圆半径
+  \def\rax{0.28}                             % 实测：定滑轮中心轴黑点半径
+  \def\GyTop{8.20}                           % 实测：重物 G 顶边纵坐标
+  \def\GyBot{4.80}                           % 实测：重物 G 底边纵坐标
+  \def\GwHalf{0.58}                          % 实测：重物 G 半宽
+  \def\KyTop{4.35}                           % 实测：重物 K 顶边纵坐标
+  \def\KyBot{1.25}                           % 实测：重物 K 底边纵坐标
+  \def\KwHalf{1.05}                          % 实测：重物 K 半宽
+
+  % ---- 导出量（正文：l = a 时滑绳线为环索线 y² = x²(a-x)/(a+x)，参数化 x = a(1-t²)/(1+t²), y = a·t(1-t²)/(1+t²)）----
+  \pgfmathsetmacro{\Dx}{\Ox + \a}                                   % 公式：曲线右顶点 D 横坐标
+  \pgfmathsetmacro{\Ax}{\Ox + \a*(1 - \tA*\tA)/(1 + \tA*\tA)}       % 公式：小环 A 横坐标
+  \pgfmathsetmacro{\Ay}{\Oy + \a*\tA*(1 - \tA*\tA)/(1 + \tA*\tA)}   % 公式：小环 A 纵坐标
+  \pgfmathsetmacro{\My}{\Oy - \rpul}                                % 公式：定滑轮圆心 M 纵坐标（上缘切天花板）
+  % 绳段 AM 精确切于定滑轮 M 上侧：求切点 T
+  \pgfmathsetmacro{\dMx}{\Mx - \Ax}                                 % 公式：M 相对 A 横差
+  \pgfmathsetmacro{\dMy}{\My - \Ay}                                 % 公式：M 相对 A 纵差
+  \pgfmathsetmacro{\AMlen}{veclen(\dMx, \dMy)}                      % 公式：AM 距离
+  \pgfmathsetmacro{\angAM}{atan2(\dMy, \dMx)}                       % 公式：向量 AM 倾角
+  \pgfmathsetmacro{\angOff}{acos(\rpul/\AMlen)}                     % 公式：切点相对 MA 方向偏角
+  \pgfmathsetmacro{\angT}{\angAM + 180 - \angOff}                   % 公式：滑轮上侧切点 T 圆心角
+  \pgfmathsetmacro{\Tx}{\Mx + \rpul*cos(\angT)}                     % 公式：滑轮切点 T 横坐标
+  \pgfmathsetmacro{\Ty}{\My + \rpul*sin(\angT)}                     % 公式：滑轮切点 T 纵坐标
+  \pgfmathsetmacro{\Kx}{\Mx + \rpul}                                % 公式：重物 K 悬挂绳横坐标（切滑轮右缘）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：系绳定点 O（曲线结点）
+  \ZXpt{D}{(\Dx, \Oy)}                       % 公式：曲线与天花板右交点 D（OD = a）
+  \ZXpt{A}{(\Ax, \Ay)}                       % 公式：小环 A（在滑绳线实线弧上）
+  \ZXpt{M}{(\Mx, \My)}                       % 实测/公式：定滑轮中心 M（上缘切天花板）
+  \ZXpt{T}{(\Tx, \Ty)}                       % 公式：绳 AM 与滑轮上缘切点 T
+
+  % ---- 天花板、滑绳线、绳子与装置 ----
+  % 1. 天花板水平线
+  \draw[zx main] (4.60, \Oy) -- (37.80, \Oy);                       % 实测：天花板水平线起止端
+  % 2. 滑绳线（l = a 环索线：下半环实线，上半环及左开两支虚线）
+  \draw[zx thick, domain=-1:0, samples=100, variable=\t]
+    plot ({\Ox + \a*(1-\t*\t)/(1+\t*\t)}, {\Oy + \a*\t*(1-\t*\t)/(1+\t*\t)}); % 公式：下半环实线弧 OAD
+  \draw[zx thick, zx dash, domain=0:\tmax, samples=140, variable=\t]
+    plot ({\Ox + \a*(1-\t*\t)/(1+\t*\t)}, {\Oy + \a*\t*(1-\t*\t)/(1+\t*\t)}); % 公式：上半环及左下支虚线
+  \draw[zx thick, zx dash, domain=\tmin:-1, samples=80, variable=\t]
+    plot ({\Ox + \a*(1-\t*\t)/(1+\t*\t)}, {\Oy + \a*\t*(1-\t*\t)/(1+\t*\t)}); % 公式：左上支虚线
+  % 3. 绳子：OA、AT（切滑轮上缘绕至右缘）、右缘下垂至重物 K、A 下垂至重物 G
+  \draw[zx main] (O) -- (A) -- (T);                                 % 公式：绳段 OA 与切线绳段 AT
+  \draw[zx main] (\Kx, \My) -- (\Kx, \KyTop);                       % 公式/实测：重物 K 悬绳
+  \draw[zx main] (A) -- (\Ax, \GyTop);                              % 公式/实测：重物 G 悬绳
+  % 4. 定滑轮 M（白底外圆 + 中心实心轴点）
+  \fill[white] (M) circle (\rpul);                                  % 公式：定滑轮白底遮罩
+  \draw[zx thick] (M) circle (\rpul);                               % 公式：定滑轮外圆
+  \fill (M) circle (\rax);                                          % 实测：定滑轮中心轴黑点
+  % 5. 小环 A（空心小圆圈）
+  \node[zx odot] at (A) {};                                         % 原图：小环 A（空心圆）
+  % 6. 重物 G（纯黑框 + 纯黑 45° 斜排线，不用 pattern）
+  \begin{scope}
+    \clip ({\Ax - \GwHalf}, \GyBot) rectangle ({\Ax + \GwHalf}, \GyTop); % 实测：重物 G 矩形区域
+    \foreach \s in {-2.0,-1.4,-0.8,-0.2,0.4,1.0,1.6,2.2,2.8,3.4} {  % 实测：重物 G 斜排线步距 0.6 mm
+      \draw[zx thin] ({\Ax - \GwHalf - 0.5}, {\GyBot + \s}) -- ++(3.5, 3.5); % 实测：45° 排线
+    }
+  \end{scope}
+  \draw[zx thick] ({\Ax - \GwHalf}, \GyBot) rectangle ({\Ax + \GwHalf}, \GyTop); % 实测：重物 G 外框
+  % 7. 重物 K（纯黑框 + 纯黑 45° 斜排线，不用 pattern）
+  \begin{scope}
+    \clip ({\Kx - \KwHalf}, \KyBot) rectangle ({\Kx + \KwHalf}, \KyTop); % 实测：重物 K 矩形区域
+    \foreach \s in {-2.4,-1.8,-1.2,-0.6,0.0,0.6,1.2,1.8,2.4,3.0} {  % 实测：重物 K 斜排线步距 0.6 mm
+      \draw[zx thin] ({\Kx - \KwHalf - 0.5}, {\KyBot + \s}) -- ++(4.2, 4.2); % 实测：45° 排线
+    }
+  \end{scope}
+  \draw[zx thick] ({\Kx - \KwHalf}, \KyBot) rectangle ({\Kx + \KwHalf}, \KyTop); % 实测：重物 K 外框
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (13.10, 15.50) {$O$};   % 实测：定点 O 标
+  \node[zx label] at (29.40, 19.60) {$D$};   % 实测：交点 D 标（原图有，正文未提，见 Q31-11）
+  \node[zx label] at (26.40, 13.60) {$A$};   % 实测：小环 A 标
+  \node[zx label] at (35.40, 16.50) {$M$};   % 实测：定滑轮 M 标
+  \node[zx label] at (27.30, 6.20) {$G$};    % 实测：重物 G 标
+  \node[zx label] at (36.90, 2.80) {$K$};    % 实测：重物 K 标
+\end{tikzpicture}

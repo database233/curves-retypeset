@@ -1,0 +1,88 @@
+%% 图 54.1　《形形色色的曲线》　扫描 PDF p.103 ／ 原书第 95 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图54.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 56.1 × 45.1 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{22.65}                             % 实测：定圆圆心（原点）O 横坐标
+  \def\Oy{18.95}                             % 实测：定圆圆心（原点）O 纵坐标
+  \def\a{14.50}                              % 实测：定圆半径 a
+  \def\b{3.25}                               % 实测：线段 PM 长度 b
+  \def\tdeg{60.0}                            % 实测：滚转角 t = ∠xON（度，由 N、P、M 综合反求）
+  \def\axL{4.65}                             % 实测：x 轴左端点 x
+  \def\axR{49.55}                            % 实测：x 轴右端箭头尖端 x
+  \def\ayB{1.30}                             % 实测：y 轴下端点 y
+  \def\ayT{41.70}                            % 实测：y 轴上端箭头尖端 y
+  \def\extNL{14.70}                          % 实测：切线 l 自 N 向左上延伸长
+  \def\extPR{6.00}                           % 实测：切线 l 自 P 向右下延伸长
+  \def\refN{6.45}                            % 实测：过 N 水平向右参考线长
+  \def\refP{4.90}                            % 实测：过 P 水平向右参考线长
+  \def\rT{2.85}                              % 实测：O 处角 t 弧半径
+  \def\rN{3.85}                              % 实测：N 处角 t - π/2 弧半径
+  \def\rP{1.65}                              % 实测：P 处角 t - π 弧半径
+
+  % ---- 导出量（正文：NP = at，幅角 t - π/2；PM = b，幅角 t - π；OM = ON + NP + PM）----
+  \pgfmathsetmacro{\trad}{\tdeg*pi/180}      % 公式：角 t（弧度）
+  \pgfmathsetmacro{\Nx}{\Ox+\a*cos(\tdeg)}   % 公式：切点 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy+\a*sin(\tdeg)}   % 公式：切点 N 纵坐标
+  \pgfmathsetmacro{\angNP}{\tdeg-90}         % 公式：向量 NP 幅角 t - π/2（度）
+  \pgfmathsetmacro{\angPM}{\tdeg-180}        % 公式：向量 PM 幅角 t - π（度）
+  \pgfmathsetmacro{\Px}{\Nx+\a*\trad*cos(\angNP)} % 公式：点 P 横坐标
+  \pgfmathsetmacro{\Py}{\Ny+\a*\trad*sin(\angNP)} % 公式：点 P 纵坐标
+  \pgfmathsetmacro{\Mx}{\Px+\b*cos(\angPM)}  % 公式：动点 M 横坐标
+  \pgfmathsetmacro{\My}{\Py+\b*sin(\angPM)}  % 公式：动点 M 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O
+  \ZXpt{A}{({\Ox+\a}, \Oy)}                  % 公式：t=0 时切点 A(a, 0)
+  \ZXpt{M0}{({\Ox+\a-\b}, \Oy)}              % 公式：t=0 时动点初始位置 M0(a-b, 0)
+  \ZXpt{N}{(\Nx, \Ny)}                       % 公式：切点 N
+  \ZXpt{P}{(\Px, \Py)}                       % 公式：l 上点 P（NP = at）
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：伸展渐开线上点 M
+  \ZXpt{Ltop}{({\Nx-\extNL*cos(\angNP)}, {\Ny-\extNL*sin(\angNP)})} % 实测：切线 l 左上端
+  \ZXpt{Lbot}{({\Px+\extPR*cos(\angNP)}, {\Py+\extPR*sin(\angNP)})} % 实测：切线 l 右下延伸端
+  \ZXpt{Nref}{({\Nx+\refN}, \Ny)}            % 实测：过 N 水平参考线端点
+  \ZXpt{Pref}{({\Px+\refP}, \Py)}            % 实测：过 P 水平参考线端点
+
+  % ---- 线条 ----
+  % 1. 坐标轴 x, y（右端、上端单向箭头）及 x 轴上 t=0 时向左指示箭头（A -> M0）
+  \draw[zx main, ->] (\axL, \Oy) -- (\axR, \Oy); % 实测：x 轴
+  \draw[zx main, ->] (\Ox, \ayB) -- (\Ox, \ayT); % 实测：y 轴
+  \draw[zx main, ->] (A) -- (M0);            % 公式：t=0 时 x 轴上向左向量箭头（长 b）
+  % 2. 定圆 O
+  \draw[zx main] (O) circle (\a);            % 公式：定圆 O（半径 a）
+  % 3. 切线 l（Ltop -- N 及 P -- Lbot 段无箭头；向量 ON, NP, PM, OM 各带箭头）
+  \draw[zx main] (Ltop) -- (N);              % 实测：切线 l 左上段
+  \draw[zx main] (P) -- (Lbot);              % 实测：切线 l 右下延伸段
+  \draw[zx main, ->, shorten >=0.50mm] (O) -- (N); % 公式：向量 ON
+  \draw[zx main, ->, shorten >=0.50mm] (N) -- (P); % 公式：向量 NP
+  \draw[zx main, ->, shorten >=0.50mm] (P) -- (M); % 公式：向量 PM
+  \draw[zx main, ->, shorten >=0.50mm] (O) -- (M); % 公式：向量 OM
+  % 4. 过 N、P 水平向右参考细线
+  \draw[zx thin] (N) -- (Nref);              % 实测：过 N 水平参考线
+  \draw[zx thin] (P) -- (Pref);              % 实测：过 P 水平参考线
+  % 5. 三个带箭头角弧：O 处 t（逆时针）、N 处 t-π/2（顺时针）、P 处 t-π（顺时针）
+  \draw[zx thin, ->] ($(O)+(0:\rT)$) arc[start angle=0, end angle=\tdeg, radius=\rT]; % 实测：角 t 弧
+  \draw[zx thin, ->] ($(N)+(0:\rN)$) arc[start angle=0, end angle=\angNP, radius=\rN]; % 实测：角 t-π/2 弧
+  \draw[zx thin, ->] ($(P)+(0:\rP)$) arc[start angle=0, end angle=\angPM, radius=\rP]; % 实测：角 t-π 弧
+
+  % ---- 关键点记号（4 个实心黑点：O, N, P, M）----
+  \foreach \pt in {O, N, P, M} {
+    \node[zx dot] at (\pt) {};               % 原图：O, N, P, M 为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (21.05, 40.35) {$y$};   % 实测：y 轴上端左侧
+  \node[zx label] at (48.20, 17.60) {$x$};   % 实测：x 轴右端下方
+  \node[zx label] at (16.25, 38.45) {$l$};   % 实测：切线 l 左上端左侧
+  \node[zx label] at (20.90, 17.15) {$O$};   % 实测：原点 O 左下方
+  \node[zx label] at (30.40, 33.45) {$N$};   % 实测：切点 N 上方
+  \node[zx label] at (25.75, 26.80) {$a$};   % 实测：半径 ON 左侧
+  \node[zx label] at (26.10, 21.15) {$t$};   % 实测：角 t 弧右侧
+  \node[zx label] at (37.85, 30.15) {$t-\dfrac{\pi}{2}$}; % 实测：角 t-π/2 弧右侧
+  \node[zx label] at (43.80, 26.10) {$P$};   % 实测：点 P 上方
+  \node[zx label] at (40.80, 23.30) {$b$};   % 实测：线段 PM 左侧
+  \node[zx label] at (43.25, 20.60) {$M$};   % 实测：点 M 右下方
+  \node[zx label] at (49.95, 22.80) {$t-\pi$}; % 实测：角 t-π 右侧
+\end{tikzpicture}

@@ -1,0 +1,77 @@
+%% 图 95.1　《形形色色的曲线》　扫描 PDF p.176 ／ 原书第 168 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图95.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 41.7 × 26.9 mm（已切掉底部图注 7.28 mm），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{13.45}                             % 实测：极点 O 横坐标
+  \def\Oy{17.95}                             % 实测：极点 O 与极轴纵坐标
+  \def\cScale{18.90}                         % 拟合：对数螺线 ρ = C·exp(mθ) 在 θ=0 处极径
+  \def\mRate{0.275}                          % 拟合：对数螺线增长率 m
+  \def\thMrad{-0.323}                        % 实测：动点 M 极角 θ ≈ -18.5°（弧度）
+  \def\tMin{-7.92}                           % 实测：螺线内端止于 θ ≈ -454°
+  \def\tMax{0.065}                           % 实测：螺线外端止于 θ ≈ +3.7°
+  \def\rAxis{23.80}                          % 实测：极轴长度（至 x=37.25）
+  \def\rMext{22.20}                          % 实测：射线 OM 延长线总长
+  \def\lenTdown{9.90}                        % 实测：切线从 M 向左下过 N 延伸长度（至 T）
+  \def\lenTup{9.80}                          % 实测：切线从 M 向右上延伸长度（至 P）
+
+  % ---- 导出量（第 95 节：tg ψ = 1/m，sin ψ = 1/sqrt(1+m^2)，ON ⊥ MT，θ_1 = θ - (π/2 - ψ)）----
+  \pgfmathsetmacro{\thMdeg}{deg(\thMrad)}                         % 公式：θ（度）
+  \pgfmathsetmacro{\psiRad}{atan2(1, \mRate)*pi/180}              % 公式：ψ（弧度），由 tg ψ = 1/m
+  \pgfmathsetmacro{\psiDeg}{deg(\psiRad)}                         % 公式：ψ（度）
+  \pgfmathsetmacro{\thNrad}{\thMrad - (pi/2 - \psiRad)}           % 公式：θ_1 = θ - (π/2 - ψ)
+  \pgfmathsetmacro{\thNdeg}{deg(\thNrad)}                         % 公式：θ_1（度）
+  \pgfmathsetmacro{\rM}{\cScale*exp(\mRate*\thMrad)}              % 公式：ρ = C·exp(mθ)
+  \pgfmathsetmacro{\rN}{\rM*sin(\psiDeg)}                         % 公式：ρ_1 = ρ·sin ψ
+  \pgfmathsetmacro{\tanDeg}{\thMdeg + \psiDeg}                    % 公式：切线方向角 θ + ψ（度）
+  \pgfmathsetmacro{\Mx}{\Ox + \rM*cos(\thMdeg)}                   % 公式：点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \rM*sin(\thMdeg)}                   % 公式：点 M 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ox + \rN*cos(\thNdeg)}                   % 公式：垂足 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy + \rN*sin(\thNdeg)}                   % 公式：垂足 N 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                            % 实测：极点 O
+  \ZXpt{M}{(\Mx, \My)}                                            % 公式：螺线上动点 M
+  \ZXpt{N}{(\Nx, \Ny)}                                            % 公式：垂足 N
+  \ZXpt{Mext}{({\Ox + \rMext*cos(\thMdeg)}, {\Oy + \rMext*sin(\thMdeg)})} % 实测/公式：OM 延长线端
+  \ZXpt{T}{({\Mx - \lenTdown*cos(\tanDeg)}, {\My - \lenTdown*sin(\tanDeg)})} % 公式：切线下端
+  \ZXpt{P}{({\Mx + \lenTup*cos(\tanDeg)}, {\My + \lenTup*sin(\tanDeg)})}     % 公式：切线上端
+
+  % ---- 对数螺线（粗实线）----
+  \draw[zx thick] plot[domain=\tMin:\tMax, samples=320, variable=\t]
+    ({\Ox + \cScale*exp(\mRate*\t)*cos(deg(\t))},
+     {\Oy + \cScale*exp(\mRate*\t)*sin(deg(\t))});                 % 公式：ρ = C·exp(mθ)
+
+  % ---- 极轴、OM 延长线、ON 垂线与切线 TP（中实线，原图均无箭头、N 处无直角号）----
+  \draw[zx main] (O) -- ({\Ox + \rAxis}, \Oy);                    % 实测：极轴（右端无箭头）
+  \draw[zx main] (O) -- (Mext);                                   % 公式：极半径 OM 并延长过 M
+  \draw[zx main] (O) -- (N);                                      % 公式：垂足线段 ON
+  \draw[zx main] (T) -- (P);                                      % 公式：过 M 之切线（T 至 P）
+
+  % ---- 角弧（共 2 个箭头：θ 弧与 θ_1 弧顺时针下端各有 1 个箭头；ψ 弧无箭头）----
+  \draw[zx thin, -{Stealth[length=1.4mm, width=0.85mm]}]
+    ({\Ox + 7.70}, \Oy) arc[start angle=0, end angle=\thMdeg, radius=7.70]; % 实测：角 θ 弧（带顺时针箭头）
+  \draw[zx thin, -{Stealth[length=1.4mm, width=0.85mm]}]
+    ({\Ox + 6.35}, \Oy) arc[start angle=0, end angle=\thNdeg, radius=6.35]; % 实测：角 θ_1 弧（带顺时针箭头）
+  \draw[zx thin] ({\Mx + 2.00*cos(\thMdeg)}, {\My + 2.00*sin(\thMdeg)})
+    arc[start angle=\thMdeg, end angle=\tanDeg, radius=2.00];     % 实测：角 ψ 弧（无箭头）
+
+  % ---- 关键点记号（O 为空心圆圈，M、N 为实心点）----
+  \node[zx odot] at (O) {};
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (N) {};
+
+  % ---- 标注（共 10 处，位置照原图实测中心）----
+  \node[zx label] at (12.15, 18.00) {$O$};                        % 实测（按叠图微调）
+  \node[zx label] at (35.75, 22.30) {$P$};                        % 实测
+  \node[zx label] at (22.35, 16.45) {$\theta$};                   % 实测（按叠图调至角弧右侧）
+  \node[zx label] at (20.70, 14.05) {$\theta_1$};                 % 实测（按细节图下移防贴 OM）
+  \node[zx label] at (25.45, 15.10) {$\rho$};                     % 实测（按 check 微调）
+  \node[zx label] at (21.50, 10.65) {$\rho_1$};                   % 实测（按 check 微调）
+  \node[zx label] at (33.15, 13.70) {$\psi$};                     % 实测
+  \node[zx label] at (29.85, 10.05) {$M$};                        % 实测
+  \node[zx label] at (27.95, 7.20) {$N$};                         % 实测
+  \node[zx label] at (22.85, 2.35) {$T$};                         % 实测（按 check 微调）
+\end{tikzpicture}

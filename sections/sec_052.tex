@@ -7,23 +7,7 @@
 \end{minipage}\hfill
 \begin{minipage}[c]{0.40\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.78, line cap=round, line join=round]
-    \def\r{0.72}
-    \def\R{1.48}
-    % 渐开线参数 t_max = sqrt((R/r)^2 - 1) = sqrt(3.225) ≈ 1.796
-    \pgfmathsetmacro{\tmax}{sqrt((\R/\r)^2 - 1)}
-
-    % 36 片均匀分布的圆渐伸线（矽钢片）
-    \foreach \k in {0,10,...,350} {
-      \draw[thin, rotate=\k, domain=0:\tmax, samples=22, variable=\t]
-        plot ({\r*(cos(\t r) + \t*sin(\t r))},
-              {\r*(sin(\t r) - \t*cos(\t r))});
-    }
-
-    % 内圆与外圆轮廓
-    \draw[thick, fill=white] (0,0) circle (\r);
-    \draw[thick] (0,0) circle (\R);
-  \end{tikzpicture}
+  \input{figures/fig052_1}
   \captionof*{figure}{图\ 52.1}
 \end{minipage}
 
@@ -46,56 +30,7 @@
 \noindent
 \begin{minipage}[c]{0.46\textwidth}
   \centering
-  \begin{tikzpicture}[scale=0.84, >=Stealth, line cap=round, line join=round]
-    \def\r{0.72}
-    \def\tmax{1.90}
-    \def\halfd{0.055}
-    \pgfmathsetmacro{\rhoM}{\r*sqrt(1 + \tmax*\tmax)}
-    \pgfmathsetmacro{\angM}{deg(\tmax) - atan(\tmax)}
-    \coordinate (O) at (0, 0);
-    \coordinate (A) at (\r, 0);
-    \coordinate (M) at (\angM:\rhoM);
-
-    % 内外圆
-    \draw[thick] (O) circle (\r);
-    \draw[thin] (O) circle (\rhoM);
-
-    % 极轴 OA 及其延长与极半径 OM
-    \draw[->] (O) -- ({\rhoM+0.35}, 0);
-    \draw[->] (O) -- (\angM:{\rhoM+0.38});
-
-    % 矽钢片中心线（渐伸线）及其等距虚线轮廓（厚度 delta）
-    \draw[very thick, curveblue, domain=0:2.32, samples=48, variable=\t]
-      plot ({\r*(cos(\t r) + \t*sin(\t r))},
-            {\r*(sin(\t r) - \t*cos(\t r))});
-    \draw[densely dashed, domain=0:2.32, samples=48, variable=\t]
-      plot ({\r*(cos(\t r) + \t*sin(\t r)) - \halfd*sin(\t r)},
-            {\r*(sin(\t r) - \t*cos(\t r)) + \halfd*cos(\t r)});
-    \draw[densely dashed, domain=0:2.32, samples=48, variable=\t]
-      plot ({\r*(cos(\t r) + \t*sin(\t r)) + \halfd*sin(\t r)},
-            {\r*(sin(\t r) - \t*cos(\t r)) - \halfd*cos(\t r)});
-
-    % 厚度 delta 指示（置于渐伸线最外端，远离 OM）
-    \pgfmathsetmacro{\tx}{\r*(cos(2.32 r) + 2.32*sin(2.32 r))}
-    \pgfmathsetmacro{\ty}{\r*(sin(2.32 r) - 2.32*cos(2.32 r))}
-    \draw[<-, thin] ({\tx - \halfd*sin(2.32 r)}, {\ty + \halfd*cos(2.32 r)})
-      -- ({\tx - 0.28*sin(2.32 r)}, {\ty + 0.28*cos(2.32 r)});
-    \draw[<-, thin] ({\tx + \halfd*sin(2.32 r)}, {\ty - \halfd*cos(2.32 r)})
-      -- ({\tx + 0.28*sin(2.32 r)}, {\ty - 0.28*cos(2.32 r)});
-    \node[right=1pt, font=\scriptsize] at ({\tx + 0.24*sin(2.32 r)}, {\ty - 0.24*cos(2.32 r)}) {$\delta$};
-
-    % 角度 theta
-    \draw (0.34, 0) arc (0:\angM:0.34);
-    \node[font=\scriptsize] at ({\angM/2}:0.49) {$\theta$};
-
-    % 标点与标签
-    \fill (O) circle (1.1pt) node[below left=-2pt, font=\scriptsize] {$O$};
-    \fill (A) circle (1.1pt) node[below right=-2pt, font=\scriptsize] {$A$};
-    \fill (M) circle (1.2pt) node[above right=1pt, font=\scriptsize] {$M(\rho,\theta)$};
-    \node[below, font=\scriptsize] at (0.40, 0) {$r$};
-    \node[above left=-2pt, font=\scriptsize] at (\angM:{0.56*\rhoM}) {$\rho$};
-    \node[below right=-1pt, font=\scriptsize] at ({\r*(cos(1.15 r)+1.15*sin(1.15 r))}, {\r*(sin(1.15 r)-1.15*cos(1.15 r))}) {$s$};
-  \end{tikzpicture}
+  \input{figures/fig052_2}
   \captionof*{figure}{图\ 52.2}
 \end{minipage}%
 \hfill

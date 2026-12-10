@@ -5,38 +5,7 @@
 \begin{minipage}[t]{0.38\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
-    % 底座圆盘（椭圆透视及厚度）
-    \draw[thick] (-0.75, -1.08) arc (180:360:0.75 and 0.25);
-    \draw[thick, fill=white] (0, -0.96) ellipse (0.75 and 0.25);
-    \draw[thick] (-0.75, -0.96) -- (-0.75, -1.08);
-    \draw[thick] (0.75, -0.96) -- (0.75, -1.08);
-
-    % 藤圈后半段（厚实双线环带，内切于小圆柱右侧，被圆柱遮挡部分先画）
-    \begin{scope}[shift={(-0.49, 0.34)}, rotate=-6]
-      \draw[curveblue, line width=3.6pt] (0:0.62 and 0.24) arc (0:185:0.62 and 0.24);
-      \draw[curveblue!14, line width=1.8pt] (0:0.62 and 0.24) arc (0:185:0.62 and 0.24);
-    \end{scope}
-
-    % 小圆柱（木桩般厚实比例，白底遮挡藤圈后段并补柱面阴影线）
-    \fill[white] (-0.11, -0.96) rectangle (0.11, 1.38);
-    \draw[black!35, very thin] (0.045, -0.98) -- (0.045, 1.35);
-    \draw[black!45, very thin] (0.080, -0.97) -- (0.080, 1.36);
-    \draw[black!25, very thin] (-0.075, -0.97) -- (-0.075, 1.36);
-    \draw[thick] (-0.11, -0.96) -- (-0.11, 1.38);
-    \draw[thick] (0.11, -0.96) -- (0.11, 1.38);
-    \draw[thick, fill=white] (0, 1.38) ellipse (0.11 and 0.038);
-    \draw[thick] (-0.11, -0.96) arc (180:360:0.11 and 0.04);
-
-    % 藤圈前半段（在圆柱前方绕过，无缝衔接后半段）
-    \begin{scope}[shift={(-0.49, 0.34)}, rotate=-6]
-      \draw[curveblue, line width=3.6pt] (180:0.62 and 0.24) arc (180:362:0.62 and 0.24);
-      \draw[curveblue!14, line width=1.8pt] (178:0.62 and 0.24) arc (178:364:0.62 and 0.24);
-    \end{scope}
-
-    % 旋转方向箭头（与藤圈共面的水平扁椭圆弧，表示绕柱水平旋转）
-    \draw[->, thick] ($(0, -0.28) + (15:0.35 and 0.11)$) arc (15:-170:0.35 and 0.11);
-  \end{tikzpicture}
+  \input{figures/fig037_1.tex}
   \captionof*{figure}{图\ 37.1}
 \end{minipage}
 \hfill
@@ -69,49 +38,7 @@
 \begin{minipage}[t]{0.45\textwidth}
   \vspace{0pt}
   \centering
-  \begin{tikzpicture}[scale=0.84, >=Stealth, line cap=round, line join=round]
-    % R = 0.46, m = 3.13 => mR = 1.44, mt = 58 deg, t = 15 deg, h = 1.80
-    \def\R{0.46}
-    \def\mR{1.44}
-    \def\mt{58}
-    \def\tdeg{15}
-    \def\h{1.80}
-    \pgfmathsetmacro{\alp}{\mt - 180}
-    \pgfmathsetmacro{\bet}{\mt - \tdeg}
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\R, 0);
-    \coordinate (N) at ({\R*cos(\mt)}, {\R*sin(\mt)});
-    \coordinate (C) at ({(\mR-\R)*cos(\alp)}, {(\mR-\R)*sin(\alp)});
-    \coordinate (B) at ({(\mR-\R)*cos(\alp) + \mR*cos(\bet)}, {(\mR-\R)*sin(\alp) + \mR*sin(\bet)});
-    \coordinate (M) at ({(\mR-\R)*cos(\alp) + \h*cos(\bet)}, {(\mR-\R)*sin(\alp) + \h*sin(\bet)});
-
-    % 坐标轴
-    \draw[->] (-2.10, 0) -- (1.25, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -2.40) -- (0, 0.95) node[left, font=\footnotesize] {$y$};
-
-    % 定圆 O 与动圆 C
-    \draw[thick] (O) circle (\R);
-    \draw (C) circle (\mR);
-
-    % 射线 CN, CM 与水平辅助线
-    \draw (C) -- (N);
-    \draw (C) -- (M);
-    \draw[thin] (C) -- ++(0.75, 0);
-
-    % 角度 alpha 与 beta
-    \draw (0.17, 0) arc (0:\alp:0.17);
-    \node[font=\scriptsize, fill=white, inner sep=0.3pt] at (-52:0.32) {$\alpha$};
-    \draw ($(C) + (0:0.25)$) arc (0:\bet:0.25);
-    \node[font=\scriptsize] at ($(C) + ({0.5*\bet}:0.43)$) {$\beta$};
-
-    % 关键点与标签
-    \fill (O) circle (1.3pt) node[above left=-1pt, font=\scriptsize] {$O$};
-    \fill (A) circle (1.3pt) node[below right=-2pt, font=\scriptsize] {$A$};
-    \fill (N) circle (1.3pt) node[above right=-2pt, font=\scriptsize] {$N$};
-    \fill (C) circle (1.3pt) node[below left=-1pt, font=\scriptsize] {$C$};
-    \fill (B) circle (1.3pt) node[right=1pt, font=\scriptsize] {$B$};
-    \fill (M) circle (1.4pt) node[above right=-2pt, font=\scriptsize] {$M$};
-  \end{tikzpicture}
+  \input{figures/fig037_2}
   \captionof*{figure}{图\ 37.2}
 \end{minipage}
 

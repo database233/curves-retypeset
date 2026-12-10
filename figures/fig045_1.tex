@@ -1,0 +1,39 @@
+%% 图 45.1　《形形色色的曲线》　扫描 PDF p.85 ／ 原书第 77 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图45.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 20.3 × 19.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Cx{14.314}                            % 拟合：曲线中心横坐标（fit 中位残差 0.116 mm）
+  \def\Cy{8.673}                             % 拟合：曲线中心纵坐标（fit 中位残差 0.116 mm）
+  \def\lval{4.03}                            % 拟合：圆心距 l（fit 后按最佳匹配比例 0.98 校准至严格 1:1）
+  \def\hval{3.47}                            % 拟合：刀尖半径 h（fit 后按最佳匹配比例 0.98 校准，正文 m = 1/3）
+
+  % ---- 导出量（正文：m = 1/3，周期 6π；按 J1 照原书方位旋转 180°）----
+  \pgfmathsetmacro{\rmax}{\lval+\hval}       % 公式：最大极径 l + h
+  \pgfmathsetmacro{\rmin}{\lval-\hval}       % 公式：最小极径 l - h（核边中点距中心）
+  \pgfmathsetmacro{\cosA}{\lval/(2*\hval)}   % 公式：自交点参数余弦 cos(θ/3) = l/(2h)
+  \pgfmathsetmacro{\rint}{\lval*\cosA+\hval*(2*\cosA*\cosA-1)} % 公式：自交点到中心距离
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Cx, \Cy)}                       % 拟合：曲线中心 O
+  \ZXpt{Pmax}{({\Cx-\rmax}, \Cy)}            % 公式：左侧瓣尖（θ = 0，距 O 为 l + h）
+  \ZXpt{Pmin}{({\Cx+\rmin}, \Cy)}            % 公式：右侧核边中点（θ = 3π，距 O 为 l - h）
+
+  % ---- 中心三角形“核”斜排线（纯黑细线，不用 pattern）----
+  \begin{scope}
+    \clip
+      ({\Cx-\rint}, \Cy) --
+      ({\Cx+\rint*cos(60)}, {\Cy+\rint*sin(60)}) --
+      ({\Cx+\rint*cos(-60)}, {\Cy+\rint*sin(-60)}) -- cycle;
+    \foreach \dy in {-0.85, -0.42, 0.01, 0.44, 0.87} { % 实测：核内微斜排线（间距 0.43 mm）
+      \draw[zx thin] ({\Cx-1.6}, {\Cy+\dy-0.25}) -- ({\Cx+1.6}, {\Cy+\dy+0.25});
+    }
+  \end{scope}
+
+  % ---- 刀尖轨迹曲线（m = 1/3，θ ∈ [0, 1080°]，照原书方位转 180°）----
+  \draw[zx thick, smooth, domain=0:1080, samples=240, variable=\t]
+    plot ({\Cx - \lval*cos(\t/3) - \hval*cos(2*\t/3)},
+          {\Cy - \lval*sin(\t/3) + \hval*sin(2*\t/3)}); % 公式：第 45 节参数方程（m = 1/3）
+\end{tikzpicture}

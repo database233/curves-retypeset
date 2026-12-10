@@ -1,0 +1,66 @@
+%% 图 16.2　《形形色色的曲线》　扫描 PDF p.32 ／ 原书第 24 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图16.2.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 47.7 × 54.8 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{10.65}                             % 拟合：联合拟合摆线及坐标轴原点 O 横坐标
+  \def\Oy{7.40}                              % 拟合：联合拟合摆线及坐标轴原点 O 纵坐标
+  \def\r{8.70}                               % 拟合：半拱摆线与渐伸线滚圆半径（兼顾 K 高度与 BA 宽度）
+  \def\tone{1.50}                            % 实测：第一（左上未标字母）切点参数 theta_1
+  \def\ttwo{2.20}                            % 实测：第二（切点 M-N）切点参数 theta_2（对齐原图 M 与水平线）
+  \def\hLen{8.60}                            % 实测：M 处向右水平参考短线长度 (mm)
+  \def\angRad{4.40}                          % 实测：夹角 alpha 圆弧半径 (mm)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：原点 O
+  \ZXpt{B}{({\Ox + pi*\r}, \Oy)}             % 公式：垂足 B(pi*r, 0)
+  \ZXpt{A}{({\Ox + pi*\r}, {\Oy + 2*\r})}    % 公式：拱顶 A(pi*r, 2r)
+  \ZXpt{K}{(\Ox, {\Oy + 4*\r})}              % 公式：渐伸线终点 K(0, 4r)
+
+  \ZXpt{M1}{({\Ox + \r*(\tone - sin(\tone r))}, {\Oy + \r*(1 - cos(\tone r))})}        % 公式：未标注切点 M1
+  \ZXpt{N1}{({\Ox + \r*(\tone + sin(\tone r))}, {\Oy + 2*\r + \r*(1 + cos(\tone r))})} % 公式：未标注端点 N1
+  \pgfmathsetmacro{\Mx}{\Ox + \r*(\ttwo - sin(\ttwo r))}                               % 公式：切点 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy + \r*(1 - cos(\ttwo r))}                                   % 公式：切点 M 纵坐标
+  \ZXpt{M}{(\Mx, \My)}                                                                 % 公式：切点 M
+  \ZXpt{N}{({\Ox + \r*(\ttwo + sin(\ttwo r))}, {\Oy + 2*\r + \r*(1 + cos(\ttwo r))})}  % 公式：笔尖点 N
+  \ZXpt{H}{({\Mx + \hLen}, \My)}                                                       % 实测：M 处水平短线右端点
+
+  % ---- 线条 ----
+  % 坐标轴（带箭头）与垂线 AB
+  \draw[zx main, ->] (4.32, \Oy) -- (43.18, \Oy);        % 实测：x 轴左右端点
+  \draw[zx main, ->] (\Ox, 1.10) -- (\Ox, 49.61);        % 实测：y 轴上下端点
+  \draw[zx thin] (B) -- (A);                             % 公式：垂线 BA
+
+  % 半拱摆线 OA（粗实线）与渐伸线 AK（虚线）
+  \draw[zx thick]
+    plot[domain=0:3.14159265, samples=90, variable=\t]
+      ({\Ox + \r*(\t - sin(\t r))}, {\Oy + \r*(1 - cos(\t r))}); % 公式：半拱摆线 OA
+  \draw[zx main, zx dash]
+    plot[domain=0:3.14159265, samples=90, variable=\t]
+      ({\Ox + \r*(\t + sin(\t r))}, {\Oy + 2*\r + \r*(1 + cos(\t r))}); % 公式：渐伸线 AK（虚线）
+
+  % 两条切线段 M1N1 与 MN、M 处水平实短线、alpha 角弧
+  \draw[zx thin] (M1) -- (N1);                           % 公式：上方第一条拉直切线
+  \draw[zx thin] (M) -- (N);                             % 公式：下方切线 MN
+  \draw[zx thin] (M) -- (H);                             % 实测：过 M 的水平短实线
+  \pgfmathsetmacro{\alphaDeg}{90 - \ttwo*180/pi/2}       % 公式：切线倾角 alpha = pi/2 - theta_2/2 (度)
+  \draw[zx thin] ({\Mx + \angRad}, \My) arc (0:\alphaDeg:\angRad); % 公式：夹角 alpha 圆弧
+
+  % ---- 实心点（O, A, M1, N1, M, N；B 与 K 无点）----
+  \foreach \P in {O, A, M1, N1, M, N} {
+    \node[zx dot] at (\P) {};                            % 原图：6 个实心圆点
+  }
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (8.82, 47.65) {$y$};                % 实测：y 轴箭头左旁
+  \node[zx label] at (9.14, 43.21) {$K$};                % 实测：K 点左旁
+  \node[zx label] at (37.51, 30.15) {$N$};               % 实测：N 点右上方
+  \node[zx label] at (39.24, 25.86) {$A$};               % 实测：A 点右旁
+  \node[zx label] at (28.87, 22.16) {$\alpha$};          % 实测：alpha 角内侧右旁
+  \node[zx label] at (23.85, 18.92) {$M$};               % 实测：M 点下方
+  \node[zx label] at (9.46, 5.48) {$O$};                 % 实测：O 点左下方
+  \node[zx label] at (36.62, 5.15) {$B$};                % 实测：B 点下方
+  \node[zx label] at (40.95, 4.89) {$x$};                % 实测：x 轴箭头下方
+\end{tikzpicture}

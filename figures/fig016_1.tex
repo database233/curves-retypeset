@@ -1,0 +1,80 @@
+%% 图 16.1　《形形色色的曲线》　扫描 PDF p.32 ／ 原书第 24 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图16.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 37.0 × 45.8 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{5.08}                              % 拟合：原图实测摆线原点 O 横坐标
+  \def\Oy{4.15}                              % 拟合：原图实测底边 OB 纵坐标
+  \def\r{8.58}                               % 拟合：联合原图 OK/OB 及曲线轨迹定滚圆半径
+  \def\tone{1.15}                            % 实测：第 1 条细线切点参数 theta_1
+  \def\ttwo{1.54}                            % 实测：第 2 条细线切点参数 theta_2
+  \def\tthree{1.97}                          % 实测：第 3 条细线切点参数 theta_3
+  \def\tfour{2.36}                           % 实测：第 4 条细线切点参数 theta_4
+  \def\tfive{2.76}                           % 实测：第 5 条细线切点参数 theta_5
+  \def\hStep{1.10}                           % 实测：木板斜线剖面水平步距 (mm)
+  \def\hSlope{-1.257}                        % 实测：木板斜线斜率 tan(-51.5 deg)
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 拟合：摆线半拱起点 O
+  \ZXpt{B}{({\Ox + pi*\r}, \Oy)}             % 公式：摆线板右下直角点 (pi*r, 0)
+  \ZXpt{A}{({\Ox + pi*\r}, {\Oy + 2*\r})}    % 公式：摆线拱顶点 (pi*r, 2r)
+  \ZXpt{K}{(\Ox, {\Oy + 4*\r})}              % 公式：细线完全伸直终点 (0, 4r)
+
+  \ZXpt{M1}{({\Ox + \r*(\tone - sin(\tone r))}, {\Oy + \r*(1 - cos(\tone r))})}           % 公式：第 1 切点 M1
+  \ZXpt{N1}{({\Ox + \r*(\tone + sin(\tone r))}, {\Oy + 2*\r + \r*(1 + cos(\tone r))})}    % 公式：第 1 端点 N1
+  \ZXpt{M2}{({\Ox + \r*(\ttwo - sin(\ttwo r))}, {\Oy + \r*(1 - cos(\ttwo r))})}           % 公式：第 2 切点 M2
+  \ZXpt{N2}{({\Ox + \r*(\ttwo + sin(\ttwo r))}, {\Oy + 2*\r + \r*(1 + cos(\ttwo r))})}    % 公式：第 2 端点 N2
+  \ZXpt{M3}{({\Ox + \r*(\tthree - sin(\tthree r))}, {\Oy + \r*(1 - cos(\tthree r))})}     % 公式：第 3 切点 M3
+  \ZXpt{N3}{({\Ox + \r*(\tthree + sin(\tthree r))}, {\Oy + 2*\r + \r*(1 + cos(\tthree r))})} % 公式：第 3 端点 N3
+  \ZXpt{M4}{({\Ox + \r*(\tfour - sin(\tfour r))}, {\Oy + \r*(1 - cos(\tfour r))})}       % 公式：第 4 切点 M4
+  \ZXpt{N4}{({\Ox + \r*(\tfour + sin(\tfour r))}, {\Oy + 2*\r + \r*(1 + cos(\tfour r))})} % 公式：第 4 端点 N4
+  \ZXpt{M5}{({\Ox + \r*(\tfive - sin(\tfive r))}, {\Oy + \r*(1 - cos(\tfive r))})}       % 公式：第 5 切点 M5
+  \ZXpt{N5}{({\Ox + \r*(\tfive + sin(\tfive r))}, {\Oy + 2*\r + \r*(1 + cos(\tfive r))})} % 公式：第 5 端点 N5
+
+  % ---- 木板剖面斜线（不用 pattern，裁剪后逐条绘制纯黑细线）----
+  \begin{scope}
+    \clip (O) -- (B) -- (A)
+      -- plot[domain=3.14159265:0, samples=80, variable=\t]
+        ({\Ox + \r*(\t - sin(\t r))}, {\Oy + \r*(1 - cos(\t r))})
+      -- cycle;                              % 公式：木板 OAB 内部区域裁剪边界
+    \pgfmathsetmacro{\dyBoard}{2*\r}         % 公式：木板高度 2r
+    \pgfmathsetmacro{\dxTilt}{-\dyBoard/\hSlope} % 公式：单条斜线跨越木板高度时的水平跨度
+    \foreach \k in {-2,...,40} {
+      \pgfmathsetmacro{\xbot}{\Ox + \k*\hStep} % 实测：斜线在底边 y=Oy 上的截距
+      \draw[zx thin] (\xbot, \Oy) -- ({\xbot - \dxTilt}, {\Oy + \dyBoard}); % 实测：倾角 -51.5 度细斜线
+    }
+  \end{scope}
+
+  % ---- 线条 ----
+  % 木板直边与完全伸直细线 OK
+  \draw[zx main] (O) -- (B) -- (A);          % 公式：木板底边 OB 与右高 BA
+  \draw[zx main] (O) -- (K);                 % 公式：完全伸直的细线 OK
+
+  % 摆线板弧 OA（粗实线）与笔尖轨迹 AK（虚线）
+  \draw[zx thick]
+    plot[domain=0:3.14159265, samples=90, variable=\t]
+      ({\Ox + \r*(\t - sin(\t r))}, {\Oy + \r*(1 - cos(\t r))}); % 公式：半拱摆线 OA
+  \draw[zx main, zx dash]
+    plot[domain=0:3.14159265, samples=90, variable=\t]
+      ({\Ox + \r*(\t + sin(\t r))}, {\Oy + 2*\r + \r*(1 + cos(\t r))}); % 公式：渐伸线 AK（虚线）
+
+  % 5 条拉直的细线 M_i N_i
+  \draw[zx thin] (M1) -- (N1);               % 公式：第 1 条拉直细线
+  \draw[zx thin] (M2) -- (N2);               % 公式：第 2 条拉直细线
+  \draw[zx thin] (M3) -- (N3);               % 公式：第 3 条拉直细线
+  \draw[zx thin] (M4) -- (N4);               % 公式：第 4 条拉直细线
+  \draw[zx thin] (M5) -- (N5);               % 公式：第 5 条拉直细线
+
+  % ---- 实心点（O, A, K 及 5 对 M_i, N_i；B 处无点）----
+  \foreach \P in {O, A, K, M1, M2, M3, M4, M5, N1, N2, N3, N4, N5} {
+    \node[zx dot] at (\P) {};                % 原图：各端点及中间切点/笔尖点为实心圆点
+  }
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (4.78, 1.25) {$O$};     % 实测：O 标在原点左下方（按叠图中心校准）
+  \node[zx label] at (31.12, 1.59) {$B$};    % 实测：B 标在底边右端下方（按叠图中心校准）
+  \node[zx label] at (33.75, 21.72) {$A$};   % 实测：A 标在拱顶右方（按叠图中心校准）
+  \node[zx label] at (5.12, 39.97) {$K$};    % 实测：K 标在顶端点上方（按叠图中心校准）
+\end{tikzpicture}

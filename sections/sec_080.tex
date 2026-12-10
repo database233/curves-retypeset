@@ -52,37 +52,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=0.82, >=Stealth, line cap=round, line join=round]
-    \def\r{1.15}
-    \def\th{46}
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\r, 0);
-    \coordinate (M) at ({\r*cos(\th)}, {\r*sin(\th)});
-    \coordinate (N) at ({\r*cos(\th)}, 0);
-    \coordinate (T) at (\r, {\r*tan(\th)});
-
-    \draw[->] (-1.45, 0) -- (1.65, 0) node[below, font=\scriptsize] {$x$};
-    \draw[->] (0, -1.45) -- (0, 1.55) node[left, font=\scriptsize] {$y$};
-
-    % 单位圆
-    \draw[very thick, curveblue] (O) circle (\r);
-
-    % 切线 AT, 射线 OT, 垂线 MN
-    \draw (A) -- (T);
-    \draw (O) -- (T);
-    \draw (M) -- (N);
-
-    % 角度 theta
-    \draw (0.32, 0) arc (0:\th:0.32);
-    \node[font=\scriptsize] at (23:0.46) {$\theta$};
-
-    \node[below left=0pt, font=\scriptsize] at (O) {$O$};
-    \node[below right=-1pt, font=\scriptsize] at (A) {$A$};
-    \node[below=1pt, font=\scriptsize] at (N) {$N$};
-    \fill (M) circle (1.3pt);
-    \node[font=\scriptsize] at ($(M)+(128:0.18)$) {$M$};
-    \fill (T) circle (1.3pt) node[above right=-1pt, font=\scriptsize] {$T$};
-  \end{tikzpicture}
+  \input{figures/fig080_1.tex}
   \captionof*{figure}{图\ 80.1}
 \end{minipage}
 \begin{gather*}
@@ -99,39 +69,7 @@
 \begin{minipage}[t]{0.42\textwidth}
   \vspace{2pt}
   \centering
-  \begin{tikzpicture}[scale=0.80, >=Stealth, line cap=round, line join=round]
-    \def\u{0.92}
-    \pgfmathsetmacro{\xm}{cosh(\u)}
-    \pgfmathsetmacro{\ym}{sinh(\u)}
-    \pgfmathsetmacro{\yt}{tanh(\u)}
-
-    \draw[->] (-0.45, 0) -- (2.15, 0) node[below, font=\scriptsize] {$x$};
-    \draw[->] (0, -1.65) -- (0, 1.85) node[left, font=\scriptsize] {$y$};
-
-    % 渐近线 y = +/- x
-    \draw[densely dashed] (-0.40, -0.40) -- (1.72, 1.72);
-    \draw[densely dashed] (-0.40, 0.40) -- (1.72, -1.72);
-
-    % 单位双曲线右支 x = cosh(t), y = sinh(t)
-    \draw[very thick, curveblue, domain=-1.28:1.28, samples=120, variable=\t]
-      plot ({cosh(\t)}, {sinh(\t)});
-
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (1, 0);
-    \coordinate (M) at (\xm, \ym);
-    \coordinate (N) at (\xm, 0);
-    \coordinate (T) at (1, \yt);
-
-    \draw (A) -- (T);
-    \draw (O) -- (M);
-    \draw (M) -- (N);
-
-    \node[fill=white, inner sep=0.3pt, font=\scriptsize] at (248:0.24) {$O$};
-    \node[below left=0.5pt, font=\scriptsize] at (A) {$A$};
-    \node[below=1pt, font=\scriptsize] at (N) {$N$};
-    \fill (M) circle (1.3pt) node[right=1pt, font=\scriptsize] {$M$};
-    \fill (T) circle (1.3pt) node[above left=0.5pt, fill=white, inner sep=0.3pt, font=\scriptsize] {$T$};
-  \end{tikzpicture}
+  \input{figures/fig080_2.tex}
   \captionof*{figure}{图\ 80.2}
 \end{minipage}
 \hfill

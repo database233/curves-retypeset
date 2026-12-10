@@ -1,0 +1,37 @@
+%% 图 97.1　《形形色色的曲线》　扫描 PDF p.180 ／ 原书第 172 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图97.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 38.7 × 34.2 mm（已切掉底部图注 6.1 mm），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Bx{4.75}                              % 实测：正三角形底边左顶点 B 横坐标
+  \def\By{4.95}                              % 实测：正三角形底边纵坐标
+  \def\aSide{29.40}                          % 实测：正三角形边长与圆弧半径 a
+
+  % ---- 导出量（第 97 节：正三角形 ABC 及分别以 A,B,C 为圆心、a 为半径的三条 60° 圆弧）----
+  \pgfmathsetmacro{\Cx}{\Bx + \aSide}                     % 公式：顶点 C 横坐标
+  \pgfmathsetmacro{\Cy}{\By}                              % 公式：顶点 C 纵坐标
+  \pgfmathsetmacro{\Ax}{\Bx + 0.5*\aSide}                 % 公式：顶点 A 横坐标
+  \pgfmathsetmacro{\Ay}{\By + \aSide*sqrt(3)/2}           % 公式：顶点 A 纵坐标
+  \pgfmathsetmacro{\MidBCy}{\Ay - \aSide}                 % 公式：圆弧 BC 底端中点纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{B}{(\Bx, \By)}                                    % 实测：顶点 B
+  \ZXpt{C}{(\Cx, \Cy)}                                    % 公式：顶点 C
+  \ZXpt{A}{(\Ax, \Ay)}                                    % 公式：顶点 A
+  \ZXpt{Pbc}{(\Ax, \MidBCy)}                              % 公式：底弧 BC 最低点
+
+  % ---- 正三角形三边（中虚线，无点无箭头）----
+  \draw[zx main, zx dash] (B) -- (C) -- (A) -- cycle;     % 公式：正三角形 ABC
+
+  % ---- 莱洛三角形三条 60° 圆弧（粗实线）----
+  \draw[zx thick] (B) arc[start angle=240, end angle=300, radius=\aSide]; % 公式：以 A 为圆心作弧 BC
+  \draw[zx thick] (C) arc[start angle=0, end angle=60, radius=\aSide];    % 公式：以 B 为圆心作弧 CA
+  \draw[zx thick] (A) arc[start angle=120, end angle=180, radius=\aSide]; % 公式：以 C 为圆心作弧 AB
+
+  % ---- 标注（共 3 处，位置照原图实测中心）----
+  \node[zx label] at (20.20, 32.10) {$A$};                % 实测
+  \node[zx label] at (3.05, 4.40) {$B$};                  % 实测
+  \node[zx label] at (35.30, 4.40) {$C$};                 % 实测
+\end{tikzpicture}

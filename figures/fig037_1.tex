@@ -1,0 +1,61 @@
+%% 图 37.1　《形形色色的曲线》　扫描 PDF p.67 ／ 原书第 59 页
+%% 按 review/插图复刻标准.md（v1.1 路线 A：纯 TikZ 立体透视与前后遮挡）复刻；复刻卡：review/复刻卡/图37.1.md
+%% 原图裁片 29.13 × 41.83 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  \useasboundingbox (4.0, 0.0) rectangle (25.5, 38.8); % 原图：紧贴墨迹外接框留白
+
+  % ---- 参数（由 orig.png 1:1 实测）----
+  \def\bx{15.85}                                      % 实测：圆座顶面椭圆中心 x
+  \def\by{6.85}                                       % 实测：圆座顶面椭圆中心 y
+  \def\brx{8.50}                                      % 实测：圆座椭圆横半轴
+  \def\bry{4.62}                                      % 实测：圆座椭圆纵半轴
+  \def\bth{1.88}                                      % 实测：圆座侧壁厚度
+  \def\px{16.45}                                      % 实测：竖直小圆柱轴线 x
+  \def\pr{0.82}                                       % 实测：小圆柱半径
+  \def\pyB{6.75}                                      % 实测：小圆柱底端 y
+  \def\pyT{36.25}                                     % 实测：小圆柱顶端 y
+  \def\rxC{11.85}                                     % 实测：藤圈中心 x
+  \def\ryC{22.35}                                     % 实测：藤圈中心 y
+  \def\rrx{6.88}                                      % 实测：藤圈椭圆横半轴
+  \def\rry{4.58}                                      % 实测：藤圈椭圆纵半轴
+  \def\rang{-5.0}                                     % 实测：藤圈微小倾角 (度)
+
+  % ---- 关键点 ----
+  \ZXpt{B}{(\bx, \by)}                                % 实测：底座圆心 B
+  \ZXpt{Pbot}{(\px, \pyB)}                            % 实测：立柱底端中心
+  \ZXpt{Ptop}{(\px, \pyT)}                            % 实测：立柱顶端中心
+  \ZXpt{C}{(\rxC, \ryC)}                              % 实测：藤圈中心 C
+  \ZXpt{BL}{(7.35, \by)}                              % 公式：底座最左端
+  \ZXpt{BR}{(24.35, \by)}                             % 公式：底座最右端                              % 实测：藤圈中心 C
+
+  % ---- 1. 底座圆盘（先画侧壁与底弧，再画白底顶面椭圆）----
+  \fill[white] ({\bx-\brx}, \by) -- ({\bx-\brx}, {\by-\bth})
+    arc[start angle=180, end angle=360, x radius=\brx, y radius=\bry]
+    -- ({\bx+\brx}, \by) -- cycle;
+  \draw[zx thick] ({\bx-\brx}, \by) -- ({\bx-\brx}, {\by-\bth})
+    arc[start angle=180, end angle=360, x radius=\brx, y radius=\bry]
+    -- ({\bx+\brx}, \by);
+  \draw[zx thick, fill=white] (\bx, \by) ellipse [x radius=\brx, y radius=\bry];
+
+  % ---- 2. 藤圈后半段（绕在立柱背后，先画以便被立柱遮挡）----
+  \begin{scope}[shift={(\rxC, \ryC)}, rotate=\rang]
+    \draw[line width=1.65pt, black] (\rrx, 0) arc[start angle=0, end angle=185, x radius=\rrx, y radius=\rry]; % 实测：粗黑藤圈后半弧
+  \end{scope}
+
+  % ---- 3. 竖直小圆柱（白底遮挡藤圈后段，再描左右母线与顶/底弧）----
+  \fill[white] ({\px-\pr}, \pyB) rectangle ({\px+\pr}, \pyT);
+  \draw[zx thick] ({\px-\pr}, \pyB) -- ({\px-\pr}, \pyT);
+  \draw[zx thick] ({\px+\pr}, \pyB) -- ({\px+\pr}, \pyT);
+  \draw[zx thick] ({\px-\pr}, \pyB) arc[start angle=180, end angle=360, x radius=\pr, y radius=0.45]; % 实测：立柱底接缝弧
+  \draw[zx thick, fill=white] (\px, \pyT) ellipse [x radius=\pr, y radius=0.42]; % 实测：立柱顶面椭圆
+
+  % ---- 4. 藤圈前半段（在立柱前方绕过，带微小白底托衬增强 3D 前后交错感）----
+  \begin{scope}[shift={(\rxC, \ryC)}, rotate=\rang]
+    \draw[line width=2.40pt, white] ({-\rrx*cos(6)}, {-\rry*sin(6)}) arc[start angle=186, end angle=354, x radius=\rrx, y radius=\rry]; % 版式：前半弧微白缘遮挡立柱
+    \draw[line width=1.65pt, black] (-\rrx, 0) arc[start angle=180, end angle=362, x radius=\rrx, y radius=\rry]; % 实测：粗黑藤圈前半弧
+  \end{scope}
+
+  % ---- 5. 右侧旋转方向弯箭头（照原图位于藤圈右下方，顺时针向下弯曲）----
+  \draw[zx thick, -{Stealth[length=2.4mm, width=1.35mm]}]
+    (20.45, 24.45) .. controls (21.55, 22.30) and (20.65, 20.10) .. (18.25, 18.60); % 实测：旋转弯箭头
+\end{tikzpicture}

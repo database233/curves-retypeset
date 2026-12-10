@@ -1,0 +1,66 @@
+%% 图 32.1　《形形色色的曲线》　扫描 PDF p.59 ／ 原书第 51 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图32.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 39.0 × 31.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{21.38}                             % 实测：旋转中心 O（虚线 MC 与 NA 交点，左右缘中点）横坐标
+  \def\Oy{11.77}                             % 实测：旋转中心 O 纵坐标
+  \def\rO{7.88}                              % 实测：圆弧 ABC 半径 r_O = OA = OB = OC
+  \def\dM{16.55}                             % 实测：对称圆心 M、N 至 O 的距离 OM = ON
+  \def\th{16.0}                              % 实测：直线 OC、OA 相对水平方向倾角（度）
+  \def\hP{7.96}                              % 实测：顶部小弧圆心 P 至 O 的竖直距离 OP
+  \def\axBot{1.02}                           % 实测：竖直对称轴下端 y 坐标
+  \def\axTop{28.53}                          % 实测：竖直对称轴上端 y 坐标
+
+  % ---- 导出几何参数 ----
+  \pgfmathsetmacro{\RM}{\dM+\rO}             % 公式：圆弧 CD（心 M）及 FA（心 N）半径 R_M = OM + OC
+  \pgfmathsetmacro{\Mx}{\Ox-\dM*cos(\th)}    % 公式：圆心 M 横坐标
+  \pgfmathsetmacro{\My}{\Oy-\dM*sin(\th)}    % 公式：圆心 M 纵坐标
+  \pgfmathsetmacro{\Nx}{\Ox+\dM*cos(\th)}    % 公式：圆心 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy-\dM*sin(\th)}    % 公式：圆心 N 纵坐标
+  \pgfmathsetmacro{\Py}{\Oy+\hP}             % 公式：圆心 P 纵坐标
+  \pgfmathsetmacro{\phiD}{atan2(\Py-\My, \Ox-\Mx)} % 公式：射线 MP 倾角（亦为 D 相对 M 极角）
+  \pgfmathsetmacro{\MP}{veclen(\Ox-\Mx, \Py-\My)}  % 公式：线段 MP 长度
+  \pgfmathsetmacro{\RP}{\RM-\MP}             % 公式：顶部圆弧 DEF 半径 R_P = R_M - MP
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                       % 实测：对称中心 / 圆弧 ABC 圆心 O
+  \ZXpt{B}{(\Ox, {\Oy-\rO})}                                                 % 公式：下顶点 B
+  \ZXpt{P}{(\Ox, \Py)}                                                       % 公式：顶部圆弧 DEF 圆心 P
+  \ZXpt{E}{(\Ox, {\Py+\RP})}                                                 % 公式：上顶点 E
+  \ZXpt{M}{(\Mx, \My)}                                                       % 公式：右侧圆弧 CD 圆心 M
+  \ZXpt{N}{(\Nx, \Ny)}                                                       % 公式：左侧圆弧 FA 圆心 N
+  \ZXpt{C}{({\Ox+\rO*cos(\th)}, {\Oy+\rO*sin(\th)})}                         % 公式：连接点 C（M, O, C 共线）
+  \ZXpt{A}{({\Ox-\rO*cos(\th)}, {\Oy+\rO*sin(\th)})}                         % 公式：连接点 A（N, O, A 共线）
+  \ZXpt{D}{({\Mx+\RM*cos(\phiD)}, {\My+\RM*sin(\phiD)})}                     % 公式：连接点 D（M, P, D 共线）
+  \ZXpt{F}{({\Nx-\RM*cos(\phiD)}, {\Ny+\RM*sin(\phiD)})}                     % 公式：连接点 F（N, P, F 共线）
+
+  % ---- 线条 ----
+  % 1. 竖直对称轴（细实线，照原图过 B、O、P、E）
+  \draw[zx thin] (\Ox, \axBot) -- (\Ox, \axTop);                             % 实测：对称轴上下端点
+  % 2. 四条辅助虚线：MC、NA、MD、NF
+  \draw[zx dash] (M) -- (C);                                                 % 公式：共线 MC（过 O）
+  \draw[zx dash] (N) -- (A);                                                 % 公式：共线 NA（过 O）
+  \draw[zx dash] (M) -- (D);                                                 % 公式：共线 MD（过 P）
+  \draw[zx dash] (N) -- (F);                                                 % 公式：共线 NF（过 P）
+  % 3. 凸轮四段光滑圆弧轮廓（粗实线）
+  \draw[zx thick]
+    (A) arc[start angle={180-\th}, end angle={360+\th}, radius=\rO]          % 公式：圆弧 ABC（圆心 O）
+        arc[start angle=\th, end angle=\phiD, radius=\RM]                    % 公式：圆弧 CD（圆心 M）
+        arc[start angle=\phiD, end angle={180-\phiD}, radius=\RP]            % 公式：圆弧 DEF（圆心 P）
+        arc[start angle={180-\phiD}, end angle={180-\th}, radius=\RM];       % 公式：圆弧 FA（圆心 N）
+
+  % ---- 标注（位置照原图实测中心；原图均无点记号）----
+  \node[zx label] at (4.32, 6.01) {$M$};                                     % 实测：M 在左下角左下方
+  \node[zx label] at (37.76, 5.42) {$N$};                                    % 实测：N 在右下角右下方
+  \node[zx label] at (12.70, 15.83) {$A$};                                   % 实测：A 在点 A 左上方
+  \node[zx label] at (30.39, 14.43) {$C$};                                   % 实测：C 在点 C 右上方
+  \node[zx label] at (17.31, 23.45) {$F$};                                   % 实测：F 在点 F 左上方
+  \node[zx label] at (26.50, 23.46) {$D$};                                   % 实测：D 在点 D 右上方
+  \node[zx label] at (22.82, 25.99) {$E$};                                   % 实测：E 在点 E 右上方、轴右侧
+  \node[zx label] at (19.47, 2.08) {$B$};                                    % 实测：B 在点 B 左下方、轴左侧
+  \node[zx label] at (19.90, 9.91) {$O$};                                    % 实测：O 在点 O 左下方
+  \node[zx label] at (22.48, 17.15) {$P$};                                   % 实测：P 在点 P 右下方
+\end{tikzpicture}

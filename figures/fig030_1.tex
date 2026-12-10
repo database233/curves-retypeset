@@ -1,0 +1,46 @@
+%% 图 30.1　《形形色色的曲线》　扫描 PDF p.56 ／ 原书第 48 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图30.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 29.8 × 23.5 mm（不含图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{7.55}                              % 拟合：极点（自交结点）O 横坐标（fit 7.61 与四交点联合取）
+  \def\Oy{10.35}                             % 拟合：极点 O 与极轴纵坐标
+  \def\r{4.95}                               % 拟合：定圆半径 r（fit 给出 4.9492 mm）
+  \def\l{5.80}                               % 拟合：定长 l（l < 2r，匹配外环与内绕扣比例 1.0）
+  \def\th{23.4}                              % 实测：动径 OM 极角（度，由点 M(21.53, 16.33) 与 O 坐标反求）
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                                               % 拟合：极点 O
+  \ZXpt{C}{({\Ox + \r}, \Oy)}                                                        % 公式：定圆圆心 C(r, 0)
+  \ZXpt{N}{({\Ox + 2*\r*cos(\th)*cos(\th)}, {\Oy + 2*\r*cos(\th)*sin(\th)})}         % 公式：射线与圆第二交点 N
+  \ZXpt{M}{({\Ox + (2*\r*cos(\th)+\l)*cos(\th)}, {\Oy + (2*\r*cos(\th)+\l)*sin(\th)})} % 公式：外枝点 M
+  \ZXpt{M1}{({\Ox + (2*\r*cos(\th)-\l)*cos(\th)}, {\Oy + (2*\r*cos(\th)-\l)*sin(\th)})} % 公式：内环点 M1
+
+  % ---- 线条 ----
+  % 极轴（自 O 起向右，带箭头，无刻度）
+  \draw[zx main, ->] (O) -- (27.52, \Oy);                % 实测：极轴起点 O 与箭头终点 27.52 mm
+  % 定圆 C（半径 r，过 O, N）与构造线段 OM
+  \draw[zx main] (C) circle (\r);                        % 公式：定圆 C
+  \draw[zx main] (O) -- (M);                             % 公式：构造斜线 O-M1-N-M
+
+  % 帕斯卡蜗线 rho = 2r cos theta + l（l < 2r 带内绕扣，t ∈ [0, 360°]）
+  \draw[zx thick]
+    plot[domain=0:360, samples=241, variable=\t]
+      ({\Ox + (2*\r*cos(\t) + \l)*cos(\t)},
+       {\Oy + (2*\r*cos(\t) + \l)*sin(\t)})
+    -- cycle;                                            % 公式：帕斯卡蜗线极坐标方程
+
+  % ---- 点记号（M, N, M1 为空心小圆圈；O 无点）----
+  \node[zx odot, minimum size=0.62mm] at (M) {};         % 原图：点 M 为空心小圆圈
+  \node[zx odot, minimum size=0.62mm] at (N) {};         % 原图：点 N 为空心小圆圈
+  \node[zx odot, minimum size=0.62mm] at (M1) {};        % 原图：点 M1 为空心小圆圈
+
+  % ---- 标注（位置照原图字框实测中心）----
+  \node[zx label] at (22.51, 18.00) {$M$};               % 实测：点 M 右上方
+  \node[zx label] at (16.56, 15.66) {$N$};               % 实测：点 N 上方
+  \node[zx label] at (10.23, 13.30) {$M_1$};             % 实测：点 M1 左上方
+  \node[zx label] at (5.94, 9.94) {$O$};                 % 实测：极点 O 左下方
+  \node[zx label] at (24.00, 2.95) {$l<2r$};             % 实测：外廓右下外侧“l<2r”
+\end{tikzpicture}

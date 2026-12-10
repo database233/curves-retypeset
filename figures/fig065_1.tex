@@ -1,0 +1,60 @@
+%% 图 65.1　《形形色色的曲线》　扫描 PDF p.123 ／ 原书第 115 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图65.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 23.7 × 30.0 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{6.65}                              % 实测：极点 O 横坐标
+  \def\Oy{11.75}                             % 实测：极点 O 纵坐标
+  \def\r{6.48}                               % 实测：圆 C 半径 r（OD = 2r = 12.96）
+  \def\th{39.28}                             % 实测：射线 OK 极角 θ（度；由原图 K、N 反求）
+
+  % ---- 导出量（正文：直线 l 切圆 C 于 D，a = OD = 2r，史留斯蚌线 ρ = a/cos θ - 2r cos θ 化为蔓叶线）----
+  \pgfmathsetmacro{\a}{2*\r}                 % 公式：a = 2r（相切情形）
+  \pgfmathsetmacro{\Cx}{\Ox+\r}              % 公式：圆心 C 横坐标
+  \pgfmathsetmacro{\Dx}{\Ox+\a}              % 公式：切点 D 横坐标
+  \pgfmathsetmacro{\Nx}{\Ox+2*\r*cos(\th)*cos(\th)}          % 公式：圆周交点 N 横坐标
+  \pgfmathsetmacro{\Ny}{\Oy+2*\r*cos(\th)*sin(\th)}          % 公式：圆周交点 N 纵坐标
+  \pgfmathsetmacro{\Kx}{\Dx}                                 % 公式：直线 l 交点 K 横坐标
+  \pgfmathsetmacro{\Ky}{\Oy+\a*tan(\th)}                     % 公式：直线 l 交点 K 纵坐标
+  \pgfmathsetmacro{\Mx}{\Ox+\a-2*\r*cos(\th)*cos(\th)}       % 公式：轨迹点 M 横坐标（OM = NK）
+  \pgfmathsetmacro{\My}{\Oy+(\a-2*\r*cos(\th)*cos(\th))*tan(\th)} % 公式：轨迹点 M 纵坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：极点 O
+  \ZXpt{C}{(\Cx, \Oy)}                       % 公式：圆心 C
+  \ZXpt{D}{(\Dx, \Oy)}                       % 公式：切点 D（a = 2r）
+  \ZXpt{N}{(\Nx, \Ny)}                       % 公式：射线与圆周交点 N
+  \ZXpt{K}{(\Kx, \Ky)}                       % 公式：射线与直线 l 交点 K
+  \ZXpt{M}{(\Mx, \My)}                       % 公式：曲线动点 M（OM = NK）
+
+  % ---- 线条 ----
+  % 1. 极轴（右端 1 箭头）、圆 C、切线（渐近线）l（无箭头）
+  \draw[zx main, ->] (3.25, \Oy) -- (23.10, \Oy);            % 实测：极轴
+  \draw[zx main] (C) circle[radius=\r];                      % 公式：圆 C
+  \draw[zx main] (\Dx, 1.50) -- (\Dx, 26.20);                % 实测：渐近线 l
+  % 2. 射线 OK（止于 K）
+  \draw[zx main] (O) -- (K);                                 % 公式：线段 OK
+  % 3. 史留斯蚌线（a = 2r 蔓叶线，粗实线）
+  \draw[zx thick, smooth, domain=-50.0:55.5, samples=120, variable=\t]
+    plot ({\Ox + \a - 2*\r*cos(\t)*cos(\t)},
+          {\Oy + (\a - 2*\r*cos(\t)*cos(\t))*tan(\t)});      % 公式：史留斯蚌线（a=2r）
+
+  % ---- 关键点记号（按审校平台总编意见及同节 65.2–65.4 统一，O、C、D、K、M、N 全部用黑色实心点）----
+  \node[zx dot] at (O) {};                   % 原图/审校：实心黑点 O
+  \node[zx dot] at (M) {};                   % 原图：实心黑点 M
+  \node[zx dot] at (N) {};                   % 原图：实心黑点 N
+  \node[zx dot] at (C) {};                   % 审校：改为黑色实心点 C
+  \node[zx dot] at (D) {};                   % 审校：改为黑色实心点 D
+  \node[zx dot] at (K) {};                   % 审校：改为黑色实心点 K
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (5.30, 9.75) {$O$};     % 实测：极点 O 标
+  \node[zx label] at (13.20, 9.75) {$C$};    % 实测：圆心 C 标
+  \node[zx label] at (18.00, 10.20) {$D$};   % 实测：切点 D 标
+  \node[zx label] at (12.30, 13.80) {$M$};   % 实测：动点 M 标
+  \node[zx label] at (14.70, 16.05) {$N$};   % 实测：交点 N 标
+  \node[zx label] at (21.05, 22.45) {$K$};   % 实测：交点 K 标
+  \node[zx label] at (21.00, 3.60) {$l$};    % 实测：直线 l 标
+\end{tikzpicture}

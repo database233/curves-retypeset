@@ -12,66 +12,7 @@
 \begin{minipage}[t]{0.44\textwidth}
   \centering
   \vspace{-2pt}
-  \begin{tikzpicture}[scale=1.02]
-    \coordinate (O) at (-0.75, -0.55);
-
-    % 曲线 c
-    \draw[line width=0.9pt, curveblue, domain=-0.85:1.35, samples=60]
-      plot ({0.75 + 0.55*\x*\x}, \x);
-    \node[above right=-1pt] at ({0.75 + 0.55*1.35*1.35}, 1.30) {\footnotesize $c$};
-
-    % 垂足曲线 s
-    \draw[line width=0.8pt, black, domain=-1.75:1.85, samples=80]
-      plot ({
-        0.75 + 0.55*\x*\x + ( ((-0.75 - 0.75 - 0.55*\x*\x)*1.1*\x + (-0.55 - \x)) / (1.21*\x*\x + 1) ) * 1.1*\x
-      }, {
-        \x + ( ((-0.75 - 0.75 - 0.55*\x*\x)*1.1*\x + (-0.55 - \x)) / (1.21*\x*\x + 1) )
-      });
-
-    % 主点 t = -0.32
-    \pgfmathsetmacro{\ta}{-0.32}
-    \pgfmathsetmacro{\mx}{0.75 + 0.55*\ta*\ta}
-    \pgfmathsetmacro{\my}{\ta}
-    \pgfmathsetmacro{\tx}{1.1*\ta}
-    \pgfmathsetmacro{\ty}{1.0}
-    \pgfmathsetmacro{\lam}{((-0.75-\mx)*\tx + (-0.55-\my)*\ty)/(\tx*\tx + \ty*\ty)}
-    \pgfmathsetmacro{\px}{\mx + \lam*\tx}
-    \pgfmathsetmacro{\py}{\my + \lam*\ty}
-    \coordinate (M) at (\mx, \my);
-    \coordinate (P) at (\px, \py);
-    \coordinate (T) at ({\px + 0.55*\tx}, {\py + 0.55*\ty});
-    \draw[line width=0.6pt] ({\px + 0.55*\tx}, {\py + 0.55*\ty}) -- ({\mx - 0.65*\tx}, {\my - 0.65*\ty});
-    \draw[line width=0.6pt] (O) -- (P);
-    \pgfmathsetmacro{\ux}{\tx/sqrt(\tx*\tx+\ty*\ty)}
-    \pgfmathsetmacro{\uy}{\ty/sqrt(\tx*\tx+\ty*\ty)}
-    \pgfmathsetmacro{\nx}{(\px+0.75)/sqrt((\px+0.75)^2+(\py+0.55)^2)}
-    \pgfmathsetmacro{\ny}{(\py+0.55)/sqrt((\px+0.75)^2+(\py+0.55)^2)}
-    \draw[line width=0.45pt] (P) ++(-0.11*\ux, -0.11*\uy) -- ++(-0.11*\nx, -0.11*\ny) -- ++(0.11*\ux, 0.11*\uy);
-
-    % 另外两条切线与垂线: t = 0.35 和 t = -0.75
-    \foreach \tb in {0.35, -0.75} {
-      \pgfmathsetmacro{\mxb}{0.75 + 0.55*\tb*\tb}
-      \pgfmathsetmacro{\myb}{\tb}
-      \pgfmathsetmacro{\txb}{1.1*\tb}
-      \pgfmathsetmacro{\tyb}{1.0}
-      \pgfmathsetmacro{\lamb}{((-0.75-\mxb)*\txb + (-0.55-\myb)*\tyb)/(\txb*\txb + \tyb*\tyb)}
-      \pgfmathsetmacro{\pxb}{\mxb + \lamb*\txb}
-      \pgfmathsetmacro{\pyb}{\myb + \lamb*\tyb}
-      \draw[line width=0.48pt, black!75] ({\pxb - 0.40*\txb}, {\pyb - 0.40*\tyb}) -- ({\mxb + 0.45*\txb}, {\myb + 0.45*\tyb});
-      \draw[line width=0.48pt, black!75] (O) -- (\pxb, \pyb);
-      \pgfmathsetmacro{\uxb}{\txb/sqrt(\txb*\txb+\tyb*\tyb)}
-      \pgfmathsetmacro{\uyb}{\tyb/sqrt(\txb*\txb+\tyb*\tyb)}
-      \pgfmathsetmacro{\nxb}{(\pxb+0.75)/sqrt((\pxb+0.75)^2+(\pyb+0.55)^2)}
-      \pgfmathsetmacro{\nyb}{(\pyb+0.55)/sqrt((\pxb+0.75)^2+(\pyb+0.55)^2)}
-      \draw[line width=0.4pt] (\pxb, \pyb) ++(0.10*\uxb, 0.10*\uyb) -- ++(-0.10*\nxb, -0.10*\nyb) -- ++(-0.10*\uxb, -0.10*\uyb);
-    }
-
-    \fill (O) circle (1.3pt) node[below left=-1pt] {\footnotesize $O$};
-    \fill (M) circle (1.2pt) node[right=1pt] {\footnotesize $M$};
-    \fill (P) circle (1.2pt) node[above right=0pt] {\footnotesize $P$};
-    \node[above] at (T) {\footnotesize $T$};
-    \node[left] at (-0.62, 0.35) {\footnotesize $s$};
-  \end{tikzpicture}
+  \input{figures/fig010_1.tex}
   \par\vspace{4pt}{\footnotesize 图\ 10.1}
 \end{minipage}
 

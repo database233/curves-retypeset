@@ -1,0 +1,43 @@
+%% 图 60.1　《形形色色的曲线》　扫描 PDF p.115 ／ 原书第 107 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图60.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 36.7 × 34.3 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{16.75}                             % 实测：原点 O 横坐标
+  \def\Oy{15.05}                             % 实测：原点 O 纵坐标
+  \def\a{6.86}                               % 实测：抛物线参数 a（由交点 P 与全图 1:1 比例定）
+
+  % ---- 导出量（正文：y = x^2/a 与 y^2 = 2ax 交于 O 和 P(2^(1/3)a, 4^(1/3)a)）----
+  \pgfmathsetmacro{\xP}{pow(2,1/3)*\a}       % 公式：P 点横坐标 2^(1/3) a = 8.517 mm
+  \pgfmathsetmacro{\yP}{pow(4,1/3)*\a}       % 公式：P 点纵坐标 4^(1/3) a = 10.731 mm
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                       % 实测：原点 O（交点之一）
+  \ZXpt{P}{({\Ox+\xP}, {\Oy+\yP})}           % 公式：交点 P
+  \ZXpt{M}{({\Ox+\xP}, \Oy)}                 % 公式：垂足 M（PM ⊥ Ox）
+
+  % ---- 线条 ----
+  % 1. 坐标轴 Ox、Oy（各一箭头）
+  \draw[zx main, ->] (4.50, \Oy) -- (32.30, \Oy);           % 实测：x 轴
+  \draw[zx main, ->] (\Ox, 1.30) -- (\Ox, 30.80);           % 实测：y 轴
+  % 2. 两条抛物线（粗实线）
+  \draw[zx thick, smooth, domain=-9.45:9.75, samples=90, variable=\dx]
+    plot ({\Ox + \dx}, {\Oy + \dx*\dx/\a});                 % 公式：抛物线 y = x^2 / a
+  \draw[zx thick, smooth, domain=-12.00:13.00, samples=90, variable=\dy]
+    plot ({\Ox + \dy*\dy/(2*\a)}, {\Oy + \dy});             % 公式：抛物线 y^2 = 2ax
+  % 3. 垂线 PM（虚线）
+  \draw[zx dash] (P) -- (M);                                % 公式：垂线 PM
+
+  % ---- 关键点记号（原图仅 O、P 为实心黑点，M 无黑点）----
+  \node[zx dot] at (O) {};                                  % 原图：实心黑点 O
+  \node[zx dot] at (P) {};                                  % 原图：实心黑点 P
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (15.30, 29.40) {$y$};                  % 实测：y 轴标
+  \node[zx label] at (15.10, 13.45) {$O$};                  % 实测：原点 O 标
+  \node[zx label] at (27.00, 24.75) {$P$};                  % 实测：交点 P 标
+  \node[zx label] at (24.90, 13.30) {$M$};                  % 实测：垂足 M 标
+  \node[zx label] at (30.85, 13.40) {$x$};                  % 实测：x 轴标
+\end{tikzpicture}

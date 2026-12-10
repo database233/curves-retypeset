@@ -1,0 +1,51 @@
+%% 图 46.1　《形形色色的曲线》　扫描 PDF p.88 ／ 原书第 80 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图46.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 45.6 × 32.9 mm（不含图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Dx{26.60}                             % 实测：正方形左下顶点 D 横坐标
+  \def\Dy{19.60}                             % 实测：正方形左下顶点 D 纵坐标
+  \def\a{4.77}                               % 实测：正方形边长 a（综合 ABCD 及四段圆弧半径 a, 2a, 3a, 4a）
+
+  % ---- 关键点 ----
+  \ZXpt{D}{(\Dx, \Dy)}                       % 实测：顶点 D
+  \ZXpt{C}{({\Dx+\a}, \Dy)}                  % 公式：顶点 C
+  \ZXpt{B}{({\Dx+\a}, {\Dy+\a})}             % 公式：顶点 B
+  \ZXpt{A}{(\Dx, {\Dy+\a})}                  % 公式：顶点 A
+  \ZXpt{E}{({\Dx+\a}, {\Dy+2*\a})}           % 公式：第一段弧终点 E（BE = a）
+  \ZXpt{F}{({\Dx+3*\a}, \Dy)}                % 公式：第二段弧终点 F（CF = 2a）
+  \ZXpt{G}{(\Dx, {\Dy-3*\a})}                % 公式：第三段弧终点 G（DG = 3a）
+  \ZXpt{H}{({\Dx-4*\a}, {\Dy+\a})}           % 公式：第四段弧终点 H（AH = 4a）
+
+  % ---- 线条 ----
+  % 1. 正方形 ABCD（实线）
+  \draw[zx main] (D) -- (C) -- (B) -- (A) -- cycle; % 公式：正方形 ABCD
+  % 2. 四条辅助半径虚线 BE, CF, DG, AH
+  \draw[zx dash] (B) -- (E);                 % 公式：辅助虚线 BE
+  \draw[zx dash] (C) -- (F);                 % 公式：辅助虚线 CF
+  \draw[zx dash] (D) -- (G);                 % 公式：辅助虚线 DG
+  \draw[zx dash] (A) -- (H);                 % 公式：辅助虚线 AH
+  % 3. 正方形渐伸线（四段 90° 光滑圆弧，半径依次为 a, 2a, 3a, 4a）
+  \draw[zx thick]
+    (A) arc[start angle=180, end angle=90, radius=\a]
+        arc[start angle=90, end angle=0, radius={2*\a}]
+        arc[start angle=0, end angle=-90, radius={3*\a}]
+        arc[start angle=-90, end angle=-180, radius={4*\a}]; % 公式：四段渐伸线圆弧
+
+  % ---- 关键点记号（4 个实心黑点：A, B, C, D；E, F, G, H 无点）----
+  \foreach \pt in {A, B, C, D} {
+    \node[zx dot] at (\pt) {};               % 原图：正方形四个顶点为实心黑点
+  }
+
+  % ---- 标注（位置照原图实测中心）----
+  \node[zx label] at (24.90, 26.00) {$A$};   % 实测：点 A 左上方
+  \node[zx label] at (33.40, 24.30) {$B$};   % 实测：点 B 右侧
+  \node[zx label] at (31.20, 17.50) {$C$};   % 实测：点 C 下方
+  \node[zx label] at (24.40, 19.80) {$D$};   % 实测：点 D 左侧
+  \node[zx label] at (31.70, 31.10) {$E$};   % 实测：点 E 上方
+  \node[zx label] at (42.60, 19.30) {$F$};   % 实测：点 F 右侧
+  \node[zx label] at (26.40, 3.20) {$G$};    % 实测：点 G 下方
+  \node[zx label] at (5.80, 24.30) {$H$};    % 实测：点 H 左侧
+\end{tikzpicture}

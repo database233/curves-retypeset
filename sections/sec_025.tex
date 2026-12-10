@@ -5,28 +5,7 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[scale=1.35, >=Stealth, line cap=round, line join=round]
-    \def\R{1.0}
-    \def\phi{38}
-    \coordinate (O) at (0,0);
-    \coordinate (A) at (\R, 0);
-    \coordinate (C) at ({0.75*\R*cos(\phi)}, {0.75*\R*sin(\phi)});
-    \coordinate (P) at ({\R*(cos(\phi))^3}, {\R*(sin(\phi))^3});
-
-    \draw[->] (-1.22, 0) -- (1.38, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -1.22) -- (0, 1.28) node[left, font=\footnotesize] {$y$};
-
-    \draw (O) circle (\R);
-    \draw (C) circle (0.25*\R);
-
-    \draw[very thick, curveblue, domain=0:360, samples=200, variable=\u]
-      plot ({\R*(cos(\u))^3}, {\R*(sin(\u))^3});
-
-    \fill (O) circle (1.1pt) node[below left, font=\footnotesize] {$O$};
-    \fill (A) circle (1.1pt) node[below left=-1pt, font=\footnotesize] {$A$};
-    \fill (C) circle (1.1pt) node[above=1pt, font=\scriptsize] {$C$};
-    \fill (P) circle (1.2pt) node[below left=-1pt, font=\footnotesize] {$P$};
-  \end{tikzpicture}
+  \input{figures/fig025_1}
   \caption*{图\ 25.1}
 \end{figure}
 
@@ -85,24 +64,7 @@
 \noindent
 \begin{minipage}[c]{0.42\textwidth}
   \centering
-  \begin{tikzpicture}[scale=1.22, >=Stealth, line cap=round, line join=round]
-    \def\R{1.05}
-    \draw[->] (-1.35, 0) -- (1.38, 0) node[below, font=\footnotesize] {$x$};
-    \draw[->] (0, -1.35) -- (0, 1.38) node[left, font=\footnotesize] {$y$};
-    \node[below left, font=\footnotesize] at (0,0) {$O$};
-
-    % 四个象限的等长切线段族
-    \foreach \ang in {18, 36, 54, 72} {
-      \draw[thin, mutedgray] ({\R*cos(\ang)}, 0) -- (0, {\R*sin(\ang)});
-      \draw[thin, mutedgray] ({-\R*cos(\ang)}, 0) -- (0, {\R*sin(\ang)});
-      \draw[thin, mutedgray] ({-\R*cos(\ang)}, 0) -- (0, {-\R*sin(\ang)});
-      \draw[thin, mutedgray] ({\R*cos(\ang)}, 0) -- (0, {-\R*sin(\ang)});
-    }
-
-    % 包络星形线
-    \draw[very thick, curveblue, domain=0:360, samples=200, variable=\u]
-      plot ({\R*(cos(\u))^3}, {\R*(sin(\u))^3});
-  \end{tikzpicture}
+  \input{figures/fig025_2}
   \captionof*{figure}{图\ 25.2}
 \end{minipage}
 \hfill

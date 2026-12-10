@@ -1,0 +1,48 @@
+% ==============================================================================
+% zxfig.tex —— 插图复刻共用样式（见 review/插图复刻标准.md）
+% 用法：书的导言区与单图检查包装文件都 \input 本文件，然后 \input 本书的
+%       figures/_book.tex（实测线宽、字号等本书档位，覆盖下面的默认值）。
+% 约定：
+%   * 每幅图写成 \begin{tikzpicture}[zx] ... \end{tikzpicture}，单位为毫米，
+%     按原书实物尺寸 1:1 画（标准第八节第 1 条）。
+%   * 只用纯黑（判例 J3）：本文件不定义任何颜色、渐变或图案。
+%   * 关键点一律用 \ZXpt{名字}{(x,y)} 定义：既定义 TikZ 坐标，又把坐标写进
+%     日志，供 shared/scripts/fig_replica.py 做数学校验。
+% ==============================================================================
+% 插图允许用的 TikZ 库（书和单图检查都从这里加载，保证两边一致）
+\usetikzlibrary{arrows.meta, calc, positioning, intersections, decorations.markings, decorations.pathreplacing, angles, quotes}
+% 记下 @ 原来的类别码，文件末尾原样恢复（在 .sty 里被 \input 时 @ 本来就是字母，不能用 \makeatother）
+\edef\zxfigRestoreAt{\catcode64=\the\catcode64\relax}
+\catcode64=11
+% ---- 本书档位的默认值（各书在 figures/_book.tex 里用 \renewcommand 改成实测值）----
+\providecommand\zxLineThick{0.75pt}   % 粗线：主曲线
+\providecommand\zxLineMain{0.5pt}     % 中线：图形轮廓、坐标轴
+\providecommand\zxLineThin{0.3pt}     % 细线：辅助线、作图线
+\providecommand\zxDashOn{1.2mm}       % 虚线段长
+\providecommand\zxDashOff{0.8mm}      % 虚线间隔
+\providecommand\zxDotSize{1.1mm}      % 实心点直径
+\providecommand\zxOdotSize{1.0mm}     % 空心小圆圈直径
+\providecommand\zxArrowLength{1.8mm}  % 箭头长
+\providecommand\zxArrowWidth{1.2mm}   % 箭头宽
+\providecommand\zxLabelFont{\footnotesize}  % 字母标注字号
+
+\tikzset{
+  zx/.style={x=1mm, y=1mm, line cap=round, line join=round,
+             line width=\zxLineMain,
+             >={Stealth[length=\zxArrowLength, width=\zxArrowWidth]}},
+  zx thick/.style={line width=\zxLineThick},
+  zx main/.style={line width=\zxLineMain},
+  zx thin/.style={line width=\zxLineThin},
+  zx dash/.style={dash pattern=on \zxDashOn off \zxDashOff},
+  zx dot/.style={circle, fill=black, draw=none, inner sep=0pt, minimum size=\zxDotSize},
+  zx odot/.style={circle, fill=white, draw=black, line width=\zxLineThin, inner sep=0pt, minimum size=\zxOdotSize},
+  zx label/.style={font=\zxLabelFont, inner sep=0.6pt},
+}
+
+% \ZXpt{名字}{(x,y)}：定义坐标并写进日志（单位 pt，由脚本换算成毫米）
+\newcommand\ZXpt[2]{%
+  \coordinate (#1) at #2;%
+  \pgfpointanchor{#1}{center}%
+  \typeout{ZXPT:#1:\strip@pt\pgf@x:\strip@pt\pgf@y}%
+}
+\zxfigRestoreAt

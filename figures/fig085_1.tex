@@ -1,0 +1,97 @@
+%% 图 85.1　《形形色色的曲线》　扫描 PDF p.160 ／ 原书第 152 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图85.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 39.6 × 37.4 mm（已切掉底部图注），采用原图坐标系（左下角为原点，单位毫米）。
+\begin{tikzpicture}[zx]
+  % ---- 参数 ----
+  \def\Ox{10.25}                             % 实测：y 轴横坐标
+  \def\Oy{5.75}                              % 实测：x 轴纵坐标
+  \def\Qx{16.65}                             % 实测：曲率圆圆心 Q 横坐标
+  \def\Qy{18.20}                             % 实测：曲率圆圆心 Q 纵坐标
+  \def\r{10.85}                              % 实测：曲率半径 r = QM = QM_1
+  \def\thM{-54.4}                            % 实测：QM 极角（度），对应切线倾角 α = thM + 90°
+  \def\thMone{-21.8}                         % 实测：QM_1 极角（度），对应切线倾角 α_1 = thMone + 90°
+  \def\lenTdown{11.20}                       % 实测：切线 MT 从 M 向左下延伸长度
+  \def\lenTup{10.20}                         % 实测：切线 MT 从 M 向右上延伸长度
+  \def\lenToneDown{12.30}                    % 实测：切线 M_1T_1 从 M_1 向左下延伸长度
+  \def\lenToneUp{8.40}                       % 实测：切线 M_1T_1 从 M_1 向右上延伸长度
+
+  % ---- 导出量（第 85 节：QM = QM_1 = r，切线垂直半径，P 为两切线交点）----
+  \pgfmathsetmacro{\angA}{\thM + 90}                       % 公式：切线 MT 倾角 α（度）
+  \pgfmathsetmacro{\angAone}{\thMone + 90}                 % 公式：切线 M_1T_1 倾角 α_1（度）
+  \pgfmathsetmacro{\Mx}{\Qx + \r*cos(\thM)}                % 公式：点 M 横坐标
+  \pgfmathsetmacro{\My}{\Qy + \r*sin(\thM)}                % 公式：点 M 纵坐标
+  \pgfmathsetmacro{\Monex}{\Qx + \r*cos(\thMone)}          % 公式：点 M_1 横坐标
+  \pgfmathsetmacro{\Money}{\Qy + \r*sin(\thMone)}          % 公式：点 M_1 纵坐标
+  \pgfmathsetmacro{\dth}{0.5*(\thMone - \thM)}             % 公式：圆心角半角 Δα/2
+  \pgfmathsetmacro{\rOP}{\r/cos(\dth)}                     % 公式：|QP| = r / cos(Δα/2)
+  \pgfmathsetmacro{\angMid}{0.5*(\thM + \thMone)}          % 公式：QP 角平分线极角
+  \pgfmathsetmacro{\Px}{\Qx + \rOP*cos(\angMid)}           % 公式：两切线交点 P 横坐标
+  \pgfmathsetmacro{\Py}{\Qy + \rOP*sin(\angMid)}           % 公式：两切线交点 P 纵坐标
+  \pgfmathsetmacro{\Tx}{\Mx + \lenTup*cos(\angA)}          % 公式：切线 MT 右上端 T
+  \pgfmathsetmacro{\Ty}{\My + \lenTup*sin(\angA)}          % 公式：切线 MT 右上端 T
+  \pgfmathsetmacro{\Tonex}{\Monex + \lenToneUp*cos(\angAone)} % 公式：切线 M_1T_1 右上端 T_1
+  \pgfmathsetmacro{\Toney}{\Money + \lenToneUp*sin(\angAone)} % 公式：切线 M_1T_1 右上端 T_1
+  \pgfmathsetmacro{\XintA}{\Mx - (\My - \Oy)/tan(\angA)}       % 公式：MT 与 x 轴交点横坐标
+  \pgfmathsetmacro{\XintAone}{\Monex - (\Money - \Oy)/tan(\angAone)} % 公式：M_1T_1 与 x 轴交点横坐标
+
+  % ---- 关键点 ----
+  \ZXpt{O}{(\Ox, \Oy)}                                     % 实测：坐标原点 O
+  \ZXpt{Q}{(\Qx, \Qy)}                                     % 实测：曲率中心 Q
+  \ZXpt{M}{(\Mx, \My)}                                     % 公式：切点 M
+  \ZXpt{M1}{(\Monex, \Money)}                              % 公式：切点 M_1
+  \ZXpt{P}{(\Px, \Py)}                                     % 公式：两切线交点 P
+  \ZXpt{T}{(\Tx, \Ty)}                                     % 公式：切线 MT 右上端
+  \ZXpt{T1}{(\Tonex, \Toney)}                              % 公式：切线 M_1T_1 右上端
+  \ZXpt{XA}{(\XintA, \Oy)}                                 % 公式：MT 与 x 轴交点
+  \ZXpt{XA1}{(\XintAone, \Oy)}                             % 公式：M_1T_1 与 x 轴交点
+  \ZXpt{Xr}{(35.20, \Oy)}                                  % 实测：x 轴右端箭头尖端
+
+  % ---- 坐标轴（2 个箭头：x 轴右端、y 轴上端）----
+  \draw[zx main, ->] (4.55, \Oy) -- (Xr);                  % 实测：x 轴起止端
+  \draw[zx main, ->] (\Ox, 1.50) -- (\Ox, 33.75);          % 实测：y 轴起止端
+
+  % ---- 曲率圆 Q（中实线）与半径 QM、QM_1 ----
+  \draw[zx main] (Q) circle (\r);                          % 公式：以 Q 为圆心、r 为半径的曲率圆
+  \draw[zx main] (Q) -- (M);                               % 公式：法线半径 QM
+  \draw[zx main] (Q) -- (M1);                              % 公式：法线半径 QM_1
+
+  % ---- 任意曲线 C（粗实线：在 MM_1 段贴合曲率圆弧并分别在 M、M_1 处与 MT、M_1T_1 相切）----
+  \draw[zx thick] (6.65, 6.90)                             % 实测：曲线左端
+    .. controls (11.80, 6.10) and ({\Mx - 5.20*cos(\angA)}, {\My - 5.20*sin(\angA)}) .. (M) % 实测/公式：左段在 M 切于 MT
+    arc[start angle=\thM, end angle=\thMone, radius=\r]    % 公式：MM_1 段贴合曲率圆弧
+    .. controls ({\Monex + 5.80*cos(\angAone)}, {\Money + 5.80*sin(\angAone)}) and (26.90, 26.20) .. (24.00, 30.30); % 实测/公式：上段在 M_1 切于 M_1T_1 并收于顶端
+
+  % ---- 两切线 MT 与 M_1T_1（中实线，无箭头）----
+  \draw[zx main] ({\Mx - \lenTdown*cos(\angA)}, {\My - \lenTdown*sin(\angA)}) -- (T);         % 公式：切线 MT
+  \draw[zx main] ({\Monex - \lenToneDown*cos(\angAone)}, {\Money - \lenToneDown*sin(\angAone)}) -- (T1); % 公式：切线 M_1T_1
+
+  % ---- 角弧（均无箭头：α 单弧、α_1 双弧、∠TPT_1 单弧）----
+  \draw[zx thin] ({\XintA + 2.50}, \Oy) arc[start angle=0, end angle=\angA, radius=2.50];     % 实测：角 α 单弧
+  \draw[zx thin] ({\XintAone + 1.80}, \Oy) arc[start angle=0, end angle=\angAone, radius=1.80]; % 实测：角 α_1 内弧
+  \draw[zx thin] ({\XintAone + 2.20}, \Oy) arc[start angle=0, end angle=\angAone, radius=2.20]; % 实测：角 α_1 外弧
+  \draw[zx thin] ({\Px + 1.65*cos(\angA)}, {\Py + 1.65*sin(\angA)})
+    arc[start angle=\angA, end angle=\angAone, radius=1.65];                                  % 实测：∠TPT_1 单弧
+
+  % ---- 关键点记号（Q 为空心圆圈，M、M_1 为实心点）----
+  \node[zx odot] at (Q) {};
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (M1) {};
+
+  % ---- 字母标注（位置照原图实测中心）----
+  \node[zx label] at (8.55, 32.80) {$y$};                  % 实测
+  \node[zx label] at (8.60, 3.90) {$O$};                   % 实测
+  \node[zx label] at (33.75, 4.00) {$x$};                  % 实测
+  \node[zx label] at (26.19, 31.03) {$C$};                 % 实测（按 check 微调）
+  \node[zx label] at (14.95, 18.51) {$Q$};                 % 实测（按 check 微调）
+  \node[zx label] at (20.82, 17.82) {$r$};                 % 实测：QM_1 旁 r（按 check 微调）
+  \node[zx label] at (17.85, 14.35) {$r$};                 % 实测：QM 旁 r
+  \node[zx label] at (20.43, 9.97) {$M$};                  % 实测（按 check 微调）
+  \node[zx label] at (25.40, 16.55) {$M_1$};               % 实测
+  \node[zx label] at (26.55, 9.75) {$P$};                  % 实测
+  \node[zx label] at (32.41, 22.19) {$T_1$};               % 实测（按 check 微调）
+  \node[zx label] at (32.57, 13.97) {$T$};                 % 实测（按 check 微调）
+  \node[zx label] at (20.90, 6.95) {$\alpha$};             % 实测
+  \node[zx label] at (26.25, 7.05) {$\alpha_1$};           % 实测（按细节图微调）
+\end{tikzpicture}

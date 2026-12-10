@@ -6,59 +6,7 @@
 \begin{center}
   \begin{minipage}{\linewidth}
     \centering
-    \begin{tikzpicture}[scale=0.82, >=Stealth, font=\footnotesize]
-      % 参数 r = 1.15
-      \def\r{1.15}
-      \def\th{2.05}
-      \pgfmathsetmacro{\cx}{\r*\th}
-      \pgfmathsetmacro{\cy}{\r}
-      \pgfmathsetmacro{\mx}{\r*(\th - sin(\th r))}
-      \pgfmathsetmacro{\my}{\r*(1 - cos(\th r))}
-      \pgfmathsetmacro{\angM}{deg(1.5*pi - \th)}
-
-      % 坐标轴
-      \draw[->] (-0.85, 0) -- ({2*pi*\r + 1.55}, 0) node[below left] {$x$};
-      \draw[->] (0, -0.3) -- (0, {2*\r + 0.55}) node[left] {$y$};
-      \node[below left] at (0, 0) {$O$};
-
-      % 摆线（前一拱末端 + 完整一拱 + 后一拱起始）
-      \draw[very thick, curveblue, smooth, domain=-1.2:0, samples=30]
-        plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
-      \draw[very thick, curveblue, smooth, domain=0:{2*pi}, samples=90]
-        plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
-      \draw[very thick, curveblue, smooth, domain={2*pi}:{2*pi+1.35}, samples=35]
-        plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
-
-      % 动圆 C
-      \coordinate (O) at (0, 0);
-      \coordinate (C) at (\cx, \cy);
-      \coordinate (P) at (\cx, 0);
-      \coordinate (M) at (\mx, \my);
-      \coordinate (R) at ({\cx + 0.55}, \cy);
-
-      \draw[thick] (C) circle (\r);
-      \draw[thin] (O) -- (C);
-      \draw[thin] (O) -- (M);
-      \draw[thin] (C) -- (M);
-      \draw[thin] (C) -- (P);
-      \draw[thin] (C) -- (R);
-
-      % 角度标注 theta（从 CP 顺时针到 CM）和 alpha（从向右射线逆时针到 CM）
-      \draw (C) ++(270:0.40) arc (270:\angM:0.40);
-      \node[fill=white, inner sep=0.8pt] at ($(C)+(238:0.54)$) {$\theta$};
-      \draw (C) ++(0:0.26) arc (0:\angM:0.26);
-      \node at ($(C)+(68:0.45)$) {$\alpha$};
-
-      % 拱高 2r 标注
-      \draw[thin] ({\r*pi - 0.12}, {2*\r}) -- ({\r*pi + 0.45}, {2*\r});
-      \draw[<->, thin] ({\r*pi + 0.30}, 0) -- ({\r*pi + 0.30}, {2*\r})
-        node[midway, fill=white, inner sep=1pt] {$2r$};
-
-      % 点与标注
-      \fill (C) circle (1.3pt) node[below right, xshift=-1pt, yshift=1pt] {$C$};
-      \fill (M) circle (1.3pt) node[above left, inner sep=1.5pt] {$M$};
-      \fill (P) circle (1.3pt) node[below] {$P$};
-    \end{tikzpicture}
+    \input{figures/fig011_1.tex}
     \captionof*{figure}{图 11.1}
   \end{minipage}
 \end{center}

@@ -1,0 +1,56 @@
+%% 图 13.1　《形形色色的曲线》　扫描 PDF p.25 ／ 原书第 17 页
+%% 按 review/插图复刻标准.md 复刻；复刻卡：review/复刻卡/图13.1.md
+%% 规矩：单位毫米、原书尺寸 1:1；只用纯黑；每个点要么由公式算出（注释写“公式”），
+%%       要么是原图实测（注释写“实测”或“拟合”）；关键点一律用 \ZXpt 定义，供数学校验。
+%% 原图裁片约 50.5 × 37.5 mm（含底部图注），原点在 orig.png 左下角。
+\begin{tikzpicture}[zx]
+  % ---- 参数（由 orig.png 拟合与实测）----
+  \def\xO{9.436}                                       % 拟合：坐标原点 O 横坐标
+  \def\yO{29.184}                                      % 拟合：坐标原点 O 纵坐标
+  \def\r{9.744}                                        % 拟合：半拱摆线滚圆半径 r
+  \def\tM{1.5400}                                      % 拟合：动点 M 滚转角参数 (rad)
+
+  % ---- 关键点 ----
+  \pgfmathsetmacro{\xB}{\xO + pi*\r}                   % 公式：B 点横坐标 pi*r
+  \pgfmathsetmacro{\yA}{\yO - 2*\r}                    % 公式：A 点纵坐标 yO - 2*r
+  \pgfmathsetmacro{\xM}{\xO + \r*(\tM - sin(\tM r))}   % 公式：动点 M 横坐标
+  \pgfmathsetmacro{\yM}{\yO - \r*(1 - cos(\tM r))}     % 公式：动点 M 纵坐标
+
+  \ZXpt{O}{(\xO, \yO)}                                 % 拟合：原点 O
+  \ZXpt{B}{(\xB, \yO)}                                 % 公式：x 轴上点 B (pi*r, 0)
+  \ZXpt{A}{(\xB, \yA)}                                 % 公式：滑梯终点 A (pi*r, 2r)
+  \ZXpt{M}{(\xM, \yM)}                                 % 公式：摆线上动点 M
+  \ZXpt{N}{(\xO, \yM)}                                 % 公式：M 在 y 轴上的投影点 N
+  \ZXpt{Xtip}{(46.06, \yO)}                            % 实测：x 轴右箭头端点
+  \ZXpt{Ytip}{(\xO, 7.11)}                             % 实测：y 轴下箭头端点
+
+  % ---- 坐标轴 ----
+  \draw[zx main, ->] (4.40, \yO) -- (Xtip);            % 实测：x 轴左起 4.40 mm
+  \draw[zx main, ->] (\xO, 34.12) -- (Ytip);           % 实测：y 轴上起 34.12 mm
+
+  % ---- 辅助虚线 BA、NM ----
+  \draw[zx main, zx dash] (B) -- (A);
+  \draw[zx main, zx dash] (N) -- (M);
+
+  % ---- 普通滑梯斜线 OA ----
+  \draw[zx main] (O) -- (A);
+
+  % ---- 摆线滑梯半拱 OMA（0 <= theta <= pi）----
+  \draw[zx thick] plot[domain=0:3.141593, samples=120, variable=\t] % 公式：半拱摆线 0..pi
+    ({\xO + \r*(\t - sin(\t r))}, {\yO - \r*(1 - cos(\t r))});
+
+  % ---- 实心点 M、A（B 处原图无点）----
+  \node[zx dot] at (M) {};
+  \node[zx dot] at (A) {};
+
+  % ---- 标注（位置照原图实测）----
+  \node[zx label] at (7.94, 30.97) {$O$};              % 实测：原点 O
+  \node[zx label] at (39.84, 30.81) {$B$};             % 实测：点 B
+  \node[zx label] at (44.84, 31.14) {$x$};             % 实测：x 轴标
+  \node[zx label] at (25.77, 27.94) {$\pi r$};         % 实测：长度 pi*r
+  \node[zx label] at (41.76, 20.02) {$2r$};            % 实测：高度 2r
+  \node[zx label] at (7.75, 19.67) {$N$};              % 实测：点 N
+  \node[zx label] at (13.75, 17.95) {$M$};             % 实测：点 M
+  \node[zx label] at (7.68, 8.51) {$y$};               % 实测：y 轴标
+  \node[zx label] at (39.73, 7.72) {$A$};              % 实测：终点 A
+\end{tikzpicture}
